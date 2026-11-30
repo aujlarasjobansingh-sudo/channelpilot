@@ -1,154 +1,168 @@
-# aivxer — Tutorial Part 2: "7-Day Challenge: I Grew a Brand-New Instagram Page with ONLY My Claude Skill"
-(Voiceover script, English. ~3,000 words ≈ 18–22 minutes at a relaxed pace. Read it naturally — pause where you see a new paragraph.)
+# aivxer — Tutorial Part 2: "A Comment Challenged Me… So I Grew a New Instagram Page Using ONLY My Own Skill"
+(Voiceover script, English, casual. ~3,000 words ≈ 18–22 minutes. Read it like you're talking to a friend — the lines in [brackets] are visual / tone notes, don't read them out.)
 
 ---
 
-Seven days. One brand-new Instagram page. Zero followers, zero posts, zero editing software, and not a single animator. My target was simple, but honestly, it sounded crazy: get one single video to one hundred thousand views, and hit one thousand followers. In seven days. Using nothing but the Claude skill I made in my last video.
+So guys, you know how after every video I sit down and read your comments? Some of you send love, some of you send questions, and some of you… send violence.
 
-So… did it work? Well, here's the page today. One thousand one hundred and eighty-three followers. Six hundred and fifty-one thousand views in the last thirty days. One video sitting at four hundred and seventy-nine thousand views. And yes, brands have already started sliding into the DMs. But the numbers are only half the story. In this video I'm going to show you everything: how I found the niche, how I built the skill, the exact stories I posted day by day, what blew up, what flopped, and what I'm doing with this page now. And stay till the end, because I'm giving this entire Instagram page away to one of you. I'll explain exactly how that works at the end. Let's get into it.
+And a few days ago, I'm scrolling through the comments on my last video, the one where I showed you my Claude skill, and I see this one. [show the comment on screen] It says: "Bro, you keep selling us this skill… why don't YOU use it? Make your own page, grow it, and show us. Challenge yourself first, then talk."
 
----
+[pause]
 
-So, quick backstory. In my last video I showed you my Claude skill — the one that turns a single idea into a fully animated, 3D, first-person thriller video. And honestly, the response was amazing. A lot of you loved it, a lot of you bought it, and a lot of you sent me the videos you made with it. Thank you for that, seriously.
+And guys… I'm not gonna lie. That one hurt. My ego took a direct hit. I read it like five times. I closed the app. I opened the app again. Read it again. And then I thought: you know what? He's right. Why haven't I done it? I made the thing. If anyone should be able to grow a page with it, it's me.
 
-But I also read every single comment. And some of you said things like: "Bro, the skill doesn't work." "It just made me a 2D video." "It never even asked for my ElevenLabs key." "Okay, it makes videos, but do these videos actually get views?" And that last one stuck with me. Because it's a fair question. Anyone can show you a cool demo. The real question is: can this actually grow a page, from zero, in the real world?
+So I said, okay. Challenge accepted. [beat] And I made it worse for myself, because I said it out loud: seven days. A brand-new Instagram page. Zero followers, zero posts. Nothing but my own skill. And the target? One video with one hundred thousand views… and one thousand followers. In one week.
 
-So I decided to stop talking and prove it. Live. On a brand-new page. No old audience, no shoutouts, no paid ads. Just the skill.
-
----
-
-Here were the rules of the challenge. One: a brand-new Instagram account, created from scratch for this challenge. Two: every single video has to be made with my skill — Claude builds the video, Gemini helps me write the story, and that's it. No editors, no animators, no stock footage. Three: I've got seven days. And four, the targets: at least one video with one hundred thousand views, and one thousand followers on the page.
-
-And before you say anything — yes, one thousand followers in seven days on a brand-new page, with zero posts and zero audience, is hard. Most pages take months to get there. So let's see what happened.
+[beat] Spoiler: something crazy happened. [quick flash of the 479K reel] But let me show you how we got there, because the first day was not glamorous at all.
 
 ---
 
-Day zero. Before I made a single video, I did the most important thing, the thing most people skip: I picked the right niche.
+So I'm sitting at my PC. Fresh challenge, full motivation, big main-character energy. And I immediately realize… I have no idea what this page is going to be about.
 
-I wasn't looking for what's popular. Everyone chases what's popular, and that's exactly why it's crowded. I was looking for something very specific: a niche where the views are massive, but almost nobody is making that kind of content. Huge demand, tiny supply. That's where a brand-new page can actually win.
+Like, zero ideas. Cooking? I can't cook. Fitness? Have you seen me? Motivation quotes? There are already fifty million of those, and they're all posted by the same guy in a Lamborghini.
 
-So I spent hours scrolling. Reels, Shorts, TikTok, saving everything that had crazy views. And then I found this.
+So I did what any serious, professional content creator does when he needs ideas. [beat] I opened Instagram and started doom-scrolling. [scrolling montage] "For research," obviously. One hour. Two hours. My tea went cold. My back started hurting. My mom walked past twice and both times I was still scrolling. At this point I'm not doing research anymore, I'm just a guy watching cat videos with a deadline.
 
-This page. Look at it. Two hundred and seventeen thousand followers. And only twenty-one posts. Twenty-one! And look at these view counts. One point two million. Two million. Four point six million. Four point five million. Four point four million. And this one — thirty point seven million views. On a single reel.
+And then… [the scrolling stops] this video shows up.
 
-And what are these videos? Simple 3D cartoon stories, filmed from your point of view. You're a student in a classroom, you're sitting in an exam, and something strange starts happening. Your hands are on the desk, the camera is your eyes, and right when it gets intense, the video freezes and asks you: what would you do? Open the door, or keep it locked? And the comment section just explodes, because everyone has an opinion.
+A little 3D cartoon. First person. You're a student, sitting in class, holding an exam paper, and something is very, very wrong outside the door. And right when it gets intense, the video freezes and asks: "What would you do? Open the door, or keep it locked?"
 
-And that's when it clicked for me. This format has three superpowers. First, it's faceless — you never have to show yourself. Second, it's a story, and people can't stop watching a story halfway. And third, it ends on a choice, so people comment, and comments push the video to even more people. That's the algorithm working for you instead of against you.
+And I'm like, okay, cute. And then I look at the views.
 
-But here's the thing. When I searched for other pages making this kind of content, I found almost nobody. Because making these videos the normal way is really hard. You need 3D software, an animator, characters, voice actors, sound design, editing. One video could take a team days. So almost nobody does it.
+[zoom on 30.7M] Thirty. Point. Seven. MILLION.
 
-Unless… you have a skill that does all of that for you.
+I actually said "what" out loud. Thirty million views. On a cartoon. So of course I click the page. [show TRZ_FTB profile] Two hundred and seventeen thousand followers. And only twenty-one posts. Twenty-one! I've posted more stories about my lunch than this page has posts. And every video is doing crazy numbers. One point two million. Two million. Four point six million. Four point five. Four point four.
 
----
+And that's when it clicked. This is the niche.
 
-So I created the page. I called it POVX Official — POV, because every video is from your point of view. I made this logo, wrote the bio — "YOU are the main character. Animated POV thrillers and horror" — and the page was ready. Zero posts. Zero followers. Day one could begin.
+Because here's the thing — and this is the most important thing in this whole video, so listen carefully. Everybody chases what's popular. And that's exactly why popular stuff is crowded. The real gold is a niche where the views are huge… but almost nobody is making that kind of content.
 
-But first, let me show you how the skill itself was built, because that's the engine behind everything you're about to see.
+And I checked. I searched for other pages making these POV choice stories. And there were barely any. Why? Because making these videos the normal way is a nightmare. You need 3D software, an animator, characters, voice actors, sound design, editing. One video could take a whole team days.
 
----
+But me? [beat] I don't need a team. I have a skill.
 
-I started by doing what I always do: I gave Claude one video from that page and said, "Recreate this style."
-
-And Claude didn't just guess. It wrote its own little analysis script and measured the video. It split the video into frames and laid them out on contact sheets, so it could see every scene at once. It tracked how the pixels moved from frame to frame, which told it exactly how the camera moves: when it holds still, when it does a smooth eased pan, and when it does a fast snap. It sampled the real colours — the walls, the desks, the skin tones. It measured the subtitles: when each word pops up, how big it is, and how long it stays.
-
-And the biggest discovery was the lens. These videos look like a fisheye, but not a cheap bulging one. Claude measured how the straight lines bend toward the edges and figured out it's a stereographic lens — a type of wide lens that keeps faces looking natural while showing a really wide view. Getting that one detail right is what makes the whole thing feel like the original style.
-
-Then it rebuilt everything in 3D, from code. There's no stock footage and no image generator here. Every room, every desk, every door, every character is built from simple 3D shapes with flat cartoon colours and thick black outlines. Then that special wide lens goes on top, like putting a real lens on a camera.
-
-The characters have faces with eyes, eyebrows and mouths, and they can look scared, worried, angry, even cry. Their arms use something called inverse kinematics, which basically means Claude just says "put the hand here," and the elbow and shoulder figure themselves out. That's how my hands can press a lock button, hold a walkie-talkie, or grab a door handle in the videos.
-
-For the voices, I use ElevenLabs. Claude writes every line with emotion tags like "whispers," "panicked," or "crying," generates the voices, cuts out the silences, and fits every line to its shot so there's no dead air. It even adds effects — a voice through a walkie-talkie, a voice muffled behind a glass door, a voice over a school speaker. And the mouths move with the voice automatically.
-
-And every sound effect and every piece of music is made in code too. The rain, the door slams, the heartbeat at the end, the horror stings — all original. No copyright problems.
-
-Then I packed all of that into one Claude skill. You upload one file to Claude, you give it a story, and it builds the whole video.
-
-And because of your comments, I've already updated the skill. The new version always builds real 3D — it actually tests that the 3D renderer works before it starts, so it never falls back to a flat 2D video. It now works inside Claude's own sandbox, without any extra downloads. And it asks for your ElevenLabs key right at the start, and tells you exactly what to fix if a voice doesn't work. So if you had problems before, download the latest version.
-
-Okay. Skill ready. Page ready. Time to post.
+So I closed Instagram, looked at my reflection in the dark monitor, and said: "We're doing this." [beat] My mom asked who I was talking to. Moving on.
 
 ---
 
-Day one. And honestly, this was the hardest part. Not making the video — the skill does that. The hard part was deciding what to make.
+Step one: the page. I made a brand-new account and called it POVX Official. POV, because every video is from your point of view. Made this logo, wrote the bio — "YOU are the main character. Animated POV thrillers and horror" — and boom. Page done. Zero posts, zero followers, and a profile picture that looks way more confident than I felt.
 
-Because my plan was ambitious: I wanted to hit the whole challenge with my very first video if I could. So I went back to that page and studied it properly. Which videos went viral, and why? And I noticed a pattern. The biggest ones were all about a normal, relatable moment that suddenly turns dangerous, with someone at a door, and a choice where both options feel wrong.
+Step two: making sure my skill could actually make videos in this exact style. Because a skill that makes "kind of similar" videos is useless. I needed the same feel.
 
-So I sat down with Gemini and brainstormed. And to make this easy, I wrote a special prompt — a viral script prompt. You paste it into Gemini, ChatGPT or Claude, give it any topic, and it writes a full one-minute-fifty-second director's brief. It follows a six-stage structure: a normal moment, then a red flag, then a moment of false hope, then peak tension, then a fifty-fifty twist where nobody knows who's lying, and finally a freeze frame with two buttons, green or red. Every character gets their own subtitle colour, every shot has its sound effects, and the twist is usually delivered through a phone notification. And this prompt is included free with the skill now.
+So I took one of their videos and gave it to Claude, and I said: "Recreate this style."
 
-So here's the story I picked. It's two in the morning. You're working the night shift alone at a gas station. A girl runs in, soaking wet, screaming "Lock the door! A car has been following me!" So you hit the lock. Then a police cruiser pulls in, and the officer says: she's the dangerous one, she just attacked someone, open the door. But the girl whispers: that's not a real cop. There's no unit number on the roof, and he doesn't even have a radio. And then you notice something in her pocket. So who's lying? Unlock the door, or keep it locked?
+Now here's the part that blew my mind. Claude didn't just look at it and guess. It literally wrote its own little analysis script and started measuring the video like a scientist. It split the whole video into frames and laid them out on contact sheets, so it could see every scene at once. It tracked how the pixels move from one frame to the next, which told it exactly how the camera moves — when it holds still, when it does a smooth pan, and when it does a fast snap. It picked out the real colours of the walls, the desks, the skin tones. It even measured the subtitles: when each word pops up, how big it is, how long it stays.
 
-I pasted the brief into Claude with my skill. It showed me a short preview first, I said yes, and it built the full episode: the store, the rain on the glass, the police lights, the characters, the voices, the subtitles, the music, the end-screen buttons. A complete one-minute-fifty-six-second episode.
+And then it found the secret sauce: the lens. These videos look like a fisheye, but not a cheap bulging one. Claude measured how the straight lines bend toward the edges and figured out it's a stereographic lens — basically a wide lens that keeps faces looking normal while still showing a huge view. I didn't even know that was a thing. Claude found it from one video.
 
-And then I just… uploaded it. I wrote a caption, added the green and red choice, hit post, and honestly, I didn't expect anything. It's a brand-new page with zero followers. So I put my phone down and went to do my other work.
+Then it rebuilt everything in 3D, from code. No stock footage, no image generator. Every room, every desk, every door, every character — all built from simple 3D shapes with flat cartoon colours and thick black outlines. Then that wide lens goes on top, like putting a real lens on a real camera.
 
----
+The characters have proper faces. They can look scared, angry, worried, they can even cry. And the arms use something called inverse kinematics, which sounds very smart, but it basically means Claude says "hand, go there," and the elbow and shoulder figure out the rest. That's how my hands can press a lock button, hold a walkie-talkie, or grab a door handle in the videos.
 
-The next day, I opened Instagram. And the video had blown up.
+The voices come from ElevenLabs. Claude writes every line with emotions — whispering, panicking, crying — generates the voices, cuts out the silences so there's no dead air, and even adds effects. A voice through a walkie-talkie. A voice muffled behind a glass door. A creepy voice over a school speaker. And the mouths move with the voice automatically.
 
-Four hundred thousand views. Overnight. From a page that didn't exist a few days ago. Today that same video is sitting at four hundred and seventy-nine thousand views. And just from that one video, the page got around five hundred followers.
+And every sound effect and every bit of music? Also made in code. The rain, the door slams, the heartbeat at the end, the horror stings. All original. So no copyright strikes. My channel thanks Claude for that.
 
-And the comments! Hundreds of people arguing: "Keep it locked, the girl has a knife!" "No, the cop is fake, look at the roof!" Exactly what I hoped would happen.
+And then I packed all of it into one skill. You upload one file to Claude, give it a story, and it builds the whole video.
 
-So, quick check on the challenge. One video with one hundred thousand views? Done. On day one. Half the challenge complete. But we still needed one thousand followers.
+Oh, and quick side note — because of your comments, I also updated the skill. Some of you said it made a 2D video, or it never asked for your ElevenLabs key. Fair. The new version always builds real 3D — it actually tests the 3D renderer before it starts, so it never falls back to 2D. It works inside Claude's own sandbox now. And it asks for your ElevenLabs key at the start and tells you exactly what's wrong if a voice fails. So, comment section: you complained, I fixed it. You're welcome.
 
----
-
-Day two. And this is where the format becomes a cheat code, because the audience literally told me what to make next. The comments voted, so I made Part Two, continuing straight from the freeze frame, following the choice they picked.
-
-In Part Two, you unlock the door, and everything goes wrong. The girl and the cop fight, you escape out into the rain, and you hear someone pounding on the inside of the police car. Someone's locked in the back seat. And the episode ends on a new choice: open the car door, or run to the highway.
-
-Same process: the story with Gemini, the brief into Claude, the video out. And Part Two blew up too. Over one hundred thousand views — it's at one hundred and eleven thousand now. And the page jumped to around nine hundred followers.
-
-Now this is important. Part Two worked so well because people who watched Part One came back looking for it. That's the power of a series. Every episode is a reason to follow the page, because nobody wants to miss the next part.
+Okay. Skill ready. Page ready. Ego still slightly hurt. Time to post.
 
 ---
 
-Day three. Now I wanted to test something. Does this only work with one story, or can the skill handle any topic? So I changed the topic completely.
+Day one. And honestly, the hardest part wasn't making the video. The skill does that. The hard part was deciding WHAT to make.
 
-I made an 80s sci-fi horror episode. You're riding your BMX home at night in 1986, talking to your best friend on a walkie-talkie. Suddenly every streetlight in town goes out, one by one. There's a red glow behind the fence of an old power plant. And then your friend's voice comes from two places at once. Once through the walkie-talkie, saying "I'm still in my basement, it's not me" — and once from the woods, begging you to come through the fence. Same voice. One of them is your best friend. The other one is a trap.
+Because I had a dangerous thought: what if I could finish the whole challenge… with the very first video?
 
-Totally different world, different characters, different lighting, a synth score, and the skill built all of it. And in just one day, it got over thirty thousand views. It's at thirty-one thousand now.
+So I went back to that page and studied it properly. Which videos went viral, and why. And I noticed a pattern: the big ones all start with a normal, boring moment, then something goes wrong, there's someone at a door, and you have to make a choice where both options feel like a terrible idea.
 
-And with that, we crossed one thousand followers.
+So I sat down with Gemini and started brainstorming. And to make this easier, I wrote a special prompt — my viral script prompt. You paste it into Gemini, ChatGPT or Claude, give it any topic, and it writes a full director's brief, around one minute fifty seconds. It follows six stages: a normal moment, a red flag, a little bit of false hope, peak tension, a fifty-fifty twist where you don't know who's lying, and then a freeze frame with two buttons, green or red. Every character gets their own subtitle colour, and the big twist usually comes through a phone notification. And yes, this prompt now comes free with the skill.
 
-Challenge complete. One hundred thousand views on a single video — actually four hundred and seventy-nine thousand. And one thousand followers — actually one thousand one hundred and eighty-three. Both targets, crushed. In three days. Not even seven.
+So after a lot of "nah… nah… ooh, maybe…" here's the story I picked.
+
+It's two in the morning. You're working the night shift alone at a gas station. A girl runs in, soaking wet, screaming: "Lock the door! A car has been following me!" So you hit the lock. Then a police car pulls in. The officer bangs on the glass and says: "She's the dangerous one. She just attacked someone. Open the door." And the girl whispers: "That's not a real cop. Look at the roof — there's no unit number. He doesn't even have a radio." And then… you notice something in her pocket.
+
+So who's lying? Unlock the door, or keep it locked?
+
+I gave the brief to Claude with my skill. It showed me a short preview first, I said yes, and it built the full episode. The store, the rain on the glass, the police lights flashing, the characters, the voices, the subtitles, the music, the buttons at the end. A complete episode.
+
+And then I uploaded it. Wrote a caption, added the green and red choice, hit post… and I'll be honest, I expected nothing. It's a brand-new page. Zero followers. Who's going to see this? My mom? She doesn't even have Instagram.
+
+So I put my phone down and went back to my normal work.
 
 ---
 
-And I want to be honest with you here, because I think that's more useful than just showing you the wins. Not every video blows up. After the challenge I kept posting: a finale for the gas station series got around thirty thousand views. A Season Two premiere got about nine thousand. A brand-new school series got around five thousand on its first day. And that's completely normal. Some videos hit, some don't. The algorithm tests every video. The skill doesn't guarantee views — nothing does. What it gives you is the ability to post high-quality videos consistently, without a team, without spending days on each one. And consistency plus a great niche is how pages grow.
+Next morning. I open Instagram. [beat] And my phone is… not okay.
 
-Right now, the page has six hundred and fifty-one thousand views in the last thirty days. And here's the crazy part: I've already started getting brand deal messages. Two or three brands have reached out about sponsoring the page. From a page that's only a few days old, built entirely with AI.
+Notifications everywhere. And the video? Four hundred thousand views. Overnight. On a page that didn't exist a few days ago. [show the reel] And today that same video is sitting at four hundred and seventy-nine thousand views.
+
+And just from that one video, the page got around five hundred followers.
+
+And the comments were chaos. Hundreds of people fighting: "Keep it locked, the girl has a knife!" "No bro, the cop is fake, look at the roof!" "Why is nobody talking about the radio?!" Exactly what I wanted.
+
+So, challenge check. One video with one hundred thousand views? Done. On day one. I almost screenshotted it and replied to that comment right there. But no. We still needed one thousand followers. Half the challenge done. Half to go.
 
 ---
 
-So let me quickly give you the lessons, because these work no matter what you're posting.
+Day two. And this is where this format becomes a cheat code. Because the audience literally tells you what to make next. The comments voted. So I made Part Two, starting from the exact frame where Part One froze, following the choice they picked.
 
-One: pick a niche with huge views and very few creators. Don't fight a million people for attention. Find the gap.
+In Part Two, you unlock the door, and everything goes wrong. The girl and the cop fight, you run out into the rain, and then you hear someone pounding on the inside of the police car. Someone is locked in the back seat. And it ends on a new choice: open the car door, or run to the highway.
 
-Two: hook people in the first second. Start in the middle of the action, with a time and a place on screen, like "Friday, 2:14 AM." No intros, no "one day."
+Same process. Story with Gemini, brief into Claude, video out. And Part Two blew up too. Over one hundred thousand views — it's at one hundred and eleven thousand now. And the page jumped to around nine hundred followers.
 
-Three: end on a choice. Two options, green and red, where both feel dangerous. That one trick turns viewers into commenters, and comments push your video further.
+And here's why Part Two worked so well: everybody who watched Part One came back looking for it. That's the power of a series. Every episode is a reason to hit follow, because nobody wants to miss the next part.
 
-Four: make it a series. Part Two, Part Three, a finale. Every part gives people a reason to follow you.
+Nine hundred followers. So close. I could smell it.
+
+---
+
+Day three. Now I wanted to test something. Is this a one-hit wonder? Or can the skill handle anything? So I changed the topic completely.
+
+I made an 80s sci-fi horror episode. It's 1986. You're riding your BMX home at night, talking to your best friend on a walkie-talkie. Suddenly every streetlight in town goes out, one by one. There's a red glow behind the fence of an old power plant. And then your friend's voice comes from two places at once. Once through the walkie-talkie: "I'm still in my basement, it's not me!" And once from the woods, begging you to come through the fence. Same voice. One of them is your best friend. The other one is a trap.
+
+Totally different world. Different characters, different lighting, an 80s synth soundtrack. And the skill built all of it. In one day it got over thirty thousand views. It's at thirty-one thousand now.
+
+And with that… [beat] we crossed one thousand followers.
+
+Challenge. Complete. [celebration] One video with one hundred thousand views? We got four hundred and seventy-nine thousand. One thousand followers? We got one thousand one hundred and eighty-three. In three days. Not seven. Three.
+
+So to the guy who wrote that comment: [look at camera] thank you. Seriously. Your comment hurt my ego, but it grew my page.
+
+---
+
+Now, I want to be honest with you, because I think that's more useful than just flexing the wins. Not every video blows up. After the challenge I kept posting. The finale of the gas station series got around thirty thousand views. A Season Two premiere got about nine thousand. A brand-new school series got around five thousand on its first day. And that's totally normal. Some videos hit, some don't. Anyone who tells you every video goes viral is lying to you.
+
+The skill doesn't guarantee views. Nothing does. What it gives you is the ability to post good-looking videos consistently, without a team and without spending days on each one. And consistency, plus the right niche, is how pages grow.
+
+Right now the page has six hundred and fifty-one thousand views in the last thirty days. And the funniest part? Brands have already started messaging. Two or three of them reached out about sponsoring the page. A page that's a few days old. Built entirely with AI. While I was mostly doom-scrolling.
+
+---
+
+So let me quickly give you the lessons, because these work for any page.
+
+One: find the gap. Huge views, very few creators. Don't fight a million people for attention.
+
+Two: hook people in the first second. Start in the middle of the action, with a time and a place on screen — "Friday, 2:14 AM." No intros, no "one day."
+
+Three: end on a choice. Green or red, where both options feel dangerous. That one trick turns viewers into commenters, and comments push your video to more people.
+
+Four: make it a series. Part One, Part Two, the finale. Every part is a reason to follow.
 
 Five: post consistently. That's exactly where the skill saves you, because one video doesn't take days anymore.
 
-And six: be honest and be original. The voices are AI, so turn on Instagram's AI label. And always make your own characters and your own stories. Learn from other pages' style, but never copy their characters or their stories. That's how you build something that's actually yours.
+And six: keep it honest and original. The voices are AI, so turn on Instagram's AI label. And make your own characters and your own stories. Learn from other pages' style, but never copy their characters.
 
 ---
 
-Okay. Now the part you've been waiting for. What am I going to do with this page?
+Okay, before you go. Since a comment started this whole challenge, let's make the comments count again.
 
-I'm going to give this Instagram page away. To one of you.
+I'm giving away my skill for free to three people. Here's how: leave the best comment you can on this video. Not just "nice video." Tell me what page you'd build with it, or what story you'd make. And make sure you're subscribed, and you've joined my Telegram and WhatsApp channels — the links are in the description. In one week, I'll pick the three best comments and send them the skill, completely free. And I'll announce the winners on Telegram.
 
-Here's how it works. First: leave the best comment you can on this video. Not just "nice video" — tell me what you'd do with this page, or what story you'd make with the skill. I'll read them, and the best ones go into the final draw. Second: subscribe to this channel. Third: join my Telegram channel and follow my WhatsApp channel — both links are in the description.
-
-And here's the condition: the giveaway goes live as soon as my Telegram channel hits one thousand members. When it does, I'll go live on Telegram, pick one lucky winner from the best comments in front of everyone, and hand the page over to them.
-
-So the faster we hit one thousand on Telegram, the faster someone here gets a page that's already got over a thousand followers and over six hundred thousand views.
+And who knows, maybe your comment ends up being the next challenge.
 
 ---
 
-And if you don't want to wait for a giveaway, and you want to grow your own page just like this, you can get the exact same skill I used. It's not free, it's a paid skill, but I've kept the price really low so anyone can get it. And you also get the viral script prompt as a bonus. The link is in the description, or you can go to my website and buy it there. Upload it to Claude, write your story with the prompt, and start posting.
+And if you don't want to wait, and you want to grow your own page just like this, you can get the exact skill I used. It's a paid skill, but I've kept the price really low so anyone can get it. And you also get the viral script prompt as a bonus. The link is in the description, or just go to my website and grab it there. Upload it to Claude, write your story with the prompt, and start posting.
 
-That's it for today. Thank you so much for watching this one. Remember the giveaway rules: best comment, subscribe, and join both the Telegram and WhatsApp channels. If you make a video with the skill, tag me. I genuinely want to see what you create. See you in the next one. Bye bye!
+That's it for today. Thank you so much for watching. If you make a video with the skill, tag me, I genuinely want to see it. And if you ever leave me a comment that hurts my ego… [beat] I might just turn it into a video. See you in the next one. Bye bye!
