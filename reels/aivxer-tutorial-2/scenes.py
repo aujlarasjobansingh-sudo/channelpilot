@@ -1,7 +1,7 @@
 from common import *
 
 VO = "vo/vo48.wav"
-OUT = "out/preview_30s.mp4"
+OUT = "out/tutorial_part2.mp4"
 MUSIC_DB = -31
 LAST = IMG("last_thumb.jpg"); FAN1 = IMG("fan1.jpg"); FAN2 = IMG("fan2.jpg")
 
@@ -151,5 +151,26 @@ def p03(T0, D):
         bgdock(c, 2)
     return cam, draw
 
-C1 = cut_at("and", 15.5); C2 = cut_at("and", 26.5); C3 = cut_at("okay", 36.8)
+from scenes_c import *
+from scenes_d import *
+from scenes_e import *
+
+C1 = cut_at("and", 15.5, old=True); C2 = cut_at("and", 26.5, old=True); C3 = cut_at("okay", 36.8, old=True)
+W_ = lambda w, a: wt(w, a)
+CUTS = [("p05", "seven", 50), ("p06", "and", 64.5), ("p07", "so", 70.5), ("p08", "so", 89.5), ("p09", "and", 109.8), ("p10", "so", 139),
+        ("p11", "this", 161), ("p12", "and", W_("checked", 173) - .8), ("p13", "but", W_("days", 185)), ("p14", "so", 194.8), ("p15", "page", 202),
+        ("p16", "i", 223), ("p17", "and", 235), ("p18", "it", W_("split", 240) - .5), ("p19", "it", W_("picked", 255) - .5), ("p20", "then", 270),
+        ("p21", "then", 289), ("p22", "characters", 306.5), ("p23", "the", W_("voices", 320) - .6), ("p24", "and", W_("every", 343) - .6),
+        ("p25", "then", 357.5), ("p26", "oh", 360), ("p27", "okay", 389), ("p28", "day", 394.5), ("p29", "i", W_("went", 405) - .4),
+        ("p30", "so", W_("sat", 420) - .6), ("p31", "so", W_("nah", 450) - 1.5), ("p32", "and", 480.5), ("p33", "and", W_("uploaded", 495) - .6),
+        ("p34", "next", 511), ("p35", "comments", 529.5), ("p36", "day", 554), ("p37", "same", 583), ("p38", "and", W_("worked", 595) - 1.0),
+        ("p39", "day", 611), ("p40", "completely", 647.5), ("p41", "challenge", 660), ("p42", "now", 677), ("p43", "the", 706.8),
+        ("p44", "and", W_("funny", 726) - .5), ("p45", "here", 739), ("p46", "make", 768.5), ("p47", "okay", 790), ("p48", "and", 822.6),
+        ("p49", "that's", 838)]
+END = LINES[-1][1] + 1.6
+_starts = [("p04", C3)] + [(sid, cut_at(w, a)) for sid, w, a in CUTS]
+_fns = {k: v for k, v in globals().items() if k[:1] == "p" and k[1:].isdigit()}
 SCENES = [("p01", 0.0, C1, p01), ("p02", C1, C2, p02), ("p03", C2, C3, p03)]
+for i, (sid, st) in enumerate(_starts):
+    en = _starts[i + 1][1] if i + 1 < len(_starts) else END
+    SCENES.append((sid, st, en, _fns[sid]))
