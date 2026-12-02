@@ -1,0 +1,6 @@
+__pycache__/
+shots/
+out/
+vo/*.wav
+vo/raw/
+assets/voenv.npy
