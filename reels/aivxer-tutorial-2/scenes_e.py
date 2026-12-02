@@ -50,7 +50,7 @@ def p36(T0, D):
             P(c, t, t_voted, 640, 660, "comments voted", 30, "check")
             P(c, t, t_froze, 1280, 660, "Part 2 starts where Part 1 froze", 30, "check")
         if t >= t_unlock - .3:
-            idx = max(i for i, (a, _) in enumerate(clips) if t >= a)
+            idx = max([i for i, (a, _) in enumerate(clips) if t >= a] or [0])
             vwin(c, 300, 80, 820, vs[idx], int((t - clips[idx][0]) * FPS), "Gas Station · Part 2", a=wk(t, t_unlock - .3), sc=wsc(t, t_unlock - .3))
             for i, (s, t0, cc) in enumerate([("you unlock the door", t_unlock, "#ffffff"), ("everything goes wrong", t_wrong, RED), ("they start fighting", t_fight, "#ffffff"),
                                               ("you run into the rain", t_run, "#ffffff"), ("banging from the police car", t_bang, YEL), ("someone locked in the back seat", t_seat, YEL)]):
@@ -112,7 +112,7 @@ def p39(T0, D):
             ttl(c, t, t_test - .2, "Is this a one-time thing?", 400, 80)
             ttl(c, t, t_any, "...or can the skill make ANYTHING?", 560, 64, YEL)
         if t >= t_80 - .3:
-            idx = max(i for i, (a, _) in enumerate(clips) if t >= a)
+            idx = max([i for i, (a, _) in enumerate(clips) if t >= a] or [0])
             vwin(c, 300, 80, 820, vs[idx], int((t - clips[idx][0]) * FPS), "80s sci-fi horror · Episode 1", a=wk(t, t_80 - .3), sc=wsc(t, t_80 - .3))
             P(c, t, t_80, 1440, 160, "completely new topic", 28, "check")
             for i, (s, t0, cc) in enumerate([("1986 · BMX ride home at night", t_1986, "#ffffff"), ("best friend on a walkie-talkie", t_walk, "#9cdcfe"),

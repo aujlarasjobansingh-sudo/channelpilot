@@ -319,7 +319,7 @@ def p31(T0, D):
                 kk = wk(t, t_nah + i * .7, .25)
                 text(c, s, 960, 380 + i * 120, 70, "d", YEL if i == 2 else "#ffffff", kk, "c")
         else:
-            idx = max(i for i, (a, _) in enumerate(clips) if t >= a)
+            idx = max([i for i, (a, _) in enumerate(clips) if t >= a] or [0])
             vv = vs[idx]
             vwin(c, 300, 80, 820, vv, int((t - clips[idx][0]) * FPS), "Gas Station · Episode 1", a=wk(t, t_two - .3), sc=wsc(t, t_two - .3))
             tag(c, "THE STORY I PICKED", 1000, 160, wk(t, t_two, .3))
