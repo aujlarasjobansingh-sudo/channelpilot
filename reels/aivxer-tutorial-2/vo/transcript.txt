@@ -1,0 +1,152 @@
+    0.07-   14.69  So guys, one day I was just sitting at home channel. And like I usually do, I was reading the comments on my last video. You know, the one where I showed you my clawed skill. And most of the comments were really nice. Some people loved it, some people asked questions, some people sent me their videos.
+   14.92-   20.58  Love you guys. And then I saw this one comment. It said, bro, you keep giving us this skill.
+   20.84-   27.37  Why don't you use it yourself? Make your own page, grow it and show us. Challenge yourself first. And guys?
+   27.85-   29.38  ego got hurt. Like,
+   29.89-   31.62  I read it once.
+   31.85-   36.93  Then again, then again. I closed the app, opened it again, read it again, and I was like,
+   37.16-   40.01  Okay, okay, fair point. Because think about it.
+   40.23-   45.06  I made this skill. If anyone can grow a page with it, it should be me, right? So I said,
+   45.80-   51.21  Challenge accepted. And because my ego was still hurt, I made it even harder for myself.
+   51.43-   52.26  Seven days.
+   52.61-   58.28  Brand new Instagram page, zero followers, zero posts. I can only use my own skill.
+   58.53-   59.33  And the target is
+   59.56-   64.55  One video with 100,000 views and 1,000 followers in one week.
+   64.77-   68.04  And guys, what happened next honestly shocked me too.
+   68.26-   71.78  But let me tell you the whole story from the start. So, day zero.
+   72.17-   76.29  open my PC, full motivation. I'm ready. And then I realize.
+   76.58-   80.13  I have no idea what this page is going to be about. Zero ideas.
+   80.39-   81.64  Cooking? I can't cook.
+   81.99-   93.80  Fitness? Bro, look at me. Motivation quotes? There are already a million of those pages, and every single one is run by a guy standing next to a Lamborghini. So I did what every serious content creator does when he needs ideas.
+   94.02-   96.33  I opened Instagram and started doom scrolling.
+   96.58-   98.63  for research, obviously. One hour.
+   99.01-  102.53  Two hours. My tea went cold. My back started hurting.
+  102.76-  115.43  Somewhere in between, I watched like 40 cat videos. At this point, I wasn't doing research anymore. I was just wasting time with confidence. And then this video came up: a little 3D cartoon. First person, you're a student.
+  115.69-  120.23  sitting in class with an exam paper and something weird is happening outside the door.
+  120.45-  121.93  And right when it gets scary.
+  122.15-  123.91  The video freezes and asks,
+  124.13-  137.99  What would you do? Open the door or keep it locked? And I was like, okay, nice. Then I looked at the views: 30.7 million. Guys, I literally said, What out loud? 30 million views.
+  138.66-  145.64  Tune. So obviously, I open the page. 217,000 followers and only 21 posts.
+  145.89-  146.69  21.
+  147.08-  152.77  I posted more stories of my lunch than this page has posts, and every video is doing crazy numbers.
+  153.00-  161.13  1.2 million, 2 million, 4.6 million, 4.5 million, 4.4, and that's when it clicked in my head.
+  161.38-  167.33  This is the niche. And this is the most important part of this video. So listen, everybody chases what's popular.
+  167.56-  173.13  That's exactly why popular stuff is so crowded. The real gold is a niche where the views are huge.
+  173.35-  193.85  But almost nobody is making that content. And I checked, I searched for more pages doing these POV choice stories, and there were barely any. Why? Because making these the normal way is a headache. You need 3D software, an animator, characters, voice actors, sound effects, editing. One video can take a whole team days. But me? I don't need a team.
+  194.09-  194.66  I have a skill.
+  194.92-  198.69  So I closed Instagram, looked at myself in the black monitor screen, and said,
+  199.01-  199.69  We're doing this.
+  199.94-  201.83  my mom asked who I was talking to. Let's move on.
+  203.27-  203.75  page.
+  203.97-  207.24  I made a brand new account and named it POVX Official.
+  207.49-  216.17  POV because every video is from your point of view. I made this logo. Well, it's the bio. You are the main character. Animated POV thrillers and horror.
+  216.39-  222.47  And done. Page ready. Zero posts, zero followers, and a profile picture that looked way more confident than me.
+  223.43-  228.29  I had to make sure my skill could make videos in this exact style. Not kinda similar.
+  228.55-  235.88  The same feel. Otherwise, there's no point. So I took one of their videos, gave it to Claude, and said, recreate this style. And guys,
+  236.90-  237.64  blew my mind.
+  237.93-  258.52  Claude didn't just look at it and guess. It wrote its own little script and started measuring the video, like a scientist. It split the video into frames and put them on contact sheets so it could see every scene at once. It tracked how the pixels move from one frame to the next. And from that, it understood how the camera moves, when it stays still, when it does a smooth, slow pan.
+  258.73-  262.05  and when it does a fast snap, it picked the real colors from the video.
+  262.31-  267.69  Walls, the desks, the skin tones. It even measured the subtitles when each word pops up.
+  268.10-  270.09  big it is and how long it stays on screen.
+  270.47-  274.76  Then it found the secret, the lens. These videos look like a fish eye.
+  275.01-  276.74  but not a cheap bulging fisheye.
+  276.97-  285.73  Claude measured how the straight lines bend at the edges and figured out it's a stereographic lens. Basically, a wide lens that shows a lot of the room but keeps faces looking normal.
+  285.99-  287.17  I didn't even know that was a thing.
+  287.43-  288.93  Claude found it from one video.
+  289.16-  291.85  Then it rebuilt everything in 3D from code.
+  292.10-  304.58  No stock footage, no image generator. Every room, every desk, every door, every character is built from simple 3D shapes with flat cartoon colors and thick black outlines. And then that wide lens goes on top.
+  305.09-  306.60  A real lens on a real camera.
+  306.92-  314.69  Characters have proper faces. They can look scared, angry, worried. They can even cry. And the arms use something called inverse kinematics.
+  314.95-  316.97  Sounds very smart, but it just means Claude says.
+  317.19-  327.27  Hand go there, and the elbow and shoulder figure out the rest themselves. That's how my hands can press a lock button, hold a walkie-talkie, or grab a door handle in the videos. The voices come from 11 laps.
+  327.53-  332.36  Claude writes every line with emotions, whispering, panicking, crying, makes the voices.
+  332.58-  341.86  cuts out the silences so nothing feels slow, and even adds effects. A voice through a walkie-talkie. A voice muffled behind a glass door. A creepy voice over a school speaker.
+  342.12-  348.33  And the mouths move with the voice automatically. And every sound effect and all the music also made in code.
+  348.58-  357.38  The rain, the door slams, the heartbeat at the end, the horror sounds, all original. So no copyright strikes. My channel says thank you, Claude.
+  357.67-  371.88  Then I packed all of that into one skill. You upload one file to Claude, you give it a story, and it makes the whole video. Oh, and one more thing. Because of your comments, I also updated the skill. Some of you said it made a 2D video or it never asked for your 11 labs key.
+  372.13-  375.33  Fair enough. The new version always makes real 3D.
+  375.56-  381.70  It actually checks the 3D part works before starting so it doesn't fall back to 2D. It works inside Claude's own sandbox now.
+  381.93-  390.41  And it asks for your 11 labs key at the start. And if a voice fails, it tells you exactly what to fix. So yeah, you complained, I fixed it. You're welcome. Okay.
+  390.92-  391.49  Go ready.
+  391.72-  392.29  Page ready.
+  392.97-  394.21  Ego still a little bit hurt.
+  395.24-  415.96  Day one. And honestly, making the video wasn't the hard part. The skill does that. The hard part was deciding what to make because I had a dangerous thought in my head. What if I finished the whole challenge with the very first video? I went back to that page and studied it properly. Which videos went viral and why? And I saw a pattern. The big ones all start with a normal, boring moment.
+  416.58-  418.82  Something goes wrong. Then someone is at a door.
+  419.08-  424.42  and you have to make a choice where both options feel like a bad idea. So I sat down with Jem and I and started brainstorming.
+  424.81-  428.65  To make this easy, I wrote a special prompt, my viral script prompt.
+  428.87-  437.89  You paste it into Gemini, ChatGPT, or Claude, give it any topic, and it writes a full story plan for a video of around two minutes. It has six parts: a normal moment.
+  438.12-  440.29  a red flag, a little bit of false hope.
+  440.81-  441.32  Tension.
+  441.93-  459.24  50-50 twist where you don't know who's lying, and then a freeze frame with two buttons, green or red. Every character gets their own subtitle color, and the big twist usually comes through a phone notification. And yes, this prompt now comes free with the skill. So after a lot of nah, nah, ooh, maybe this, here's the story I picked.
+  459.69-  477.48  Two in the morning. You're working the night shift alone at a gas station. A girl runs in, totally wet from the rain, screaming, Lock the door. A car has been following me. So you hit the lock. Then a police car pulls in. The officer bangs on the glass and says, She's the dangerous one. She just attacked someone. Open the door. And the girl whispers, That's not a real cop.
+  477.70-  480.77  Look at his car. There's no number on the roof. He doesn't even have a radio.
+  481.03-  485.57  and then you notice something in her pocket. So who's lying? Unlock the door or keep it locked?
+  485.80-  491.08  I gave the story to Claude with my skill. It showed me a short preview first. I said yes, and it made the full episode.
+  491.33-  493.67  the store, the rain on the glass, the police lights.
+  494.02-  509.45  Characters, the voices, the subtitles, the music, the buttons at the end, everything. And then I uploaded it, wrote a caption, added the green and red choice, hit post, and honestly, I expected nothing. Brand new page, zero followers. Who's even going to see this? My mom? She doesn't even have Instagram.
+  509.70-  512.01  So I put my phone down and went back to my normal work.
+  512.23-  518.12  Next morning, I opened Instagram and my phone is going crazy. Notifications everywhere and the video.
+  518.41-  527.75  400,000 views overnight on a page that didn't even exist a few days ago. And today, that same video is at 479,000 views. And from that one video,
+  527.97-  529.77  page got around 500 followers.
+  530.28-  538.76  Comments were total chaos. People were fighting. Keep it locked. The girl has a knife. No, bro, the cop is fake. Look at the roof. Why is nobody talking about the radio?
+  539.37-  546.05  That's exactly what I wanted. So, challenge check, one video with 100,000 views, done. On day one.
+  546.28-  549.48  I almost went back and replied to that comment right there, but no, no.
+  549.80-  553.09  We still needed 1,000 followers. Half the challenge done?
+  553.41-  554.02  Half left.
+  554.31-  554.98  Day 2
+  555.21-  560.58  And this is where this format becomes a cheat code because the audience literally tells you what to make next.
+  560.90-  567.72  Comments voted, so I made part two. It starts from the exact moment where part one froze, and it follows the choice they picked.
+  568.20-  570.15  In part two, you unlock the door.
+  570.73-  571.81  Everything goes wrong.
+  572.04-  578.28  The girl and the cop start fighting. You run outside into the rain, and then you hear someone banging from inside the police car.
+  578.50-  581.86  someone is locked in the back seat and it ends on a new choice.
+  582.12-  582.98  Open the car door?
+  583.24-  587.72  or run to the highway. Same process. Story with Gemini, story into Claude.
+  587.94-  588.45  video out.
+  589.13-  593.93  two blew up to over 100,000 views. It's at 111,000 now.
+  594.15-  612.26  And the page went up to around 900 followers. And part two worked so well because everyone who watched part one came back looking for it. That's the power of a series. Every part is a reason to follow because nobody wants to miss what happens next. 900 followers. So close, I could smell it. Day three.
+  613.09-  617.96  I wanted to test something. Is this a one-time thing? Or can the skill make anything?
+  618.41-  630.63  So I changed the topic completely. I made an 80s sci-fi horror episode. It's 1986. You're riding your BMX home at night, talking to your best friend on a walkie-talkie. Suddenly, every streetlight in town goes out.
+  630.85-  631.56  one by one.
+  631.81-  634.53  There's a red glow behind the fence of an old power plant.
+  634.76-  637.70  And then your friend's voice comes from two places at once.
+  637.93-  638.85  from the walkie-talkie.
+  639.14-  644.87  I'm still in my basement. It's not me. And from the woods, begging you to come through the fence. Same voice.
+  645.09-  646.41  One of them is your best friend.
+  646.66-  647.88  The other one is a trap.
+  648.17-  649.22  completely different world.
+  649.54-  658.60  Different characters, different lights, an 80-synth soundtrack, and the skill made all of it. In one day, it got over 30,000 views. It's at 31,000 now.
+  659.17-  663.05  That? We crossed 1,000 followers. Challenge complete.
+  663.27-  667.97  One video with 100,000 views, we got 479,000.
+  668.20-  676.65  1,000 followers, we got 1,183. And not in seven days, in three. So to the guy who wrote that comment,
+  677.00-  688.01  Thank you, bro. Seriously. You hurt my ego, but you grew my page. Now, let me be honest with you for a second, because I think that's more useful than just showing off. Not every video blows up.
+  688.26-  696.20  After the challenge, I kept posting. The finale of the gas station story got around 30,000 views. The season two first episode got around 9,000.
+  696.52-  699.56  brand new school story got around 5,000 on its first day.
+  699.85-  701.61  And that's totally normal.
+  701.86-  706.85  Some videos hit, some don't. Anyone who says every video goes viral is lying to you.
+  707.08-  718.21  The skill doesn't guarantee views. Nothing does. What it does is let you post good looking videos again and again, without a team and without spending days on every video.
+  718.44-  726.98  And posting consistently in the right niche is how a page grows. Right now, the page has 651,000 views in the last 30 days.
+  727.21-  728.10  And the funny part?
+  728.42-  729.96  Friends have already started messaging.
+  730.25-  739.24  Two or three of them reached out about sponsoring the page. A page that's a few days old, made completely with AI by a guy who was mostly doom scrolling.
+  739.78-  742.79  Here are the lessons really quick. These work for any page.
+  743.01-  743.37  One?
+  743.62-  746.57  Find the gap. Huge views, very few creators.
+  746.82-  748.77  Don't fight a million people for attention.
+  750.02-  751.17  in the first second.
+  751.49-  755.05  Start right in the action with a time and place on screen.
+  755.27-  756.74  Friday, 2.14 a.m.
+  756.97-  758.57  No long intros. Three.
+  758.85-  759.97  End on a choice.
+  760.23-  768.23  Green or red, and both should feel dangerous. That one trick turns viewers into commenters, and comments push your video to even more people.
+  769.06-  769.99  Make it a series.
+  770.21-  770.76  Part 1.
+  771.14-  773.99  2. The finale. Every part is a reason to follow.
+  774.25-  774.63  Five.
+  774.85-  780.10  post regularly. That's exactly where the skill helps because one video doesn't take days anymore.
+  780.36-  796.39  And six, keep it honest and original. The voices are AI. So turn on Instagram's AI label and make your own characters and your own stories. Learn from other pages' style, but don't copy their characters. Okay, before you go, a comment started this whole challenge.
+  796.68-  805.96  So let's make the comments count again. I'm giving my skill away for free to three people. Here's how: leave the best comment you can on this video, not just nice video.
+  806.18-  816.58  Tell me what page you'd make with it or what story you'd create. Make sure you're subscribed and that you've joined my Telegram and WhatsApp channels. The links are in the description. In one week, I'll pick the three best comments.
+  816.81-  819.81  Send them the skill for free and announce the winners on Telegram.
+  820.04-  827.69  And who knows? Maybe your comment becomes my next challenge. And if you don't want to wait and you want to grow your own page like this, you can get the exact skill I used.
+  828.07-  836.97  paid skill, but I've kept the price really low so anyone can get it. And you also get the viral script prompt as a bonus. The link is in the description, or just go to my website and get it from there.
+  837.22-  851.52  Upload it to Claude, write your story with the prompt, and start posting. That's it for today. Thank you so much for watching. If you make a video with the skill, tag me. I really want to see it. And if you ever write a comment that hurts my ego, don't worry. I'll just turn it into a video. See you in the next one. Bye-bye.
