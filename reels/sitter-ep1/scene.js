@@ -111,7 +111,7 @@ const track = (t, keys) => {
   for (let i = 1; i < keys.length; i++) if (t <= keys[i][0]) { const k = sineIO(seg(t, keys[i - 1][0], keys[i][0])), a = keys[i - 1][1], b = keys[i][1]; return typeof a === 'number' ? lerp(a, b, k) : a.clone().lerp(b, k); }
   return cl(keys[keys.length - 1][1]);
 };
-function setVis(ch, v) { ch.root.visible = v; [...ch.hands, ...(ch.feet || ch.boots || ch.shoes), ch.armL.a, ch.armL.j, ch.armL.b, ch.armR.a, ch.armR.j, ch.armR.b, ch.legL.a, ch.legL.j, ch.legL.b, ch.legR.a, ch.legR.j, ch.legR.b].forEach(m => m.visible = v); }
+function setVis(ch, v) { ch.root.visible = v; if (ch.shadow) ch.shadow.visible = v; [...ch.hands, ...(ch.feet || ch.boots || ch.shoes), ch.armL.a, ch.armL.j, ch.armL.b, ch.armR.a, ch.armR.j, ch.armR.b, ch.legL.a, ch.legL.j, ch.legL.b, ch.legR.a, ch.legR.j, ch.legR.b].forEach(m => m.visible = v); }
 const headOf = ch => ch.head.getWorldPosition(V(0, 0, 0));
 const flick = (t, a, b, rate = 17) => t > a && t < b && Math.sin(t * rate) * Math.sin(t * rate * 2.3) > 0.1;
 
