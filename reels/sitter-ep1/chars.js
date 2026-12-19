@@ -72,6 +72,18 @@ export function placeArm(arm, wrist, side, bf, visible) {
   const sl = S.clone().lerp(E, 0.7); orient(arm.sleeve, S, sl); orient(arm.upper, sl, E);
 }
 
+// ------------------------------------------------------------------ contact shadow, blink, idle life
+let _shTex = null;
+function shadowTex() { if (_shTex) return _shTex; const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d');
+  const gr = g.createRadialGradient(64, 64, 0, 64, 64, 64); gr.addColorStop(0, 'rgba(0,0,0,0.62)'); gr.addColorStop(0.55, 'rgba(0,0,0,0.32)'); gr.addColorStop(1, 'rgba(0,0,0,0)');
+  g.fillStyle = gr; g.fillRect(0, 0, 128, 128); _shTex = new THREE.CanvasTexture(c); _shTex.colorSpace = THREE.SRGBColorSpace; return _shTex; }
+export function makeShadow(r) { const m = add(new THREE.Mesh(new THREE.PlaneGeometry(r * 2, r * 2), noOutline(new THREE.MeshBasicMaterial({ map: shadowTex(), transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2 }))));
+  m.rotation.x = -Math.PI / 2; m.renderOrder = 1; return m; }
+function placeShadow(sh, root, p) { if (!sh) return; sh.visible = p.shadow !== false; sh.position.set(p.x, (p.y || 0) + (p.shadowY || 0) + 0.008, p.z); }
+// natural blink: ~every 3-5 s, 0.15 s long, deterministic per character seed
+export function blinkAmt(t, seed) { const per = 3.3 + (seed % 3) * 0.7, ph = ((t + seed * 1.37) % per + per) % per; return ph < 0.15 ? Math.sin(ph / 0.15 * Math.PI) : 0; }
+const idle = (t, seed) => ({ br: Math.sin(t * 2.1 + seed) * 0.006, yaw: Math.sin(t * 0.63 + seed * 2.1) * 0.035 + Math.sin(t * 1.7 + seed) * 0.012, pitch: Math.sin(t * 0.81 + seed * 1.3) * 0.022, roll: Math.sin(t * 0.47 + seed) * 0.02 });
+
 // ------------------------------------------------------------------ generic limb
 function makeLimb(r1, r2, c1, c2) {
   return { a: unitCyl(r1, r1 * 0.92, c1), j: sph(r1 * 0.98, c1 === c2 ? c1 : c2, 0, 0, 0, null, 18), b: unitCyl(r2, r2 * 0.85, c2) };
@@ -100,12 +112,12 @@ export function makeMaya(o = {}) {
   cap.position.y = 0.04; cap.rotation.x = -0.3;
   // wet strands plastered along the sides of the face (kept clear of the eyes)
   const strands = [[-0.1, 0.02, 0.055, 0.12, 0.1], [0.102, 0.01, 0.055, -0.12, 0.1], [-0.085, 0.07, 0.075, 0.5, 0.06], [0.08, 0.075, 0.078, -0.55, 0.06], [-0.02, 0.118, 0.07, 1.25, 0.05]];
-  for (const [x, y, z, rz, len] of strands) { const s = capsule(0.017, len, hair, head); s.position.set(x, y, z); s.rotation.set(0.15, 0, rz); s.scale.set(1, 1, 0.5); }
+  if (o.wet !== false) for (const [x, y, z, rz, len] of strands) { const s = capsule(0.017, len, hair, head); s.position.set(x, y, z); s.rotation.set(0.15, 0, rz); s.scale.set(1, 1, 0.5); }
   for (const [x, z] of [[-0.08, -0.06], [0, -0.1], [0.08, -0.06], [-0.04, -0.09], [0.04, -0.09]]) { const s = capsule(0.032, 0.16, hair, head); s.position.set(x, -0.1, z); s.scale.set(1, 1, 0.6); }
   // face
   const face = {};
   face.eyes = [-1, 1].map(s => {
-    const e = new THREE.Group(); e.position.set(s * 0.042, 0.035, 0.1135); e.rotation.y = s * 0.3; head.add(e);
+    const e = new THREE.Group(); e.position.set(s * 0.042, 0.035, 0.1095); e.rotation.y = s * 0.36; head.add(e);
     const white = add(new THREE.Mesh(new THREE.CircleGeometry(0.029, 28), noOutline(new THREE.MeshBasicMaterial({ color: '#ffffff' }))), e);
     const ring = add(new THREE.Mesh(new THREE.RingGeometry(0.029, 0.0335, 32), INK), e);
     const pupil = add(new THREE.Mesh(new THREE.CircleGeometry(0.012, 18), INK), e); pupil.position.z = 0.001;
@@ -115,6 +127,8 @@ export function makeMaya(o = {}) {
   });
   face.brows = [-1, 1].map(s => { const b = capsule(0.0065, 0.036, '#1f1714', head); b.position.set(s * 0.045, 0.085, 0.111); b.rotation.z = Math.PI / 2; return b; });
   face.nose = sph(0.014, skin, 0, 0.005, 0.116, head, 14);
+  if (o.blush) for (const sx of [-1, 1]) { const b = add(new THREE.Mesh(new THREE.CircleGeometry(0.016, 20), noOutline(new THREE.MeshBasicMaterial({ color: o.blush, transparent: true, opacity: 0.55 }))), head); b.position.set(sx * 0.066, -0.018, 0.098); b.rotation.y = sx * 0.6; b.scale.set(1.3, 0.8, 1); }
+  if (o.lashes) face.eyes.forEach((E, i) => { const sx = i ? 1 : -1; for (const a of [0.35, 0.75]) { const l = capsule(0.0028, 0.012, '#1f1714', E.e); l.position.set(sx * Math.cos(a) * 0.034, Math.sin(a) * 0.034, 0.001); l.rotation.z = -sx * (Math.PI / 2 - a) ; } });
   face.mouth = add(new THREE.Mesh(new THREE.CircleGeometry(0.02, 24), noOutline(new THREE.MeshBasicMaterial({ color: '#3a1716' }))), head); face.mouth.position.set(0, -0.045, 0.1125);
   face.tears = [-1, 1].map(s => { const t = sph(0.007, '#bfe6ff', s * 0.05, -0.0, 0.112, head, 10); t.scale.set(0.8, 1.4, 0.6); t.material = noOutline(new THREE.MeshBasicMaterial({ color: '#c8ecff' })); return t; });
   // limbs + hands + feet
@@ -129,13 +143,16 @@ export function makeMaya(o = {}) {
   const tip = add(new THREE.Mesh(new THREE.ConeGeometry(0.013, 0.04, 4), M('#d9dee5')), knife); tip.rotation.x = -Math.PI / 2; tip.position.set(0, 0.002, -0.215); tip.scale.set(0.45, 1, 1);
   const glint = glowSprite('#ffffff', 0.12, knife); glint.position.set(0.01, 0.01, -0.17);
   knife.rotation.set(0, 0, 0); knife.position.set(0, 0, -0.01); knife.scale.setScalar(1.35);
-  return { root, torso, head, face, armL, armR, legL, legR, hands, feet, knife, glint, pocket, k };
+  const shadow = makeShadow(0.3 * k);
+  return { root, torso, head, face, armL, armR, legL, legR, hands, feet, knife, glint, pocket, k, shadow, seed: o.seed || 1 };
 }
 // pose = { x, z, yaw, hipY, lean, twist, side, headYaw, headPitch, handL, handR (world V3), handLdir, handRdir, footL, footR (world V3), expr }
 export function poseMaya(m, p, t, mouth) {
   m.root.position.set(p.x, p.y || 0, p.z); m.root.rotation.y = p.yaw;
-  m.torso.position.set(0, p.hipY, 0); m.torso.rotation.set(p.lean, p.twist || 0, p.side || 0, 'YXZ');
-  m.head.rotation.set(p.headPitch || 0, p.headYaw || 0, p.headRoll || 0, 'YXZ');
+  const il = idle(t, m.seed || 1);
+  m.torso.position.set(0, p.hipY + il.br, 0); m.torso.rotation.set(p.lean + il.br * 1.5, p.twist || 0, p.side || 0, 'YXZ');
+  m.head.rotation.set((p.headPitch || 0) + il.pitch, (p.headYaw || 0) + il.yaw, (p.headRoll || 0) + il.roll, 'YXZ');
+  placeShadow(m.shadow, m.root, p);
   m.root.updateMatrixWorld(true);
   const k = m.k || 1;
   const sh = s => m.torso.localToWorld(V(s * 0.19, 0.47, 0));
@@ -159,13 +176,13 @@ export function poseMaya(m, p, t, mouth) {
   const open = e.eyes ?? 1, worry = e.worry ?? 0, cold = e.cold ?? 0;
   m.face.eyes.forEach((E, i) => {
     const s = i ? 1 : -1;
-    E.e.scale.set(1 + 0.1 * (open - 1), Math.max(0.15, open), 1);
+    E.e.scale.set(1 + 0.1 * (open - 1), Math.max(0.08, open * (1 - 0.92 * blinkAmt(t, m.seed || 1))), 1);
     E.lid.visible = cold > 0.01; E.lid.position.y = 0.03 - 0.05 * cold; E.lid.scale.set(1.05, 1, 1);
     E.pupil.scale.setScalar(e.pupil ?? 1); E.pupil.position.set((e.gx || 0) * 0.012, (e.gy || 0) * 0.01, 0.001);
     E.shine.position.set(0.005 + (e.gx || 0) * 0.012, 0.006 + (e.gy || 0) * 0.01, 0.002);
     const b = m.face.brows[i];
     b.position.y = 0.088 + 0.012 * worry - 0.006 * cold + 0.01 * (open - 1);
-    b.rotation.z = Math.PI / 2 + s * (0.42 * worry - 0.08 * cold);
+    b.rotation.z = Math.PI / 2 - s * (0.42 * worry - 0.08 * cold);
   });
   const mo = Math.min(1, (e.mouthBase ?? 0.1) + (mouth || 0) * (cold > 0.3 ? 0.45 : 1));
   m.face.mouth.scale.set(cold > 0.5 ? 1.3 : 1 - 0.2 * mo, 0.18 + mo * 0.95, 1);
@@ -286,7 +303,7 @@ export function makeSam(o = {}) {
   const hs = sph(0.117, skin, 0, 0.03, 0, head); hs.scale.set(0.98, 1.1, 1);
   sph(0.028, skin, -0.114, 0.02, 0, head, 12); sph(0.028, skin, 0.114, 0.02, 0, head, 12);
   const cap = add(new THREE.Mesh(new THREE.SphereGeometry(0.125, 28, 16, 0, Math.PI * 2, 0, Math.PI * 0.5), M(hair)), head); cap.position.y = 0.05; cap.rotation.x = -0.18;
-  for (const [x, z, rz] of [[-0.06, 0.09, 0.5], [0.0, 0.11, 0.1], [0.06, 0.095, -0.45], [-0.1, 0.03, 0.9], [0.1, 0.03, -0.9]]) {
+  if (!o.cap) for (const [x, z, rz] of [[-0.06, 0.09, 0.5], [0.0, 0.11, 0.1], [0.06, 0.095, -0.45], [-0.1, 0.03, 0.9], [0.1, 0.03, -0.9]]) {
     const st = capsule(0.022, 0.06, hair, head); st.position.set(x, 0.13, z); st.rotation.set(0.9, 0, rz); st.scale.set(1, 1, 0.6); }
   const face = {};
   face.eyes = [-1, 1].map(s => {
@@ -301,7 +318,7 @@ export function makeSam(o = {}) {
   sph(0.015, skin, 0, 0.0, 0.117, head, 12);
   face.mouth = add(new THREE.Mesh(new THREE.CircleGeometry(0.02, 20), noOutline(new THREE.MeshBasicMaterial({ color: '#3a1716' }))), head); face.mouth.position.set(0, -0.048, 0.112);
   face.smirk = add(new THREE.Mesh(new THREE.RingGeometry(0.026, 0.033, 24, 1, Math.PI * 1.08, Math.PI * 0.84), INK), head); face.smirk.position.set(0.006, -0.03, 0.1135); face.smirk.visible = false;
-  face.stubble = add(new THREE.Mesh(new THREE.SphereGeometry(0.119, 24, 12, 0, Math.PI * 2, Math.PI * 0.62, Math.PI * 0.3), noOutline(new THREE.MeshBasicMaterial({ color: '#6b5242', transparent: true, opacity: 0.28 }))), head); face.stubble.position.y = 0.03;
+  face.stubble = add(new THREE.Mesh(new THREE.SphereGeometry(0.1185, 64, 32, Math.PI * 0.05, Math.PI * 0.9, Math.PI * 0.64, Math.PI * 0.26), noOutline(new THREE.MeshBasicMaterial({ color: '#5e4636', transparent: true, opacity: 0.2, depthWrite: false }))), head); face.stubble.position.y = 0.03; face.stubble.visible = o.stubble !== false;
   const armL = makeLimb(0.058, 0.048, sleeve, sleeve), armR = makeLimb(0.058, 0.048, sleeve, sleeve);
   const legL = makeLimb(0.075, 0.062, jeans, jeans), legR = makeLimb(0.075, 0.062, jeans, jeans);
   const hands = [-1, 1].map(s => { const g = new THREE.Group(); scene.add(g); const p = sph(0.038, skin, 0, 0, 0, g); p.scale.set(0.95, 0.62, 1.25);
@@ -329,13 +346,16 @@ export function makeSam(o = {}) {
   const glint = glowSprite('#ffffff', 0.07, gun); glint.position.set(0.012, 0.05, -0.1); glint.material.opacity = 0.5;
   gun.scale.setScalar(1.8); gun.visible = false;
   // red marks on the wrists (he was "cuffed")
-  return { root, torso, head, face, armL, armR, legL, legR, hands, shoes, gun, glint, capG, hoodG, phone, phoneGlow, photo };
+  const shadow = makeShadow(0.38);
+  return { root, torso, head, face, armL, armR, legL, legR, hands, shoes, gun, glint, capG, hoodG, phone, phoneGlow, photo, shadow, seed: o.seed || 2 };
 }
 // p: { x, z, yaw, hipY, lean, twist, headYaw, headPitch, handL, handR, handLdir, handRdir, footL, footR, gun, expr:{eyes, worry, smirk, pupil, gx, gy} }
 export function poseSam(o, p, t, mouth) {
   o.root.position.set(p.x, p.y || 0, p.z); o.root.rotation.y = p.yaw;
-  o.torso.position.set(0, p.hipY ?? 1.0, 0); o.torso.rotation.set(p.lean || 0, p.twist || 0, p.side || 0, 'YXZ');
-  o.head.rotation.set(p.headPitch || 0, p.headYaw || 0, p.headRoll || 0, 'YXZ');
+  const il = idle(t, o.seed || 2);
+  o.torso.position.set(0, (p.hipY ?? 1.0) + il.br, 0); o.torso.rotation.set((p.lean || 0) + il.br * 1.5, p.twist || 0, p.side || 0, 'YXZ');
+  o.head.rotation.set((p.headPitch || 0) + il.pitch, (p.headYaw || 0) + il.yaw, (p.headRoll || 0) + il.roll, 'YXZ');
+  placeShadow(o.shadow, o.root, p);
   o.root.updateMatrixWorld(true);
   const fwd = V(0, 0, 1).transformDirection(o.root.matrixWorld), right = V(1, 0, 0).transformDirection(o.root.matrixWorld);
   for (const [s, L, hand, H, dir] of [[-1, o.armL, p.handL, o.hands[0], p.handLdir], [1, o.armR, p.handR, o.hands[1], p.handRdir]]) {
@@ -354,10 +374,10 @@ export function poseSam(o, p, t, mouth) {
   const e = p.expr || {}, open = e.eyes ?? 1, worry = e.worry ?? 0, smirk = e.smirk ?? 0;
   o.face.eyes.forEach((E, i) => {
     const s = i ? 1 : -1;
-    E.e.scale.set(1, Math.max(0.15, open), 1);
+    E.e.scale.set(1, Math.max(0.08, open * (1 - 0.92 * blinkAmt(t, o.seed || 2))), 1);
     E.lid.visible = smirk > 0.05; E.lid.position.y = 0.03 - 0.04 * smirk;
     E.pupil.scale.setScalar(e.pupil ?? 1); E.pupil.position.set((e.gx || 0) * 0.01, (e.gy || 0) * 0.008, 0.001);
-    const b = o.face.brows[i]; b.position.y = 0.078 + 0.012 * worry - 0.008 * smirk; b.rotation.z = Math.PI / 2 + s * (0.4 * worry - 0.25 * smirk);
+    const b = o.face.brows[i]; b.position.y = 0.078 + 0.012 * worry - 0.008 * smirk; b.rotation.z = Math.PI / 2 - s * (0.4 * worry - 0.25 * smirk);
   });
   const mo = Math.min(1, (e.mouthBase ?? 0.08) + (mouth || 0));
   o.face.mouth.scale.set(1 - 0.2 * mo, 0.15 + mo * 0.95, 1);

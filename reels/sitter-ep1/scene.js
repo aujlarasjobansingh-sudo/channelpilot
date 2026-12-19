@@ -16,10 +16,10 @@ const T = { OPEN: 5.25, CUT_K: 9.0, PHONE: 15.6, MOTION: 16.0, UP: 21.6, DOOR: 2
 const LIGHTNING = [2.3, 25.9, 46.3, 53.0, 88.0, 104.2];
 
 // ---------------- cast
-const lily = makeMaya({ scale: 0.62, headScale: 1.38, hood: '#ff9fc0', hoodDark: '#f08aae', legs: '#ff9fc0', skin: '#f0c4a4', hair: '#6b4226', bun: true, feet: '#ffffff' });
+const lily = makeMaya({ scale: 0.62, headScale: 1.38, hood: '#ff9fc0', hoodDark: '#f08aae', legs: '#ff9fc0', skin: '#f0c4a4', hair: '#6b4226', bun: true, feet: '#ffffff', wet: false, blush: '#ff8aa8', lashes: true, seed: 5 });
 lily.knife.visible = false;
-const tyler = makeSam({ jacket: '#c0392b', jacketD: '#9e2b20', jeans: '#2f3f5c', skin: '#e2ae8b', hair: '#5a3a22', shoe: '#f2f2ee', cap: '#1f3460', capBrim: '#1f3460' });
-const man = makeSam({ jacket: '#2b3a35', jacketD: '#1f2b27', jeans: '#23262e', skin: '#d8a27d', hair: '#3a2a20', shoe: '#2a2a2a', hood: '#2b3a35', hoodD: '#1f2b27' });
+const tyler = makeSam({ jacket: '#c0392b', jacketD: '#9e2b20', jeans: '#2f3f5c', skin: '#e2ae8b', hair: '#5a3a22', shoe: '#f2f2ee', cap: '#1f3460', capBrim: '#1f3460', stubble: false, seed: 3 });
+const man = makeSam({ jacket: '#2b3a35', jacketD: '#1f2b27', jeans: '#23262e', skin: '#d8a27d', hair: '#3a2a20', shoe: '#2a2a2a', hood: '#2b3a35', hoodD: '#1f2b27', seed: 8 });
 const handR = makeHand(1), handL = makeHand(-1), armR = makeArm(), armL = makeArm();
 [armR, armL].forEach(a => { a.sleeve.material = a.sleeve.material.clone(); a.sleeve.material.color.set('#2f7f7a'); a.upper.material = a.sleeve.material; a.fore.material = a.sleeve.material; a.elbow.material = a.sleeve.material; });
 // Tyler's phone light + the man's photo (him holding baby Lily)
@@ -227,7 +227,7 @@ function lilyAt(t) {
     const root = V(21.0, 0.5, -3.05), yaw = -0.3;
     const pt = sineIO(seg(t, 1.9, 2.6)) * (1 - sineIO(seg(t, 4.4, 5.0)));
     p = { x: root.x, y: root.y, z: root.z, yaw, hipY: 0.06, lean: -0.05, footL: loc(root, yaw, -0.07, 0.03, 0.58), footR: loc(root, yaw, 0.07, 0.03, 0.58),
-      handL: loc(root, yaw, -0.13, 0.32, 0.18), handR: loc(root, yaw, 0.12, 0.3, 0.16).lerp(loc(root, yaw, 0.2, 0.55, 0.3).lerp(V(19.6, 1.2, -3.8), 0.18), pt), expr: t < 6 ? scared : calm };
+      handL: loc(root, yaw, -0.13, 0.32, 0.18), handR: loc(root, yaw, 0.12, 0.3, 0.16).lerp(loc(root, yaw, 0.2, 0.55, 0.3).lerp(V(19.6, 1.2, -3.8), 0.18), pt), expr: t < 6 ? scared : calm, shadow: false };
     if (pt > 0.2) p.handRdir = V(19.4, 1.0, -3.8).sub(p.handR).normalize();
     Object.assign(p, headLook(root, yaw, p.lean, root.y + 0.62, t > 1.8 && t < 5.2 ? V(19.2, 1.1, -3.9) : POVc));
   } else if (t < T.POWER + 1.0) {   // standing on the landing, bunny in hand, too calm
@@ -445,7 +445,7 @@ window.renderAt = (tReal) => {
   if (inBed) { amb.color.set('#a3abd6'); amb.intensity = 1.55 + 1.2 * bolt; }
   else if (power) { amb.color.set('#fff1dc'); amb.intensity = 1.35 + 0.6 * bolt; }
   else { amb.color.set(t > T.DESC && t < T.BANG ? '#2a3046' : '#3a4a78'); amb.intensity = (t > T.DESC && t < T.BANG ? 0.45 : 0.8) + 1.4 * bolt; }
-  S.roomLights.forEach(l => l.intensity = power ? 6 : 0); S.lampLight.intensity = power ? 5 : 0;
+  S.roomLights.forEach(l => l.intensity = power ? 5 : 0); S.lampLight.intensity = power ? 5 : 0;
   S.ceilLights.forEach(d => d.material.color.set(power ? '#fff4d8' : '#5a5a58')); S.lampShade.material.color.set(power ? '#fff1c8' : '#8a826e');
   S.fridgeTV.material.color.set(power ? '#4fa3ff' : '#11151c');
   S.porchLight.intensity = power ? 3.2 : 0; S.landingLight.intensity = t < T.POWER + 1.0 ? 1.6 : 0;

@@ -134,7 +134,7 @@ function buildHouse() {
   const { x0, x1, z0, z1, h } = HOUSE, cx = (x0 + x1) / 2, cz = (z0 + z1) / 2;
   floorPlane(x1 - x0, z1 - z0, tmat(woodTex('#9a6a43', [6, 6])), cx, 0, cz);
   // ceiling, with the stair opening on the right-back corner
-  box(x1 - x0, 0.06, z1 + 5.6, '#f2eee4', cx, h, (z1 - 5.6) / 2); box(6.0, 0.06, 2.4, '#f2eee4', -2.0, h, -6.8);
+  box(x1 - x0, 0.06, z1 + 5.6, '#d8cfbf', cx, h, (z1 - 5.6) / 2); box(6.0, 0.06, 2.4, '#d8cfbf', -2.0, h, -6.8);
   box(4.0, 0.06, 2.4, '#e9e2d4', 3.0, h + 2.6, -6.8); box(4.0, 2.6, 0.1, '#ddd0b6', 3.0, h + 1.3, -5.55); box(0.1, 2.6, 2.4, '#ddd0b6', 1.0, h + 1.3, -6.8);
   for (let x = 1.2; x < 5; x += 0.22) cyl(0.012, 0.012, 0.8, '#ffffff', x, h + 0.4, -5.65, null, 6); box(3.9, 0.05, 0.06, '#7a4a2a', 3.0, h + 0.82, -5.65);
   const wall = '#e9dcc4', wallM = M(wall);
@@ -214,7 +214,7 @@ function buildHouse() {
   // ceiling lights
   S.ceilLights = [];
   for (const [x, z] of [[-2.8, -5.5], [0.2, -3.4]]) { const d = sph(0.2, '#fff4d8', x, h - 0.06, z, null, 18); d.scale.set(1, 0.35, 1); d.material = basic('#fff4d8'); S.ceilLights.push(d); }
-  S.roomLights = [new THREE.PointLight('#ffe2b0', 6, 10, 1.2), new THREE.PointLight('#ffe2b0', 6, 10, 1.2)]; S.roomLights[0].position.set(-2.8, 2.4, -5.5); S.roomLights[1].position.set(0.2, 2.4, -3.0); S.roomLights.forEach(l => scene.add(l));
+  S.roomLights = [new THREE.PointLight('#ffe2b0', 6, 10, 1.2), new THREE.PointLight('#ffe2b0', 6, 10, 1.2)]; S.roomLights[0].position.set(-2.8, 1.95, -5.5); S.roomLights[1].position.set(0.2, 1.95, -3.0); S.roomLights.forEach(l => scene.add(l));
   // ---- back sliding glass door + latch
   S.slideGlass = plane(1.96, 2.2, glassMat(), x1 + 0.005, 1.12, GLASSD.z, 0, -Math.PI / 2); S.slideGlass.renderOrder = 3;
   for (const dz of [-1.0, 0, 1.0]) box(0.08, 2.25, 0.07, '#e9e9e4', x1, 1.125, GLASSD.z + dz); for (const y of [0.03, 2.22]) box(0.1, 0.06, 2.05, '#e9e9e4', x1, y, GLASSD.z);
@@ -268,8 +268,8 @@ function buildOutside() {
   for (let x = 8; x < 14; x += 0.5) box(0.12, 1.3, 0.08, '#3a3226', x, 0.65, 8);
   for (const [x, z, s] of [[-10, -9, 1.2], [-9, 4, 1.0], [9.5, -10, 1.3], [10, 2, 1.1], [7.5, -6, 0.9]]) { cyl(0.12 * s, 0.16 * s, 1.6 * s, '#2a1f18', x, 0.8 * s, z); const c = add(new THREE.Mesh(new THREE.ConeGeometry(1.2 * s, 3.2 * s, 10), M('#182a20')), null); c.position.set(x, 2.9 * s, z); }
   { const far = glowSprite('#ffcf8a', 0.8); far.position.set(-11, 2.0, 6); }
-  plane(80, 14, basic('#0b111c'), 13.5, 6, -4, 0, -Math.PI / 2);   // night backdrop (hides the bedroom set far to the east)
-  for (let z = -16; z < 9; z += 1.6) { const c = add(new THREE.Mesh(new THREE.ConeGeometry(1.0, 4.2, 9), M('#121e18'))); c.position.set(12.6, 2.1, z); }
+  plane(80, 14, basic('#182238'), 13.5, 6, -4, 0, -Math.PI / 2);   // night backdrop (hides the bedroom set far to the east)
+  for (let z = -16; z < 9; z += 1.6) { const c = add(new THREE.Mesh(new THREE.ConeGeometry(1.0, 4.2, 24), basic('#0a120f'))); c.position.set(12.6, 2.1, z); }
   // backyard deck outside the glass door
   floorPlane(3.0, 4.0, tmat(woodTex('#5e4c3c', [2, 3])), x1 + 1.5, 0.004, GLASSD.z);
   S.yardLight = new THREE.PointLight('#9fb8e8', 1.4, 7, 1.2); S.yardLight.position.set(x1 + 1.6, 2.6, GLASSD.z); scene.add(S.yardLight);
