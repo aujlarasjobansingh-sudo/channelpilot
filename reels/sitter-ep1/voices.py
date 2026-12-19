@@ -147,6 +147,8 @@ def fit_recorded(a, lid, spk, t0, style):
     return a / (np.max(np.abs(a)) + 1e-9) * 0.9
 def process_fx(a, style):
     rng = np.random.default_rng(len(a))
+    if style.startswith('kid'):    # nudge the young voice into a child's register (~+2 semitones)
+        a = signal.resample_poly(a, 100, 112)
     if style.startswith('muffled'):
         a = signal.sosfilt(sos('low', 2200), a); a = signal.sosfilt(sos('high', 150), a)
         rv = np.zeros(int(SR * 0.6)); taps = rng.integers(0, len(rv), 30); rv[taps] = rng.uniform(0.05, 0.22, 30) * np.exp(-taps / (SR * 0.15))
@@ -186,7 +188,7 @@ for lid, spk, t0, tmax, text, style in LINES:
         a, sr = sf.read(rec, always_2d=True); a = signal.resample_poly(a.mean(1), SR, sr)
         a = fit_recorded(a, lid, spk, t0, style)
         t0 = SCHED[lid]
-        if style.startswith('muffled') or style.startswith('radio') or style in ('vo', 'eerie', 'far', 'mega', 'pa', 'phone'): a = process_fx(a, style)
+        if style.startswith('muffled') or style.startswith('radio') or style in ('vo', 'eerie', 'far', 'mega', 'pa', 'phone') or style.startswith('kid'): a = process_fx(a, style)
     else:
         a = process(synth(spk, text, ls), style)
         for _ in range(4):                    # tighten until it fits its window
