@@ -1,0 +1,9 @@
+out/frames/
+out/logs/
+out/*.wav
+out/still_*.png
+node_modules
+voices_models/
+voices_rec/mp3/
+out/mix_raw.wav
+out/mix_comp.wav
