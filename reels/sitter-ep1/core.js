@@ -91,18 +91,22 @@ export const lens = new THREE.ShaderMaterial({
     tSrc: { value: rt.texture }, focal: { value: 540 }, res: { value: new THREE.Vector2(W, H) }, tanXY: { value: new THREE.Vector2(1, 1) },
     policeAmt: { value: 0 }, policeCol: { value: new THREE.Color(1, 0, 0) }, policeDim: { value: 0 },
     glarePos: { value: new THREE.Vector2(0, 0) }, glareAmt: { value: 0 }, vign: { value: 0 }, flash: { value: 0 },
+    grain: { value: 0.035 }, time: { value: 0 }, ca: { value: 1.0 }, grade: { value: 1.0 }, warm: { value: 0.0 },
   },
   vertexShader: `varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0., 1.); }`,
   fragmentShader: `
     uniform sampler2D tSrc; uniform float focal; uniform vec2 res; uniform vec2 tanXY; varying vec2 vUv;
     uniform float policeAmt; uniform vec3 policeCol; uniform float policeDim;
-    uniform vec2 glarePos; uniform float glareAmt; uniform float vign; uniform float flash;
+    uniform vec2 glarePos; uniform float glareAmt; uniform float vign; uniform float flash; uniform float grain, time, ca, grade, warm;
+    float hash(vec2 p){ return fract(sin(dot(p, vec2(12.9898, 78.233)) + time * 61.7) * 43758.5453); }
     vec3 toSRGB(vec3 c){ c = max(c, 0.0); return mix(c*12.92, 1.055*pow(c, vec3(1./2.4)) - 0.055, step(0.0031308, c)); }
     void main(){
       vec2 p = (vUv - 0.5) * res; float r = length(p);
       float th = 2.0 * atan(r / (2.0 * focal));
       vec2 dir = r > 0.0 ? p / r : vec2(0.0);
-      vec3 col = texture2D(tSrc, dir * tan(th) / tanXY * 0.5 + 0.5).rgb;
+      vec2 uv0 = dir * tan(th) / tanXY * 0.5 + 0.5;
+      vec2 cav = (uv0 - 0.5) * 0.0045 * ca * smoothstep(0.15, 0.75, length(vUv - 0.5));
+      vec3 col = vec3(texture2D(tSrc, uv0 + cav).r, texture2D(tSrc, uv0).g, texture2D(tSrc, uv0 - cav).b);
       // red/blue light wash coming through the front glass
       vec3 tint = mix(vec3(1.0), policeCol * 2.1 + 0.12, policeAmt);
       col = col * tint * (1.0 - policeDim) + policeCol * policeAmt * 0.015;
@@ -115,7 +119,14 @@ export const lens = new THREE.ShaderMaterial({
       // heavy vignette for the freeze frame
       float v = smoothstep(0.35, 1.05, length(p / res * vec2(1.25, 1.0)) * 1.55);
       col *= 1.0 - vign * v;
-      gl_FragColor = vec4(toSRGB(col), 1.0);
+      vec3 o = toSRGB(col);
+      // grade: gentle S-curve, teal shadows / warm highlights, slight saturation lift
+      o = clamp(o, 0.0, 1.0); vec3 sc = o * o * (3.0 - 2.0 * o); o = mix(o, sc, 0.35 * grade);
+      float lum = dot(o, vec3(0.299, 0.587, 0.114));
+      o = mix(vec3(lum), o, 1.0 + 0.12 * grade);
+      o += grade * (vec3(-0.02, 0.005, 0.03) * (1.0 - lum) + vec3(0.03, 0.012, -0.02) * lum * (0.6 + warm));
+      o += (hash(floor(vUv * res)) - 0.5) * grain;
+      gl_FragColor = vec4(clamp(o, 0.0, 1.0), 1.0);
     }`,
   depthTest: false, depthWrite: false,
 });

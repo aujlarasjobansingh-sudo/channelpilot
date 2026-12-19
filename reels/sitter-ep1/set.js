@@ -79,7 +79,7 @@ function buildBedroom() {
   S.moonGlow = glowSprite('#6fc2ff', 1.1); S.moonGlow.position.set(21.5, 0.64, -1.45); S.moonGlow.material.opacity = 0.35;
   S.nightLight = new THREE.PointLight('#7cc4ff', 2.4, 5.5, 1.2); S.nightLight.position.set(21.4, 0.8, -1.3); scene.add(S.nightLight);
   // window over the nightstand (right wall) with rain + curtains
-  plane(1.0, 1.1, basic('#1b2440'), x1 - 0.005, 1.55, -1.1, 0, -Math.PI / 2);
+  S.winBacks = S.winBacks || []; S.winBacks.push(plane(1.0, 1.1, basic('#1b2440'), x1 - 0.005, 1.55, -1.1, 0, -Math.PI / 2));
   S.bedWinGlass = plane(1.0, 1.1, glassMat(), x1 - 0.02, 1.55, -1.1, 0, -Math.PI / 2);
   for (const dz of [-0.52, 0.52]) box(0.06, 1.18, 0.06, '#ffffff', x1 - 0.03, 1.55, -1.1 + dz); for (const y of [0.98, 2.12]) box(0.08, 0.06, 1.1, '#ffffff', x1 - 0.03, y, -1.1); box(0.06, 1.1, 0.04, '#ffffff', x1 - 0.03, 1.55, -1.1);
   for (const s of [-1, 1]) { const c = box(0.05, 1.5, 0.3, '#f0b7d0', x1 - 0.1, 1.45, -1.1 + s * 0.68); }
@@ -111,6 +111,18 @@ function buildBedroom() {
     for (const y of [0.55, 1.5]) box(CW / 2 - 0.12, 0.6, 0.01, '#efe9de', -s * (CW / 4), y, 0.022, g);
     sph(0.022, '#c9a640', -s * (CW / 2 - 0.07), 1.05, 0.04, g, 12);
     return g; });
+  // fairy lights over the bed + LILY name sign + star mobile
+  S.fairy = [];
+  const fcols = ['#ffd36b', '#ff8fb8', '#8fd3ff', '#b8ff9a', '#ffd36b', '#d7a8ff'];
+  for (let i = 0; i < 16; i++) { const k = i / 15, x = 20.35 + k * 1.4, y = 2.05 - 0.18 * Math.sin(k * Math.PI * 2) ** 2 - 0.1 * Math.sin(k * Math.PI);
+    const b = sph(0.018, fcols[i % 6], x, y, z0 + 0.04, null, 8); b.material = basic(fcols[i % 6]); const gl = glowSprite(fcols[i % 6], 0.1); gl.position.set(x, y, z0 + 0.06); gl.material.opacity = 0.7; S.fairy.push(gl); }
+  { const fl = new THREE.PointLight('#ffcf9a', 1.6, 3.5, 1.4); fl.position.set(21.05, 1.95, -3.4); scene.add(fl); S.fairyLight = fl; }
+  const sign = canvasTex(512, 160, (g, w) => { const cols = ['#ff7eb6', '#f5d23a', '#5fe08f', '#6fb6ff']; g.font = F(900, 120); g.textAlign = 'center'; 'LILY'.split('').forEach((c, i) => { g.fillStyle = '#ffffff'; g.fillText(c, 98 + i * 105, 128); g.fillStyle = cols[i]; g.fillText(c, 94 + i * 105, 124); }); });
+  texPlane(0.62, 0.2, sign, 21.05, 1.62, z0 + 0.02, null, true);
+  { const mob = new THREE.Group(); mob.position.set(20.6, 2.25, -2.2); scene.add(mob); S.mobile = mob; cyl(0.004, 0.004, 0.35, '#e8e4f0', 0, 0.17, 0, mob, 6);
+    box(0.5, 0.01, 0.01, '#e8e4f0', 0, 0, 0, mob); for (const [x, c] of [[-0.24, '#f5d23a'], [0.24, '#ff9fc0'], [0, '#8fd3ff']]) { const st = sph(0.05, c, x, -0.22 - Math.abs(x) * 0.3, 0, mob, 10); st.scale.set(1, 1, 0.4); cyl(0.002, 0.002, 0.2, '#e8e4f0', x, -0.1 - Math.abs(x) * 0.15, 0, mob, 4); } }
+  // bookshelf of picture books by the door
+  box(0.8, 1.1, 0.3, '#f7f4ee', 20.9, 0.55, z1 - 0.2); for (const y of [0.3, 0.68]) for (let i = 0; i < 6; i++) box(0.05 + (i % 3) * 0.015, 0.24, 0.2, ['#ff7eb6', '#6fb6ff', '#f5d23a', '#5fe08f', '#d7a8ff', '#ff9a5a'][i], 20.6 + i * 0.11, y + 0.12, z1 - 0.2);
   // door frame on the front wall (where we came in)
   box(0.9, 0.08, 0.05, '#ffffff', 19.6, 2.1, z1 - 0.02);
   // ceiling lamp (off)
@@ -134,7 +146,7 @@ function buildHouse() {
   W(x1 - x0, 0.9, 0.12, cx, 0.45, z1 + 0.06); W(x1 - x0, 0.6, 0.12, cx, h - 0.3, z1 + 0.06);
   S.frontWins = [];
   for (const [xa, xb] of [[x0, -3.2], [-1.6, 0.8], [2.4, x1]]) W(xb - xa, 1.2, 0.12, (xa + xb) / 2, 1.5, z1 + 0.06);
-  for (const xw of [-2.4, 1.6]) { plane(1.6, 1.2, basic('#141b2e'), xw, 1.5, z1 + 0.1, 0, Math.PI); S.frontWins.push(plane(1.6, 1.2, glassMat(), xw, 1.5, z1 + 0.04, 0, Math.PI)); box(1.66, 0.06, 0.08, '#ffffff', xw, 0.9, z1); box(1.66, 0.06, 0.08, '#ffffff', xw, 2.1, z1); box(0.05, 1.2, 0.06, '#ffffff', xw, 1.5, z1); }
+  for (const xw of [-2.4, 1.6]) { S.winBacks = S.winBacks || []; S.winBacks.push(plane(1.6, 1.2, basic('#141b2e'), xw, 1.5, z1 + 0.1, 0, Math.PI)); S.frontWins.push(plane(1.6, 1.2, glassMat(), xw, 1.5, z1 + 0.04, 0, Math.PI)); box(1.66, 0.06, 0.08, '#ffffff', xw, 0.9, z1); box(1.66, 0.06, 0.08, '#ffffff', xw, 2.1, z1); box(0.05, 1.2, 0.06, '#ffffff', xw, 1.5, z1); }
   // left wall (x0) with the front door gap
   const fd0 = FRONT.z - 0.5, fd1 = FRONT.z + 0.5;
   W(0.12, h, fd0 - z0, x0 - 0.06, h / 2, (z0 + fd0) / 2); W(0.12, h, z1 - fd1, x0 - 0.06, h / 2, (fd1 + z1) / 2); W(0.12, h - 2.1, 1.0, x0 - 0.06, (h + 2.1) / 2, FRONT.z);
@@ -178,6 +190,25 @@ function buildHouse() {
     g.fillStyle = '#f0c4a4'; g.beginPath(); g.arc(190, 130, 20, 0, 7); g.fill(); g.fillStyle = '#6b4226'; g.beginPath(); g.arc(190, 106, 12, 0, 7); g.fill(); g.fillStyle = '#8f86c9'; g.fillRect(174, 150, 32, 44); });
   { const fr = box(0.04, 0.5, 0.6, '#2a2c31', x1 - 0.04, 1.75, -6.4); texPlane(0.5, 0.4, fam, x1 - 0.065, 1.75, -6.4, null, false).rotation.y = -Math.PI / 2; }
   { const c = cyl(0.18, 0.18, 0.04, '#ffffff', x0 + 0.03, 2.05, -4.2); c.rotation.z = Math.PI / 2; }
+  // TV on the front wall, media console
+  box(1.5, 0.45, 0.4, '#3a2c24', -0.4, 0.23, z1 - 0.22); S.tv = box(1.3, 0.75, 0.05, '#0d0f14', -0.4, 1.2, z1 - 0.08); { const sc = plane(1.24, 0.69, basic('#11151c'), -0.4, 1.2, z1 - 0.112, 0, Math.PI); S.tvScreen = sc; }
+  // bookshelf on the left wall (near the kitchen)
+  { const bs = new THREE.Group(); bs.position.set(x0 + 0.2, 0, -4.4); bs.rotation.y = Math.PI / 2; scene.add(bs); box(1.2, 1.9, 0.36, '#6d533b', 0, 0.95, 0, bs);
+    const bt = canvasTex(512, 512, (g, w) => { g.fillStyle = '#4a3828'; g.fillRect(0, 0, w, w); const cols = ['#b23a3a', '#2f5d9a', '#3c8a52', '#d9a33a', '#6b3f8f', '#e0dccd', '#c46a2c'];
+      for (let row = 0; row < 4; row++) { let x = 8; const y0 = row * 128 + 10; while (x < w - 10) { const bw = 12 + rnd() * 18, bh = 80 + rnd() * 30; g.fillStyle = cols[Math.floor(rnd() * cols.length)]; g.fillRect(x, y0 + 108 - bh, bw, bh); x += bw + 2; } g.fillStyle = '#3a2a1c'; g.fillRect(0, y0 + 108, w, 10); } });
+    texPlane(1.1, 1.8, bt, 0, 0.95, 0.185, bs, false); }
+  // curtains on the front windows
+  for (const xw of [-2.4, 1.6]) for (const s2 of [-1, 1]) { const c = box(0.35, 1.7, 0.08, '#8a3b4a', xw + s2 * 0.95, 1.35, z1 - 0.1); }
+  // couch pillows + throw blanket
+  for (const [dz, c] of [[-0.8, '#f5d23a'], [0.85, '#e85d75']]) { const p = box(0.14, 0.32, 0.32, c, 1.32, 0.68, -3.4 + dz); p.rotation.x = 0.2; }
+  box(0.5, 0.06, 0.7, '#d9c49a', 1.15, 0.58, -2.75);
+  // pictures on the walls
+  for (const [x, y, z, ry, w, h, c] of [[-5 + 0.02, 1.7, -2.8, Math.PI / 2, 0.5, 0.4, '#5b7fae'], [-5 + 0.02, 1.6, -6.2, Math.PI / 2, 0.4, 0.5, '#c46a2c'], [3.0, 1.7, -7.94, 0, 0.6, 0.45, '#3c8a52']]) {
+    const art = canvasTex(200, 160, (g, w2, h2) => { g.fillStyle = c; g.fillRect(0, 0, w2, h2); g.fillStyle = 'rgba(255,255,255,0.35)'; g.beginPath(); g.arc(w2 * 0.65, h2 * 0.35, 22, 0, 7); g.fill(); g.fillStyle = 'rgba(0,0,0,0.25)'; g.beginPath(); g.moveTo(0, h2); g.lineTo(w2 * 0.4, h2 * 0.45); g.lineTo(w2 * 0.7, h2 * 0.75); g.lineTo(w2, h2 * 0.5); g.lineTo(w2, h2); g.fill(); });
+    const fr = plane(w + 0.06, h + 0.06, basic('#2a2c31'), x, y, z, 0, ry); const pic = texPlane(w, h, art, x + (ry ? 0.005 : 0), y, z + (ry ? 0 : 0.005), null, false); pic.rotation.y = ry; }
+  // kitchen props: fruit bowl, kettle, cutting board
+  { const bw = sph(0.14, '#e9e6dc', -3.2, 0.95, z0 + 0.35, null, 20); bw.scale.set(1, 0.4, 1); for (const [dx, c] of [[-0.05, '#e2372f'], [0.05, '#f5d23a'], [0, '#3c8a52']]) sph(0.045, c, -3.2 + dx, 1.0, z0 + 0.35 + dx * 0.4, null, 12); }
+  cyl(0.08, 0.1, 0.2, '#c9ccd2', -1.9, 1.04, z0 + 0.3); box(0.35, 0.02, 0.22, '#b48a5a', -1.4, 0.955, z0 + 0.3);
   // plant by the glass door
   cyl(0.18, 0.14, 0.35, '#c46a2c', 4.5, 0.18, -1.7); for (let i = 0; i < 6; i++) { const l = sph(0.16, '#3c8a52', 4.5 + Math.cos(i) * 0.1, 0.55 + i * 0.07, -1.7 + Math.sin(i * 2) * 0.1, null, 12); l.scale.set(0.6, 1.3, 0.6); }
   // ceiling lights
@@ -310,6 +341,9 @@ function buildBasement() {
     g.strokeStyle = 'rgba(198,40,40,0.8)'; g.lineWidth = 3; g.beginPath(); g.moveTo(130, 36); g.lineTo(580, 232); g.lineTo(1030, 40); g.lineTo(805, 620); g.lineTo(355, 430); g.stroke();
   });
   S.photoWall = texPlane(2.6, 1.52, pw, -1.6, y0 + 1.35, bz0 + 0.01, null, false);
+  for (const z of [-12.0, -13.4]) { const p = cyl(0.04, 0.04, bx1 - bx0, '#8a8f98', (bx0 + bx1) / 2, y0 + bh - 0.25, z, null, 10); p.rotation.z = Math.PI / 2; }
+  box(0.4, 1.6, 1.2, '#6d533b', bx1 - 0.25, y0 + 0.8, -12.0).scale.set(1, 1, 1);
+  for (let i = 0; i < 6; i++) cyl(0.08, 0.08, 0.16, ['#c62828', '#2f5d9a', '#e9e6dc'][i % 3], bx1 - 0.25, y0 + 0.5 + (i % 2) * 0.55, -12.4 + Math.floor(i / 2) * 0.35, null, 12);
   S.basementLights = [];
 }
 

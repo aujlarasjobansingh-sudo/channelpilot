@@ -51,6 +51,17 @@ const phoneMat = new THREE.ShaderMaterial({
 phoneMat.userData.outlineParameters = { visible: false };
 const phoneScreen = new THREE.Mesh(new THREE.PlaneGeometry(0.067, 0.144), phoneMat); phoneScreen.position.z = 0.0052; phone.add(phoneScreen);
 const flash = new THREE.SpotLight('#f4f6ff', 0, 12, 0.6, 0.75, 1.15); scene.add(flash); scene.add(flash.target);
+function beamMesh(len, rad) { const g = new THREE.ConeGeometry(rad, len, 32, 1, true); g.translate(0, -len / 2, 0); g.rotateX(-Math.PI / 2);
+  const m = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide, uniforms: { op: { value: 0 }, len: { value: len } },
+    vertexShader: 'varying vec3 vP; varying vec3 vN; varying vec3 vV; void main(){ vP=position; vec4 mv=modelViewMatrix*vec4(position,1.); vN=normalize(normalMatrix*normal); vV=normalize(-mv.xyz); gl_Position=projectionMatrix*mv; }',
+    fragmentShader: 'uniform float op; uniform float len; varying vec3 vP; varying vec3 vN; varying vec3 vV; void main(){ float d=clamp(-vP.z/len,0.,1.); float rim=pow(abs(dot(vN,vV)),1.5); gl_FragColor=vec4(vec3(0.85,0.9,1.0)*op*rim*(1.-d)*(1.-d)*smoothstep(0.,0.06,d),1.); }' });
+  const mesh = new THREE.Mesh(g, noOutline(m)); mesh.frustumCulled = false; scene.add(mesh); return mesh; }
+const flashRay = new THREE.Raycaster(); flashRay.camera = camera;
+const flashBeam = beamMesh(4.5, 1.5), tyBeam = beamMesh(4.0, 1.25);
+const dust = (() => { let sd = 11; const rand = () => (sd = (sd * 16807) % 2147483647) / 2147483647; const n = 140, pos = new Float32Array(n * 3); for (let i = 0; i < n; i++) { pos[i * 3] = rand() * 2 - 1; pos[i * 3 + 1] = rand() * 2 - 1; pos[i * 3 + 2] = rand() * 2 - 1; }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  const p = new THREE.Points(g, noOutline(new THREE.PointsMaterial({ color: '#ffffff', size: 0.0045, transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending }))); p.frustumCulled = false; scene.add(p); p.userData.base = pos.slice(); return p; })();
+function aimBeam(b, from, to, op) { b.visible = op > 0.001; if (!b.visible) return; b.position.copy(from); b.lookAt(to); b.material.uniforms.op.value = op; }
 const flashGlow = glowSprite('#ffffff', 0.12, phone); flashGlow.position.set(-0.022, 0.06, -0.01); flashGlow.material.opacity = 0;
 let phoneUi = '';
 function drawPhoneUi(kind) {
@@ -466,11 +477,24 @@ window.renderAt = (tReal) => {
   placeArm(armL, handL.g.localToWorld(V(0, 0.004, 0.045)), -1, bf, hs.L.vis);
   // POV flashlight after the power cut
   const fon = t > T.POWER + 0.9 && phone.visible;
-  flash.intensity = fon ? 3.2 : 0; flashGlow.material.opacity = 0;
+  flash.intensity = 0; flashGlow.material.opacity = 0;
+  if (fon) { const dir = flash.target.position.clone().sub(flash.position).normalize(); flashRay.set(flash.position, dir); flashRay.far = 3;
+    const hit = flashRay.intersectObjects(scene.children, true).find(h => h.object.visible && !h.object.isSprite && !h.object.isPoints && h.object.material && !h.object.material.transparent && h.distance > 0.12);
+    const d = hit ? hit.distance : 3; flash.intensity = 3.2 * Math.min(1, Math.max(0.22, (d / 1.8) ** 2)); }
   if (fon) { flash.position.copy(camLocal(-0.1, -0.2, -0.35)); flash.target.position.copy(camLocal(0.05, -0.15, -5)); }
   // doorbell feed render
   phoneMat.uniforms.time.value = t;
   if (phone.visible && phoneMat.uniforms.mode.value > 0.5) { const hid = [phone, handL.g, handR.g]; hid.forEach(m => m.visible = false); renderer.setRenderTarget(bellRT); renderer.render(scene, bellCam); renderer.setRenderTarget(null); hid.forEach(m => m.visible = true); applyHand(handR, hs.R); }
+  // graphics pass: animated grain, volumetric beams, dust, fairy twinkle, lightning on windows
+  lens.uniforms.time.value = t;
+  aimBeam(flashBeam, flash.position, flash.target.position, 0);
+  aimBeam(tyBeam, tyLight.position, tyLight.target.position, tyLight.intensity > 0.1 ? 0.07 * Math.min(1, tyLight.intensity / 3) : 0);
+  { const src = tyLight.intensity > 0.1 ? tyLight : fon ? flash : null; dust.material.opacity = src ? 0.4 : 0;
+    if (src) { const a = src.position, b = src.target.position, dir = b.clone().sub(a).normalize(), c = a.clone().addScaledVector(dir, 2.0), base = dust.userData.base, arr = dust.geometry.attributes.position.array;
+      for (let i = 0; i < arr.length; i += 3) { arr[i] = c.x + base[i] * 1.1 + Math.sin(t * 0.3 + i) * 0.05; arr[i + 1] = c.y + base[i + 1] * 0.8 + ((t * 0.02 + base[i + 1]) % 0.2); arr[i + 2] = c.z + base[i + 2] * 1.1 + Math.cos(t * 0.27 + i) * 0.05; } dust.geometry.attributes.position.needsUpdate = true; } }
+  if (S.fairy) S.fairy.forEach((g, i) => g.material.opacity = 0.45 + 0.35 * (0.5 + 0.5 * Math.sin(t * 2.1 + i * 1.7)));
+  if (S.mobile) S.mobile.rotation.y = t * 0.25;
+  if (S.winBacks) S.winBacks.forEach(w => w.material.color.setRGB(0.08 + 0.75 * bolt, 0.1 + 0.8 * bolt, 0.17 + 0.85 * bolt));
   // lens: cold tint in the dark, lightning flash, glare from Tyler's phone light / headlights
   const dark = t > T.POWER && !inBed ? 1 : 0;
   lens.uniforms.policeAmt.value = inBed ? 0.035 : 0.1 * dark; lens.uniforms.policeCol.value.set(0.3, 0.42, 1.0); lens.uniforms.policeDim.value = 0.06 * dark;
