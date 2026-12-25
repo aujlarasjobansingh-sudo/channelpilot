@@ -115,7 +115,7 @@ const REST = { local: [.1, -.6, .1], d: [0, -1, 0], t: [0, 0, 1] };
 // the docker's key poses. Hero's neck is the origin; the bar lies along -z at contact and moves towards -x
 export const KEYS = {
   start: { pel: [.66, .985, 1.60], yaw: 188, lean: 9, roll: 0, twist: -10, grip: [.74, 1.18, 1.04], phi: 88, tilt: 34, fR: [1.02, 1.80], yR: 172, fL: [.30, 1.42], yL: 212, poleR: [.6, -.9, .5], poleL: [.3, -1, -.3], clL: [0, 0, 0] },
-  wind: { pel: [.80, .925, 1.68], yaw: 164, lean: 7, roll: 3, twist: -62, grip: [1.30, 1.36, 1.40], phi: 152, tilt: 44, fR: [1.02, 1.80], yR: 158, fL: [.30, 1.42], yL: 205, pL: 12, poleR: [.7, -.5, .8], poleL: [.2, -1, -.4], clL: [-.05, -.01, .08] },
+  wind: { pel: [.80, .925, 1.68], yaw: 164, lean: 7, roll: 3, twist: -62, grip: [1.30, 1.36, 1.40], phi: 152, tilt: 44, fR: [1.02, 1.80], yR: 158, fL: [.30, 1.42], yL: 205, pL: 12, poleR: [.7, -.5, .8], poleL: [.2, -1, -.4], clL: [-.02, 0, .05] },
   mid: { pel: [.70, .94, 1.60], yaw: 196, lean: 10, roll: 0, twist: -4, grip: [.60, 1.42, 1.12], phi: 78, tilt: 10, fR: [1.02, 1.80], yR: 176, pR: 14, fL: [.30, 1.42], yL: 215, poleR: [.5, -1, .5], poleL: [0, -1, 0], clL: [0, 0, 0] },
   contact: { pel: [.62, .935, 1.54], yaw: 214, lean: 13, roll: 0, twist: 22, grip: [.089, HY, 1.24], phi: 0, tilt: 0, fR: [1.02, 1.80], yR: 200, pR: 26, fL: [.30, 1.42], yL: 222, poleR: [.3, -1, .4], poleL: [.2, -1, .6] },
 };

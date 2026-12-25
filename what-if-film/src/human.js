@@ -13,7 +13,7 @@ export const SPECS = {
   brute: {
     kind: 'brute', shoulder: [0.285, 1.70], ua: 0.37, fa: 0.34, hip: [0.125, 1.04], legOut: 0.07, th: 0.48, sh: 0.47, ankle: 0.09,
     neckY: 1.80, headY: 1.985, headR: 0.13, hand: 1.42, foot: [0.16, 0.075],
-    trunk: [[0.92, 0.19, 0.14], [1.04, 0.205, 0.150], [1.20, 0.192, 0.150, 0.012], [1.38, 0.225, 0.158, 0.008], [1.58, 0.268, 0.168, 0.004], [1.74, 0.215, 0.120, -0.015], [1.82, 0.12, 0.085, -0.02]],
+    trunk: [[0.92, 0.19, 0.14], [1.04, 0.205, 0.150], [1.20, 0.192, 0.150, 0.012], [1.38, 0.225, 0.158, 0.008], [1.58, 0.268, 0.168, 0.004], [1.72, 0.205, 0.120, -0.015], [1.79, 0.11, 0.085, -0.02]],
     armR: [0.092, 0.068, 0.046], legR: [0.120, 0.082, 0.062], neckR: 0.088,
   },
   worker: {
@@ -68,24 +68,24 @@ function build(F) {
   const S = F.S, H = S.kind === 'hero', B = S.kind === 'brute', W = S.kind === 'worker';
   const tr0 = trunk(S.trunk), nk = S.neckR, [tx, ty] = S.shoulder;
   // trapezius: a slope from the neck to each shoulder instead of a notch
-  const trap = [-1, 1].map(s => cone([s * nk * .55, S.neckY - (H ? .012 : B ? -.03 : .01), -.012], [s * tx * .92, ty + (H ? .012 : B ? .03 : .015), -.006], H ? .040 : B ? .082 : .045, H ? .038 : B ? .072 : .043));
+  const trap = [-1, 1].map(s => cone([s * nk * .55, S.neckY - (H ? .012 : B ? .062 : .01), -.012], [s * tx * .92, ty + (H ? .012 : B ? .006 : .015), -.006], H ? .040 : B ? .070 : .045, H ? .038 : B ? .066 : .043));
   const tr = (x, y, z) => y < ty - .2 ? tr0(x, y, z) : smin(tr0(x, y, z), trap[x < 0 ? 0 : 1](x, y, z), B ? .07 : .04);
   const neck = cone([0, S.neckY - 0.05, -0.008], [0, S.headY, H ? 0 : 0.004], nk, nk * 0.94);
   const arm = {}, leg = {}, shoe = {};
   for (const K of 'RL') {
     const q = F.side[K], [r0, r1, r2] = S.armR, d = q.d;
-    const up1 = cone(q.sh, q.el, r0, r1), lo = cone(q.el, q.wr, r1, r2);
+    const up1 = B ? cone(q.sh, q.el, .074, .056) : cone(q.sh, q.el, r0, r1), lo = B ? cone(q.el, q.wr, .058, r2) : cone(q.el, q.wr, r1, r2);
     const palm = obox(q.hs([0.046, 0, 0]), q.d, q.t, q.n, [0.046 * S.hand, 0.041 * S.hand, 0.0165 * S.hand], 0.0155 * S.hand);
     const heel = cone(q.hs([0.0, 0, 0]), q.hs([0.03, 0, 0]), r2 * .93, 0.024 * S.hand);
-    const bul = (H || W) ? null : [ellipsoid(V.add(V.mad(q.sh, d, 0.05), [0, 0.0, 0]), [0.112, 0.112, 0.108]),
-      ellipsoid(V.add(V.mad(q.sh, d, 0.21), [0, 0, 0.03]), [0.085, 0.085, 0.070]), ellipsoid(V.add(V.mad(q.sh, d, 0.2), [0, 0, -0.035]), [0.085, 0.085, 0.062]),
-      ellipsoid(V.mad(q.el, d, 0.09), [0.080, 0.080, 0.068])];
+    // the docker's arm: a round shoulder cap, biceps in front, triceps behind, a forearm that swells below the elbow; tight joins leave a crease between them
+    const at = (u, v, w) => V.add(V.add(V.mad(q.sh, d, u), V.mul(q.n, v)), V.mul(q.t, w)), mus = (u, v, w, r, tilt = 0) => { const c = at(u, v, w), a = V.norm(V.mad(d, q.t, tilt)), e = ellipsoid([0, 0, 0], r), b = V.norm(V.sub(q.t, V.mul(a, V.dot(q.t, a)))), n = q.n; return (x, y, z) => { const p = [x - c[0], y - c[1], z - c[2]]; return e(V.dot(p, a), V.dot(p, b), V.dot(p, n)); }; };
+    const bul = (H || W) ? null : [[mus(.235, .004, .036, [.118, .058, .064]), .022], [mus(.205, -.004, -.034, [.135, .056, .068], -.06), .022], [mus(.050, -.010, .002, [.140, .104, .104]), .016], [mus(S.ua + .095, .004, .016, [.125, .060, .066]), .030], [mus(S.ua + .100, -.002, -.026, [.120, .046, .056]), .026]];
     arm[K] = (x, y, z) => {
       let v = smin(up1(x, y, z), lo(x, y, z), 0.03);
-      if (bul) for (const b of bul) v = smin(v, b(x, y, z), 0.045);
+      if (bul) for (const [b, k] of bul) v = smin(v, b(x, y, z), k);
       return smin(smin(v, heel(x, y, z), 0.02), palm(x, y, z), 0.022);
     };
-    arm[K].bare = (x, y, z) => { let v = smin(up1(x, y, z), lo(x, y, z), 0.03); if (bul) for (const b of bul) v = smin(v, b(x, y, z), 0.045); return v; };
+    arm[K].bare = (x, y, z) => { let v = smin(up1(x, y, z), lo(x, y, z), 0.03); if (bul) for (const [b, k] of bul) v = smin(v, b(x, y, z), k); return v; };
     const [l0, l1, l2] = S.legR, th = cone(q.hip, q.kn, l0, l1), sh = cone(q.kn, q.an, l1, l2);
     const calf = ellipsoid(V.add(V.mad(q.kn, q.ld, S.sh * 0.3), [0, 0, -l1 * .25]), [l1 * .9, S.sh * .34, l1 * .98]);
     leg[K] = (x, y, z) => smin(smin(th(x, y, z), sh(x, y, z), 0.03), calf(x, y, z), 0.03);
@@ -107,8 +107,9 @@ function build(F) {
     const k = ss(S.thL - .045, S.thL + .045, u), o = K === 'R' ? 'L' : 'R', mid = .5 * (1 - ss(0, .02, Math.abs(p[0])));
     return [g, [['th' + K, (1 - k) * (1 - mid)], ['th' + o, (1 - k) * mid], ['sh' + K, k]]]; };
   const wBody0 = p => { const [g, A] = armW(p); const T = wTrunk(p[1]); return [...A.map(([b, w]) => [b, w * g]), ...T.map(([b, w]) => [b, w * (1 - g)])]; };
-  const KER = []; for (let a = -2; a <= 2; a++) for (let b = -2; b <= 2; b++) for (let c = -2; c <= 2; c++) { const q = a * a + b * b + c * c; if (q <= 5) KER.push([a, b, c, Math.exp(-q * .42)]); }
-  const wBody = !B ? wBody0 : p => { const K = p[0] < 0 ? 'R' : 'L', far = V.len(V.sub(p, F.side[K].sh)), k = 1 - ss(.26, .36, far); if (k <= 0) return wBody0(p); const M = {}; let n = 0; for (const [a, b, c, w] of KER) { n += w; for (const [nm, v] of wBody0([p[0] + a * .034, p[1] + b * .034, p[2] + c * .034])) M[nm] = (M[nm] || 0) + v * w; } const O = {}; for (const nm in M) O[nm] = M[nm] / n * k; if (k < 1) for (const [nm, v] of wBody0(p)) O[nm] = (O[nm] || 0) + v * (1 - k); return Object.entries(O); };
+  // the docker's shoulder is a ball in an armhole: torso, vest and braces follow the trunk, the whole arm follows the arm
+  const wRigid = (p, k) => { const o = {}; for (const [n, v] of wTrunk(p[1])) if (n === 'neck' || n === 'head') { o[n] = v * k; o.chest = (o.chest || 0) + v * (1 - k); } else o[n] = (o[n] || 0) + v; return Object.entries(o); }; // the neck turns, the shoulders under it do not
+  const wVest = B ? p => wRigid(p, 0) : wBody0, wBody = B ? p => wRigid(p, 1 - ss(.085, .150, Math.hypot(p[0], p[2]))) : wBody0, wArm = p => { const K = p[0] < 0 ? 'R' : 'L', q = F.side[K], u = V.dot(V.sub(p, q.sh), q.d), e = ss(S.ua - .05, S.ua + .05, u), w = ss(S.ua + S.fa - .016, S.ua + S.fa + .012, u); return [['ua' + K, 1 - e], ['fa' + K, e * (1 - w)], ['ha' + K, e * w]]; };
   const wLegs = p => { const [g, A] = legW(p); const T = wTrunk(p[1]); return [...A.map(([b, w]) => [b, w * g]), ...T.map(([b, w]) => [b, w * (1 - g)])]; };
   const add = (name, f, lo, hi, h, wf, o = {}) => {
     const m = mesh(f, lo, hi, h, o.project ?? 2), n = m.pos.length / 3, bi = new Array(n);
@@ -127,8 +128,8 @@ function build(F) {
     const q = F.side[K], u = (x, y, z) => (x - q.sh[0]) * q.d[0] + (y - q.sh[1]) * q.d[1];
     const ext = S.ua + S.fa + .12 * S.hand, ex = ext * Q, pad = B ? .15 : .07;
     const lo = [Math.min(q.sh[0], q.sh[0] + q.s * ex) - pad, sy - ex - pad, -pad], hi = [Math.max(q.sh[0], q.sh[0] + q.s * ex) + pad, sy + pad, pad];
-    const f = B ? (x, y, z) => smin(arm[K](x, y, z), smax(tr(x, y, z), .10 - Math.abs(x), .02), .07) : (x, y, z) => smax(arm[K](x, y, z), cutU - u(x, y, z), .004);
-    add('arm' + K, f, lo, hi, B ? .0085 : .006, wBody, { color: W ? 'glove' : 'skin', tag: 'arm' + K, relax: H ? 14 : 0 });
+    const f = B ? arm[K] : (x, y, z) => smax(arm[K](x, y, z), cutU - u(x, y, z), .004);
+    add('arm' + K, f, lo, hi, B ? .0075 : .006, B ? wArm : wBody, { color: W ? 'glove' : 'skin', tag: 'arm' + K, relax: H ? 14 : 0 });
     q.fingers.forEach((fg, i) => {
       const P = fg.P.map(q.hs), r = fg.r * S.hand, c = [cone(P[0], P[1], r * 1.04, r), cone(P[1], P[2], r, r * .95), cone(P[2], P[3], r * .95, r * .80)];
       const ff = (x, y, z) => smin(smin(c[0](x, y, z), c[1](x, y, z), .004), c[2](x, y, z), .004);
@@ -173,8 +174,8 @@ function build(F) {
     const pec = [-1, 1].map(s => ellipsoid([s * .115, 1.575, .125], [.135, .095, .062])), belly = ellipsoid([0, 1.26, .05], [.17, .17, .135]);
     const torso = (x, y, z) => smin(smin(smin(tr(x, y, z), pec[0](x, y, z), .05), pec[1](x, y, z), .05), belly(x, y, z), .05);
         add('shirt', (x, y, z) => { let v = torso(x, y, z) - .013; const nk2 = (1 - Math.hypot(x / .118, (y - 1.92) / (z > 0 ? .275 : .20))) * .11; v = smax(v, nk2, .006); v = smax(v, Math.abs(x) - .226 + .34 * ss(1.52, 1.72, y) * .12, .008); return smax(v, 1.06 - y, .01); },
-      [-.32, 1.02, -.26], [.32, 1.90, .28], .0105, wBody, { color: 'shirt' });
-    for (const s of [-1, 1]) add('brace' + s, (x, y, z) => smax(torso(x, y, z) - .022, Math.abs(x - s * (.150 - .02 * ss(1.1, 1.7, y))) - .020, .005), [s * .14 - .05, 1.08, -.26], [s * .14 + .05, 1.90, .28], .0072, wBody, { color: 'belt' });
+      [-.32, 1.02, -.26], [.32, 1.90, .28], .0105, wVest, { color: 'shirt' });
+    for (const s of [-1, 1]) add('brace' + s, (x, y, z) => smax(torso(x, y, z) - .022, Math.abs(x - s * (.150 - .02 * ss(1.1, 1.7, y))) - .020, .005), [s * .14 - .05, 1.08, -.26], [s * .14 + .05, 1.90, .28], .0072, wVest, { color: 'belt' });
     add('belt', (x, y, z) => smax(smin(tr(x, y, z), belly(x, y, z), .05) - .028, Math.abs(y - 1.115) - .034, .010), [-.32, 1.04, -.26], [.32, 1.19, .28], .012, wLegs, { color: 'belt' });
     add('buckle', obox([0, 1.112, .195], [1, 0, 0], [0, 1, 0], [0, 0, 1], [.052, .042, .012], .008), [-.08, 1.05, .16], [.08, 1.18, .23], .007, wLegs, { color: 'metal' });
     for (const K of 'RL') { const q = F.side[K], c = V.mad(q.wr, q.d, -.075); add('bracer' + K, (x, y, z) => { const u = (x - c[0]) * q.d[0] + (y - c[1]) * q.d[1]; return smax(arm[K].bare(x, y, z) - .013, Math.abs(u) - .062, .008); }, V.add(c, [-.15, -.15, -.12]), V.add(c, [.15, .15, .12]), .0085, rigid('fa' + K), { color: 'belt' }); }
