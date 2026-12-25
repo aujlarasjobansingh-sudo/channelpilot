@@ -32,7 +32,7 @@ export function counterFace(v, size = 1024) { // v may be fractional: the wheels
   const w = S * .134, y0 = S * .395, H = S * .21, n = 5; x.font = `${H * .94 | 0}px Anton, sans-serif`; x.textAlign = 'center'; x.textBaseline = 'middle';
   for (let i = 0; i < n; i++) { const p = Math.pow(10, n - 1 - i), low = v % p / p, q = Math.floor(v / p), roll = i === n - 1 ? v % 1 : Math.max(0, (low - (1 - 1 / p)) * p); const X = S * .155 + i * (w + S * .0045); x.save(); x.beginPath(); x.roundRect(X, y0, w, H, 8); x.clip(); x.fillStyle = i === n - 1 ? '#c4472f' : '#f6ecd8'; x.fillRect(X, y0, w, H);
     x.fillStyle = i === n - 1 ? '#fff4de' : '#1b1424'; for (const k of [0, 1]) x.fillText(String((q + k) % 10), X + w / 2, y0 + H * .54 + (k - roll) * H); x.fillStyle = 'rgba(40,18,40,.30)'; x.fillRect(X, y0, w, H * .13); x.restore(); }
-  x.fillStyle = '#6b3a24'; x.font = `${S * .115 | 0}px Anton, sans-serif`; x.fillText('HITS', h, S * .27); x.font = `${S * .05 | 0}px Anton, sans-serif`; x.fillText('10 YEARS', h, S * .725);
+  x.fillStyle = '#6b3a24'; x.font = `${S * .115 | 0}px Anton, sans-serif`; x.fillText('HITS', h, S * .27); x.font = `${S * .05 | 0}px Anton, sans-serif`; if (!window.LONG) x.fillText('10 YEARS', h, S * .725);
   return c;
 }
 export function makeCounter() {

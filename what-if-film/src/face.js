@@ -28,7 +28,7 @@ export function heroFace(p, size = 1024) {
   return c;
 }
 // the big docker: drawn seriously
-export const BRUTE = { rage: { open: .8, brow: -.05, pupil: .034, mouth: 'teeth' }, shock: { open: 1.35, brow: .055, pupil: .019, mouth: 'gape' }, strain: { open: .55, brow: -.07, pupil: .03, mouth: 'teeth' }, stare: { open: .85, brow: -.02, pupil: .034, mouth: 'shut' } };
+export const BRUTE = { rage: { open: .8, brow: -.05, pupil: .034, mouth: 'teeth' }, shock: { open: 1.35, brow: .055, pupil: .019, mouth: 'gape' }, strain: { open: .55, brow: -.07, pupil: .03, mouth: 'teeth' }, laugh: { open: .42, brow: .02, pupil: .03, mouth: 'laugh' }, stare: { open: .85, brow: -.02, pupil: .034, mouth: 'shut' } };
 export function manFace(p, size = 1024, o = {}) {
   const [c, x] = base(size), hair = o.hair || '#241722', sk = o.line || '#7a3d42';
   for (const s of [-1, 1]) {
@@ -48,6 +48,6 @@ export function manFace(p, size = 1024, o = {}) {
   if (o.beard !== false) {
     if (p.mouth === 'teeth') { oval(x, 0, -.53, .27, .092, '#2a0f1c'); x.fillStyle = '#f7ead6'; x.beginPath(); x.roundRect(-.215, -.572, .43, .080, .03); x.fill(); for (let i = -3; i <= 3; i++) line(x, [[i * .062, -.575], [i * .062, -.49]], .009, '#6b4048'); line(x, [[-.21, -.533], [.21, -.533]], .010, '#6b4048'); }
     else if (p.mouth === 'gape') { oval(x, 0, -.56, .19, .145, '#2a0f1c'); oval(x, 0, -.635, .11, .055, '#9c3f4a'); x.fillStyle = '#f7ead6'; x.beginPath(); x.roundRect(-.12, -.470, .24, .040, .015); x.fill(); } else line(x, [[-.17, -.525], [.17, -.525]], .03);
-  } else { if (p.mouth === 'gape') { oval(x, 0, -.52, .10, .10, '#2a0f1c'); } else line(x, [[-.13, -.50], [.13, -.50]], .03); curve(x, [-.07, -.62], [0, -.64], [.07, -.62], .014, sk); }
+  } else { if (p.mouth === 'laugh' || p.mouth === 'teeth') { const L = p.mouth === 'laugh'; x.fillStyle = '#2a0f1c'; x.beginPath(); x.moveTo(-.24, L ? -.40 : -.45); x.quadraticCurveTo(0, L ? -.47 : -.44, .24, L ? -.40 : -.45); x.quadraticCurveTo(.16, L ? -.72 : -.60, 0, L ? -.72 : -.60); x.quadraticCurveTo(-.16, L ? -.72 : -.60, -.24, L ? -.40 : -.45); x.fill(); x.save(); x.clip(); x.fillStyle = '#f7ead6'; x.fillRect(-.3, L ? -.50 : -.62, .6, L ? .12 : .2); if (!L) line(x, [[-.3, -.525], [.3, -.525]], .012, '#6b4048'); x.restore(); } else if (p.mouth === 'gape') { oval(x, 0, -.52, .10, .10, '#2a0f1c'); } else line(x, [[-.13, -.50], [.13, -.50]], .03); curve(x, [-.07, -.62], [0, -.64], [.07, -.62], .014, sk); }
   return c;
 }

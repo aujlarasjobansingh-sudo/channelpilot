@@ -1,5 +1,5 @@
 // node render.mjs <outDir> <width> <passes> [frames: a-b,c | every:n] [workers]
-import { createRequire } from 'module'; import path from 'path'; import fs from 'fs'; import { timing } from './timing.mjs';
+import { createRequire } from 'module'; import path from 'path'; import fs from 'fs'; const { timing } = await import(process.env.FILM === 'long' ? './timing-long.mjs' : './timing.mjs');
 const { chromium } = createRequire('/')('playwright'), [, , dir = 'out/rough', w = '960', ps = '1', sel = 'all', nw = '3'] = process.argv, W = +w, H = Math.round(W * 9 / 16), T = timing(); fs.mkdirSync(dir, { recursive: true });
 let fr = []; if (sel === 'all') for (let i = 0; i < T.frames; i++) fr.push(i); else if (sel.startsWith('every:')) for (let i = 0; i < T.frames; i += +sel.slice(6)) fr.push(i); else for (const p of sel.split(',')) { const [a, b = a] = p.split('-').map(Number); for (let i = a; i <= b; i++) fr.push(i); }
 const q = [...fr], t0 = Date.now(); let done = 0;

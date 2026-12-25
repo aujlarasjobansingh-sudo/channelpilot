@@ -18,7 +18,7 @@ export class Film {
     this.H = makeFigure(SPECS.hero); this.B = makeFigure(SPECS.brute);
     this.hm = figureMeshes(this.H, PAL.hero, { faceTex: this.face('hero', 'calm') }); this.bm = figureMeshes(this.B, PAL.brute, { faceTex: this.face('brute', 'rage'), outline: .0078 });
     this.bar = makeBar(); this.cnt = makeCounter(); this.cnt.setValue(36500); this.scene.add(this.hm.grp, this.bm.grp, this.bar.grp, this.cnt.grp);
-    this.grips(); this.crowd(); this.fx(); this.rad = this.neckRadius(); this.log = {};
+    this.grips(); this.reset = () => { this.bm.grp.visible = true; }; this.crowd(); this.fx(); this.rad = this.neckRadius(); this.log = {};
   }
   face(w, k) { const id = w + k; return this.faces[id] ||= tex(w === 'hero' ? heroFace(HERO[k]) : manFace(BRUTE[k], 1024, w === 'worker' ? { beard: false } : { scar: 1 })); }
   setFace(m, w, k) { for (const l of m.list) if (l.m.material.uniforms.uFace.value) l.m.material.uniforms.uFace.value = this.face(w, k); }
@@ -30,12 +30,12 @@ export class Film {
     this.gH = closeHand(this.H, 'R', s2, hb, th); const tp2 = cylSdf([0, 1, 0], [CNT.d, CNT.r + .008, CNT.n], .0095, .003), s3 = p => Math.min(cs(p), tp2(p)); const h2 = closeHand(this.H, 'R', s3, hb, th); this.gHp = h2; this.gripReport = { barR: this.gR.rep, barL: this.gL.rep, counter: this.gH.rep, pressed: h2.rep };
   }
   neckRadius() { const s = solve(this.H, this.heroPose({})); skin(this.H, s, p => p.name === 'neck'); const p = this.H.parts.find(q => q.name === 'neck').wp, c = this.neckC = V.add(s.W.neck.o, [0, HY - s.W.neck.o[1], 0]); let r = 0; for (let i = 0; i < p.length; i += 3) if (Math.abs(p[i + 1] - HY) < BAR.r * .8 && Math.abs(p[i + 2] - c[2]) < .02) r = Math.max(r, p[i] - c[0]); return r; }
-  heroPose({ t = 0, yaw = -34, look, arm = 0, press = 0, lift = 0, headRoll = 0, dip = 0 }) {
+  heroPose({ t = 0, noCnt = false, extra, yaw = -34, look, arm = 0, press = 0, lift = 0, headRoll = 0, dip = 0 }) {
     const S = SPECS.hero, br = Math.sin(t * 1.9) * .0025, sway = Math.sin(t * .7) * .003, a = yaw * D, rot = (x, z) => [x * Math.cos(a) + z * Math.sin(a), -x * Math.sin(a) + z * Math.cos(a)], fr = rot(-.150, .035), fl = rot(.150, -.03);
     const G1 = this.gH, fing = G1 ? (press > 0 ? mix(G1.fingers, this.gHp.fingers, press) : G1.fingers) : FINGERS.relaxed;
     const hang = { local: [.095, -.468, .045], d: [.05, -1, .16], t: [-.30, .12, 1], pole: [.5, -.2, -1] }, up = { local: [-.10, -.135, .265], d: [-.86, .30, .42], t: [.36, .55, .78], pole: [.75, -1, -.25] };
     return { pelvis: [sway * .5 - .008 * Math.sin(a), S.ankle + S.thL + S.shL - .016 + br * .3 - dip, -.0], yaw, pelvisRot: [0, 0, 1.2], spine: [-1.5, 0, -1.6], chest: [1.5 + br * 200, 0, .4], look: look || [Math.sin(a), 0, Math.cos(a)], headRoll,
-      handR: arm > 0 ? mix(hang, up, arm) : hang, handL: { local: [.10, -.470, .03], d: [.03, -1, .10], t: [-.30, .1, 1], pole: [.5, -.2, -1] }, fingersR: fing, fingersL: FINGERS.relaxed, footR: { p: fr, yaw: yaw - 14 }, footL: { p: fl, yaw: yaw + 12 } };
+      handR: arm > 0 ? mix(hang, up, arm) : hang, handL: { local: [.10, -.470, .03], d: [.03, -1, .10], t: [-.30, .1, 1], pole: [.5, -.2, -1] }, fingersR: noCnt ? FINGERS.relaxed : fing, fingersL: FINGERS.relaxed, ...extra, footR: { p: fr, yaw: yaw - 14 }, footL: { p: fl, yaw: yaw + 12 } };
   }
   barDir(q) { const c = Math.cos(q.tilt * D); return [Math.sin(q.phi * D) * c, Math.sin(q.tilt * D), -Math.cos(q.phi * D) * c]; }
   brutePose(q, raw) {
@@ -51,14 +51,14 @@ export class Film {
     return P;
   }
   crowd() {
-    const W0 = makeFigure(SPECS.worker), R = rng(4); this.cr = [];
+    const W0 = this.W0 = makeFigure(SPECS.worker), R = rng(4); this.cr = [];
     const spots = [[3.4, -5.6, '#7d5a4e'], [4.3, -6.1, '#5d5566'], [2.3, -7.0, '#8f5a3c'], [5.2, -4.2, '#6b4450'], [4.6, 5.6, '#7d5a4e'], [3.5, 6.6, '#8f5a3c'], [1.3, 7.3, '#5d5566'], [-4.0, -6.3, '#6b4450'], [7.4, .2, '#8f5a3c']];
     spots.forEach(([x, z, c], i) => { const F = { ...W0, parts: W0.parts.map(p => ({ ...p, wp: null, wn: null })) }, v = hex(c), hx = k => '#' + [v.x * k[0], v.y * k[1], v.z * k[2]].map(a => Math.round(clamp(a, 0, 1) * 255).toString(16).padStart(2, '0')).join(''); const pal = { ...PAL.worker, shirt: [hx([1.12, 1.08, 1.05]), hx([.64, .55, .82])], ...(i % 3 === 1 ? { cap: ['#c98a3c', '#8a4c3c'] } : {}) }; const M = figureMeshes(F, pal, { faceTex: this.face('worker', 'stare'), outline: .007 }); const sc = .96 + R() * .10; M.grp.scale.setScalar(1); this.scene.add(M.grp); this.cr.push({ F, M, x, z, i, r: R(), sc, mode: '' }); });
   }
   poseCrowd(mode, t) { for (const c of this.cr) { const S = SPECS.worker, yaw = Math.atan2(.4 - c.x, .8 - c.z) / D + (c.r - .5) * 30, k = mode === 'shock' ? 1 : 0, w = S.hip[0] + S.legOut + .03, a = yaw * D; const j = c.i % 3; const hang = { local: [.09, -.545, .05], d: [.05, -1, .1], t: [-.25, .1, 1] }, cross = { local: [-.17, -.25, .25], d: [-1, .15, .1], t: [0, 1, .1], pole: [.8, -1, .1] }, headH = { local: [-.03, .24, .06], d: [-.55, .75, -.2], t: [-.4, -.4, -.8], pole: [1, .3, .6] }, back = { local: [.24, -.22, .30], d: [.3, .5, 1], t: [-.8, .5, 0], pole: [.6, -1, -.2] };
-      const arm = k ? (j === 0 ? headH : j === 1 ? back : hang) : (j === 1 ? cross : hang); const br = Math.sin(t * 1.7 + c.r * 9) * .003;
-      const P = { pelvis: [c.x - (k ? .10 * Math.sin(a) : 0), S.ankle + S.thL + S.shL - .015 - (k ? .05 : 0) + br, c.z - (k ? .10 * Math.cos(a) : 0)], yaw, spine: [k ? -7 : 1, 0, 0], chest: [k ? -6 : 1 + br * 300, 0, 0], look: V.sub([0, 1.45, .2], [c.x, 1.6, c.z]), handR: arm, handL: j === 1 && !k ? { ...cross, local: [-.13, -.20, .22] } : arm, fingersR: k ? FINGERS.splay : FINGERS.relaxed, fingersL: k ? FINGERS.splay : FINGERS.relaxed, footR: { p: [c.x - Math.cos(a) * w - (k ? .22 * Math.sin(a) : 0), c.z + Math.sin(a) * w - (k ? .22 * Math.cos(a) : 0)], yaw: yaw - 10 }, footL: { p: [c.x + Math.cos(a) * w, c.z - Math.sin(a) * w], yaw: yaw + 10 } };
-      skin(c.F, solve(c.F, P)); c.M.update(); this.setFace(c.M, 'worker', k ? 'shock' : 'stare'); } }
+      const lau = mode === 'laugh', pnt = { local: [-.02, -.02, .54], d: [-.05, .02, 1], t: [-.2, 1, 0], pole: [.8, -1, 0] }, belly = { local: [-.15, -.36, .20], d: [-.95, .1, .25], t: [0, 1, .2], pole: [.9, -.7, -.3] }; const arm = lau ? (j === 1 ? belly : pnt) : k ? (j === 0 ? headH : j === 1 ? back : hang) : (j === 1 ? cross : hang); const br = Math.sin(t * 1.7 + c.r * 9) * .003;
+      const P = { pelvis: [c.x - (k ? .10 * Math.sin(a) : 0), S.ankle + S.thL + S.shL - .015 - (k ? .05 : 0) + br, c.z - (k ? .10 * Math.cos(a) : 0)], yaw, spine: [lau ? -5 + 5 * Math.sin(t * 13 + c.r * 9) : k ? -7 : 1, 0, 0], chest: [k ? -6 : 1 + br * 300, 0, 0], look: V.sub([0, 1.45, .2], [c.x, 1.6, c.z]), handR: arm, handL: lau ? belly : j === 1 && !k ? { ...cross, local: [-.13, -.20, .22] } : arm, fingersR: lau && j !== 1 ? POINT : k ? FINGERS.splay : FINGERS.relaxed, fingersL: k ? FINGERS.splay : FINGERS.relaxed, footR: { p: [c.x - Math.cos(a) * w - (k ? .22 * Math.sin(a) : 0), c.z + Math.sin(a) * w - (k ? .22 * Math.cos(a) : 0)], yaw: yaw - 10 }, footL: { p: [c.x + Math.cos(a) * w, c.z - Math.sin(a) * w], yaw: yaw + 10 } };
+      skin(c.F, solve(c.F, P)); c.M.update(); this.setFace(c.M, 'worker', lau ? 'laugh' : k ? 'shock' : 'stare'); } }
   fx() {
     this.fxg = new THREE.Group(); this.scene.add(this.fxg); const R = rng(8); this.sh = []; const geo = new THREE.OctahedronGeometry(1, 0), n = geo.attributes.position.count, sn = new Float32Array(n * 3), p = geo.attributes.position; for (let i = 0; i < n; i++) sn.set(new THREE.Vector3(p.getX(i), p.getY(i), p.getZ(i)).normalize().toArray(), i * 3); geo.setAttribute('aSN', new THREE.BufferAttribute(sn, 3)); geo.setAttribute('aLW', new THREE.BufferAttribute(new Float32Array(n).fill(1), 1));
     const ball = new THREE.SphereGeometry(1, 20, 14); ball.setAttribute('aSN', ball.attributes.normal); ball.setAttribute('aLW', new THREE.BufferAttribute(new Float32Array(ball.attributes.position.count).fill(1), 1)); this.ball = ball;
@@ -91,6 +91,7 @@ export class Film {
     this.bar.set(bar); return [hs, bs];
   }
 }
+export const POINT = { c: [[2, 4, 3], [78, 96, 60], [80, 98, 60], [82, 98, 60]], th: [[.72, .42, .55], [.70, -.10, .70], [.45, -.75, .45]] };
 const REST = { local: [.1, -.6, .1], d: [0, -1, 0], t: [0, 0, 1] };
 // the docker's key poses. Hero's neck is the origin; the bar lies along -z at contact and moves towards -x
 export const KEYS = {

@@ -24,3 +24,11 @@ Everything on screen is drawn from code (three.js in headless Chrome). No video 
 - Sounds: SFX Kit by Wyzowl, CC0 1.0, https://github.com/wyzowl/sfx-kit, taken from the npm package `@fastmotion/sfx` 0.7.0.
   They are not committed: copy the files named in `mix.py` into `assets/sfx/`, plus a `sync.json` of `{id: sync.at}` from that package's `sounds.json`.
 - Voice: `edge-tts`, en-US-ChristopherNeural. Letters on the counter: Anton (OFL).
+
+## The 70-second film
+
+Same engine, more shots: `src/long.js` (shots, foreman, falling containers), `timing-long.mjs` (cuts from the voice), `cues_long.py` (sounds and the synthesized score). Set `FILM=long` for each step:
+
+`FILM=long python3 voice.py`, `node build.mjs`, `FILM=long node checks.mjs`, `FILM=long node render.mjs out/final-long 1920 2 all 4`, `FILM=long python3 mix.py`, `FR=out/final-long MIX=out/mix-long.wav sh finish.sh out/what-if-stored-hits-70s.mp4`
+
+`pick.mjs` lists frame numbers per shot for contact sheets; `probe.mjs` prints reach and wrist angles per shot.

@@ -43,7 +43,7 @@ void main(){ vec3 N=normalize(vN), Vv=normalize(uEye-vW);
  vec3 q=(vB-uFC.xyz)/uFC.w; if(q.z>.05){ vec4 f=texture2D(uFace,q.xy*.5+.5); col=mix(col,f.rgb/max(f.a,.001)*mix(vec3(.80,.74,.88),vec3(1.),lit),f.a); }
 #endif
  if(uFlat>.5) col=uFlatC;
- gl_FragColor=vec4(col,1.); }`,
+ gl_FragColor=vec4(col,0.); }`,
   });
 }
 // world: vertex colour x painted noise x optional map

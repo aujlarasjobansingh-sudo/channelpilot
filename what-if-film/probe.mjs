@@ -1,0 +1,3 @@
+// worst reach and wrist per shot of the long film: node probe.mjs id,id
+import { createRequire } from 'module'; import path from 'path'; import { timing } from './timing-long.mjs'; const { chromium } = createRequire('/')('playwright'), T = timing(), b = await chromium.launch(), p = await b.newPage(); await p.goto('file://' + path.resolve('dist/main.html')); await p.evaluate(T => boot(64, 36, T), T);
+for (const s of T.shots.filter(s => process.argv[2].split(',').includes(s.id))) for (let f = 0; f < s.n; f += Math.max(1, s.n >> 3)) { const r = await p.evaluate(i => measure(i), s.f0 + f); console.log(s.id, f, 'foreman', JSON.stringify(r.tl), 'docker', r.ov); } await b.close();
