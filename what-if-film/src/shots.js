@@ -63,7 +63,7 @@ export function makeShots(film, T) {
     // 10 past the docker's shaking hands: the hero looks into the lens
     last(f, n, i) { const tw = 3.4 + f / 24, e = ss(0, 1, f / n); film.apply({ hero: film.heroPose({ t: i / 24, yaw: -34, look: V.lerp(yawDir(-14), yawDir(19), ss(.08, .36, f / n)), arm: 1 - ss(0, .55, f / n) }), brute: film.brutePose(free(tw, 1, i)), bar: wrapBar(tw), faceH: heroFaceAt(i, 'bored'), faceB: 'shock', value: 36501 }); film.poseCrowd('shock', i / 24); tracks(tw); return { cam: { pos: V.lerp([.34, 1.50, 3.95], [.30, 1.46, 3.45], e), at: V.lerp([.26, 1.20, 0], [.20, 1.22, 0], e), fov: vfov(40) }, shadowC: [.5, 0, 1.4], shadowH: 8 }; },
   };
-  film.RUN = RUN; film.tools = { wrapBar, free, slide, tracks, dustAt, C, R, contactPt, yawDir, orbit, shakeAt, strokes, heroFaceAt, swing, bar0, stiff };
+  film.KEYS = KEYS; film.RUN = RUN; film.tools = { wrapBar, free, slide, tracks, dustAt, C, R, contactPt, yawDir, orbit, shakeAt, strokes, heroFaceAt, swing, bar0, stiff };
   return { list: S, at(i) { const s = S.find(q => i >= q.f0 && i < q.f0 + q.n) || S[S.length - 1], f = i - s.f0; return { id: s.id, run(cam, setCam) { film.now = i / 24; film.hideFx(); film.track.forEach(m => m.visible = false); film.reset?.(s); if (!T.long && s.id !== 'count' && s.id !== 'last') film.cnt.setValue(36500); const st = RUN[s.fn || s.id].call({ f0: () => s.f0, s }, f, s.n, i); st.id = s.fn || s.id; setCam(st.cam); if (st.arcs > 0) film.arcs(st.arcs, contactPt, cam); return st; } }; } };
 }
 

@@ -106,7 +106,9 @@ function build(F) {
   const legW = (p) => { const K = p[0] < 0 ? 'R' : 'L', q = F.side[K], g = ss(S.hip[1] + .05, S.hip[1] - .07, p[1]) , u = V.dot(V.sub(p, q.hip), q.ld);
     const k = ss(S.thL - .045, S.thL + .045, u), o = K === 'R' ? 'L' : 'R', mid = .5 * (1 - ss(0, .02, Math.abs(p[0])));
     return [g, [['th' + K, (1 - k) * (1 - mid)], ['th' + o, (1 - k) * mid], ['sh' + K, k]]]; };
-  const wBody = p => { const [g, A] = armW(p); const T = wTrunk(p[1]); return [...A.map(([b, w]) => [b, w * g]), ...T.map(([b, w]) => [b, w * (1 - g)])]; };
+  const wBody0 = p => { const [g, A] = armW(p); const T = wTrunk(p[1]); return [...A.map(([b, w]) => [b, w * g]), ...T.map(([b, w]) => [b, w * (1 - g)])]; };
+  const KER = []; for (let a = -2; a <= 2; a++) for (let b = -2; b <= 2; b++) for (let c = -2; c <= 2; c++) { const q = a * a + b * b + c * c; if (q <= 5) KER.push([a, b, c, Math.exp(-q * .42)]); }
+  const wBody = !B ? wBody0 : p => { const K = p[0] < 0 ? 'R' : 'L', far = V.len(V.sub(p, F.side[K].sh)), k = 1 - ss(.26, .36, far); if (k <= 0) return wBody0(p); const M = {}; let n = 0; for (const [a, b, c, w] of KER) { n += w; for (const [nm, v] of wBody0([p[0] + a * .034, p[1] + b * .034, p[2] + c * .034])) M[nm] = (M[nm] || 0) + v * w; } const O = {}; for (const nm in M) O[nm] = M[nm] / n * k; if (k < 1) for (const [nm, v] of wBody0(p)) O[nm] = (O[nm] || 0) + v * (1 - k); return Object.entries(O); };
   const wLegs = p => { const [g, A] = legW(p); const T = wTrunk(p[1]); return [...A.map(([b, w]) => [b, w * g]), ...T.map(([b, w]) => [b, w * (1 - g)])]; };
   const add = (name, f, lo, hi, h, wf, o = {}) => {
     const m = mesh(f, lo, hi, h, o.project ?? 2), n = m.pos.length / 3, bi = new Array(n);
@@ -119,14 +121,14 @@ function build(F) {
   const sx = S.shoulder[0], sy = S.shoulder[1];
   // -------- skin: neck and arms
   const collarY = S.neckY + (H ? 0.012 : W ? .02 : -0.02);
-  add('neck', (x, y, z) => smax(smin(neck(x, y, z), tr(x, y, z), .05), (B ? sy - .30 : S.neckY + (H ? .012 : -.055)) - y, .01), [-(B ? .42 : .2), B ? sy - .32 : S.neckY - .08, -.22], [(B ? .42 : .2), S.headY + (H ? -.12 : .01), .24], B ? .011 : .009, wBody, { color: 'skin', relax: B ? 26 : 0 });
+  add('neck', H ? (x, y, z) => smax(neck(x, y, z), S.neckY - .028 - y, .006) : (x, y, z) => smax(smin(neck(x, y, z), tr(x, y, z), .05), (B ? sy - .30 : S.neckY + (H ? .012 : -.055)) - y, .01), [-(B ? .42 : .2), B ? sy - .32 : S.neckY - .08, -.22], [(B ? .42 : .2), S.headY + (H ? -.12 : .01), .24], B ? .011 : .009, wBody, { color: 'skin' });
   const cutU = H ? 0.105 : B ? -1 : S.ua + S.fa - .05;
   for (const K of 'RL') {
     const q = F.side[K], u = (x, y, z) => (x - q.sh[0]) * q.d[0] + (y - q.sh[1]) * q.d[1];
     const ext = S.ua + S.fa + .12 * S.hand, ex = ext * Q, pad = B ? .15 : .07;
     const lo = [Math.min(q.sh[0], q.sh[0] + q.s * ex) - pad, sy - ex - pad, -pad], hi = [Math.max(q.sh[0], q.sh[0] + q.s * ex) + pad, sy + pad, pad];
     const f = B ? (x, y, z) => smin(arm[K](x, y, z), smax(tr(x, y, z), .10 - Math.abs(x), .02), .07) : (x, y, z) => smax(arm[K](x, y, z), cutU - u(x, y, z), .004);
-    add('arm' + K, f, lo, hi, B ? .0085 : .006, wBody, { color: W ? 'glove' : 'skin', tag: 'arm' + K, relax: B ? 26 : 0 });
+    add('arm' + K, f, lo, hi, B ? .0085 : .006, wBody, { color: W ? 'glove' : 'skin', tag: 'arm' + K, relax: H ? 14 : 0 });
     q.fingers.forEach((fg, i) => {
       const P = fg.P.map(q.hs), r = fg.r * S.hand, c = [cone(P[0], P[1], r * 1.04, r), cone(P[1], P[2], r, r * .95), cone(P[2], P[3], r * .95, r * .80)];
       const ff = (x, y, z) => smin(smin(c[0](x, y, z), c[1](x, y, z), .004), c[2](x, y, z), .004);
@@ -149,7 +151,7 @@ function build(F) {
     add('shoe' + K, (x, y, z) => smax(shoe[K](x, y, z), .018 - y, .004), lo, hi, .0095, wf, { color: 'shoe', tag: 'foot' + K });
     add('sole' + K, (x, y, z) => smax(smax(shoe[K](x, y, z) - .006, y - .026, .004), -y, .004), lo, [hi[0], .05, hi[2]], .0095, wf, { color: 'sole', tag: 'foot' + K }); }
   if (H || W) {
-    const sleeve = H ? .135 : S.ua + S.fa - .035, hem = S.hip[1] + (H ? -.005 : -.10), sg = H ? .012 : .020;
+    const sleeve = H ? .135 : S.ua + S.fa - .035, hem = S.hip[1] + (H ? -.005 : .028), sg = H ? .012 : .020;
     const fS = (x, y, z) => {
       const K = x < 0 ? 'R' : 'L', q = F.side[K], u = (x - q.sh[0]) * q.d[0] + (y - q.sh[1]) * q.d[1];
       const a = smax(arm[K].bare(x, y, z) - sg - .012 * ss(0, sleeve, u) * (H ? 1 : .4), u - sleeve, .006), b = tr(x, y, z) - sg - .012 * ss(S.trunk[2][0] + .05, hem, y);

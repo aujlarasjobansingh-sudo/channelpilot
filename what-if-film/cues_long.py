@@ -33,10 +33,13 @@ for k in range(9): cue('impact-light-hard', rel + 2 + k * 1.9 + R.random() * 1.6
 tick(click, -1)
 # the bar lands, he walks back in
 cue('cinematic-metal-big', f0['drop'] + 9, -5, 1.5, end=f0['drop'] + 30, fade=.4); cue('impact-light-hard', f0['drop'] + 13, -10, .8); cue('foley-fabric-slide', f0['loom'] + 8, -13, .7, pan=.2); cue('foley-fabric-slide', f0['finger'] + 4, -17, 1.0); cue('impact-light-firm', f0['finger'] + 16, -21, 1.6)
+for q, (k, d) in enumerate(((.16, -9), (.38, -7), (.62, -4))): p = f0['loom'] + k * n_['loom']; cue('impact-heavy-soft', p, d, .72, pan=.3 - q * .1); cue('impact-deep-hard', p, d - 5, .7, 420, .3 - q * .1); cue('foley-fabric-slide', p - 5, -18, .8, pan=.25)
 # one finger
 cue('click-button-firm', fl, -2, .7); cue('boom-hit-strong', fl, 2, .80); cue('impact-deep-hard', fl, 3, .85); cue('bass-rumble-short', fl + 2, -2, .6, 320, end=fl + 44, fade=.4); cue('whoosh-slow-hard', f0['fly'] + 5, -5, .75, pan=.2, end=f0['crash'] + 2, fade=.1)
 c = f0['crash'] + 1; cue('cinematic-metal-big', c, 1, .75, end=c + 34, fade=.6); cue('impact-heavy-soft', c, 1, .8); cue('boom-hit-strong', c, -2, .8); cue('cinematic-metal-big', c + 16, -3, .60, 1800, end=c + 48, fade=.6); cue('impact-deep-hard', c + 16, -2, .65)
 for k in range(8): cue('impact-light-hard', c + 19 + k * 2.4 + R.random() * 2, -13 - k * 1.3, .7 + R.random() * .6, pan=R.random() - .5)
+for k in range(7): cue('impact-light-hard', fl + 3 + k * 1.7 + R.random(), -10 - k * 1.2, .55 + R.random() * .3, pan=R.random() - .5) # the ground cracks
+cue('foley-fabric-slide', T['scareF'] - 9, -15, 1.1, pan=-.3); cue('impact-light-firm', T['scareF'], -12, 1.5, pan=-.2); cue('impact-heavy-soft', T['scareF'] + 3, -13, .9, 1600, .35); cue('foley-fabric-slide', T['scareF'] + 2, -14, .7, pan=.4)
 tick(T['backF'], -1); cue('foley-fabric-slide', f0['final'] + 8, -18, .85)
 # ---- score: own synthesis. A soft low pulse and a held chord; it stops dead before each big hit
 def score(a, b, chords, db, pulse=1., out=.05, grow=0.):

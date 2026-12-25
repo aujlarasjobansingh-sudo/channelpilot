@@ -12,6 +12,8 @@ float shadowAt(vec3 w, vec3 n){ if(uShadowOn<.5) return 1.; vec4 s=uShadowM*vec4
  float b=.0007,r=0.; vec2 f=fract(c.xy/uTexel-.5), i=(floor(c.xy/uTexel-.5)+.5)*uTexel;
  float a0=step(c.z-b,texture2D(uShadowT,i).r),a1=step(c.z-b,texture2D(uShadowT,i+vec2(uTexel,0.)).r),a2=step(c.z-b,texture2D(uShadowT,i+vec2(0.,uTexel)).r),a3=step(c.z-b,texture2D(uShadowT,i+vec2(uTexel)).r);
  r=mix(mix(a0,a1,f.x),mix(a2,a3,f.x),f.y); float w2=max(fwidth(r),.12); return smoothstep(.5-w2*.5,.5+w2*.5,r); }
+float shadowSoft(vec3 w, vec3 n){ if(uShadowOn<.5) return 1.; vec4 s=uShadowM*vec4(w+n*.017,1.); vec3 c=s.xyz*.5+.5; if(c.x<0.||c.x>1.||c.y<0.||c.y>1.||c.z>1.) return 1.;
+ vec2 q=c.xy/uTexel-.5, f=fract(q), i=(floor(q)+.5)*uTexel; float r=0.,t=0.; for(int y=-2;y<=3;y++) for(int x=-2;x<=3;x++){ vec2 o=vec2(float(x),float(y)); vec2 k=max(vec2(0.),1.-abs(o-f)/3.); float a=k.x*k.y; r+=a*step(c.z-.0008,texture2D(uShadowT,i+o*uTexel).r); t+=a; } r/=t; float g=max(fwidth(r),.05); return smoothstep(.5-g,.5+g,r); }
 vec3 haze(vec3 c, vec3 w){ float d=distance(w,uHazeC); float h=smoothstep(uHazeR.x,uHazeR.y,d); return mix(c,uHaze,h*.86); }
 `;
 const VERT = `
@@ -35,7 +37,7 @@ void main(){ vec3 N=normalize(vN), Vv=normalize(uEye-vW);
 #endif
  float w=fwidth(d)*.75+.002; float lit=smoothstep(th-w,th+w,d);
 #ifndef NOSH
- lit*=mix(1.,shadowAt(vW,N),uCharSh);
+ lit*=mix(1.,shadowSoft(vW,N),uCharSh);
 #endif
  float core=1.-smoothstep(-.52-w,-.52+w,d);
  vec3 col=mix(uS*(1.-.17*core*(1.-lit)),uL,lit);
@@ -107,7 +109,7 @@ export function figureMeshes(F, pal, { faceTex, outline = .0065, headOutline = .
     const [l, s] = pal[p.color]; const hero = p.color === 'head';
     g.setAttribute('aBind', new THREE.BufferAttribute(p.pos, 3));
     const m = new THREE.Mesh(g, charMat({ light: l, shade: s, face: p.face ? faceTex : null, c: p.face?.c, r: p.face?.r, head: hero, noShadow: hero && noHeadShadow, rim, decal: decals[p.name] || decals[p.name.replace(/[RL]$/, '')], gloss: { metal: .9, hair: .16, belt: .22, shoe: .25, accent: .7, skin: S.kind === 'hero' ? 0 : .20 }[p.color] || 0, cloth: { shirt: 1, trousers: .9, cap: .9, skin: S.kind === 'hero' ? 0 : .35, belt: .8, shoe: .8 }[p.color] || 0 })); m.userData = { cast: 1, char: 1, part: p.name };
-    const o = new THREE.Mesh(g, inkMat(hero || p.name === 'mark' ? headOutline * (hero ? 1 : .5) : outline, { color: tint(s) })); o.userData = { ink: 1, char: 1, part: p.name };
+    const o = new THREE.Mesh(g, inkMat(hero || p.name === 'mark' ? headOutline * (hero ? 1 : .5) : outline, { color: tint(s), bias: /^arm/.test(p.name) ? .0003 : 0 })); o.userData = { ink: 1, char: 1, part: p.name };
     m.frustumCulled = o.frustumCulled = false; grp.add(m, o); list.push({ m, o, pa, na, hero });
   }
   return { grp, list, F, update() { for (const l of list) { l.pa.needsUpdate = l.na.needsUpdate = true; } },

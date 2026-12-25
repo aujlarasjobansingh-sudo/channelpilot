@@ -32,3 +32,9 @@ Same engine, more shots: `src/long.js` (shots, foreman, falling containers), `ti
 `FILM=long python3 voice.py`, `node build.mjs`, `FILM=long node checks.mjs`, `FILM=long node render.mjs out/final-long 1920 2 all 4`, `FILM=long python3 mix.py`, `FR=out/final-long MIX=out/mix-long.wav sh finish.sh out/what-if-stored-hits-70s.mp4`
 
 `pick.mjs` lists frame numbers per shot for contact sheets; `probe.mjs` prints reach and wrist angles per shot.
+
+## 60 fps version
+Shots are written in 24 fps frame numbers; the picture is drawn at any time between them.
+`FILM=long node checks.mjs` (contacts) and `FILM=long node smooth.mjs` (no jumps at 60 fps), then
+`FPS=60 FILM=long node render.mjs out/final-60 1920 1 all 4` (add `RESUME=1` to carry on after a stop),
+`FILM=long python3 mix.py`, `FPS=60 FR=out/final-60 MIX=out/mix-long.wav sh finish.sh out/what-if-stored-hits-masterpiece.mp4`.
