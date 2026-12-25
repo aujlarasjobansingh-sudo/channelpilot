@@ -1,0 +1,5 @@
+{
+  "name": "what-if-arena-pack",
+  "owner": { "name": "channelpilot" },
+  "plugins": [{ "name": "what-if-arena", "source": "./", "description": "What-If style 3D cartoon films in code" }]
+}
