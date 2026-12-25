@@ -1,2 +1,2 @@
-// 31.03 seconds, counted at 24 frames a second; the voice is one track: the narration of the reference clip, lifted out of it
-export function timing() { return { frames: 744.8, fps: 24, shots: [], voice: { ref: 0 } }; }
+// 97.07 seconds, counted at 24 frames a second; the sound is one track: the reference clip's own voice, music and effects
+export function timing() { return { frames: 2329.6, fps: 24, shots: [], voice: { ref: 0 } }; }

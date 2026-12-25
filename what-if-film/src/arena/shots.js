@@ -3,12 +3,14 @@ import { stand, HANG, H0, track, over } from './stage.js';
 import { SPECS, FINGERS } from '../human.js';
 import { V, clamp } from '../sdf.js';
 import { act2 } from './act2.js';
+import { act3 } from './act3.js';
+import { flat } from './flash.js';
 import { streaks, radial, wedges, steam, drop, eye, eyeWorld, burst, rn } from './draw2d.js';
 const D = Math.PI / 180, ss = (a, b, x) => { const t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); }, lin = (a, b, x) => clamp((x - a) / (b - a), 0, 1), out3 = t => 1 - (1 - t) ** 3;
-export const LEN = 31.033;
+export const LEN = 97.0667, OFF = .91667; // the first half minute is timed OFF later than film time
 // the mouth follows the voice: each syllable is an open mouth, then nearly shut
-const SYL = [2.92, 3.10, 3.22, 3.36, 3.58, 28.90, 29.24, 29.42, 29.58, 29.74, 29.92, 30.02, 30.12];
-export const says = (t, open, half, rest) => { let k = -1; for (const s of SYL) if (t >= s - .02) k = s; if (k < 0) return rest; const q = t - k, L = k === 30.12 ? .26 : k === 3.58 ? .20 : .085; return q < L ? open : q < L + .10 ? half : rest; };
+const SYL = [3.134, 3.314, 3.434, 3.574, 3.794, 29.114, 29.454, 29.634, 29.794, 29.954, 30.134, 30.234, 30.334];
+export const says = (t, open, half, rest) => { let k = -1; for (const s of SYL) if (t >= s - .02) k = s; if (k < 0) return rest; const q = t - k, L = k === 30.334 ? .26 : k === 3.794 ? .20 : .085; return q < L ? open : q < L + .10 ? half : rest; };
 // a foot at a place: x, z, how high the ankle is above standing, which way it points, how far the heel is up
 export const fw = (S, x, z, { y = 0, yaw = 0, pitch = 0, roll = 0, pole } = {}) => { const a = yaw * D, p = pitch * D, h = [Math.sin(a), 0, Math.cos(a)], r = [Math.cos(a), 0, -Math.sin(a)], L = S.foot[0] * .95, lift = pitch > 0 ? Math.sin(p) * L + S.ankle * (Math.cos(p) - 1) * .5 : 0; const f = [h[0] * Math.cos(p), -Math.sin(p), h[2] * Math.cos(p)], u0 = [h[0] * Math.sin(p), Math.cos(p), h[2] * Math.sin(p)], u = V.add(V.mul(u0, Math.cos(roll * D)), V.mul(r, Math.sin(roll * D))); return { w: [x + (pitch > 0 ? h[0] * L * (1 - Math.cos(p)) : 0), S.ankle + y + lift, z + (pitch > 0 ? h[2] * L * (1 - Math.cos(p)) : 0)], world: 1, f, u, pole: pole || [h[0], .35, h[2]], curl: Math.max(0, pitch) * .55 }; };
 const B = SPECS.brute, HR = SPECS.hero;
@@ -22,7 +24,7 @@ const slump = (k = 0) => dock({ pel: [-1.50 + k * .03, .53 - k * .05, .10], yaw:
 const fired = (Sh, C, ext) => { const d = V.norm(V.sub(C, Sh)); return { wr: V.mad(C, d, -.405 - ext), dr: d }; };
 const DAY = [-.48, .62, .52]; // the sun for shots that look towards -z
 export function makeShots(S) {
-  const L = [], add = (id, a, b, run) => L.push({ id, a, b, run }), blurCam = (f, t, sh = 1 / 48) => ({ cam: f(t), smear: { prev: f(t - sh), k: 1 } }), hero = (t, o, face) => S.pose('hero', heroStand(t, o), face), docker = (P, face, g) => { const a = S.pose('docker', P, face); a.G.set(a.sol, g); return a; };
+  const L = [], N = [], add = (id, a, b, run) => L.push({ id, a, b, run }), addN = (id, a, b, run, fl) => N.push({ id, a, b, run, fl }), blurCam = (f, t, sh = 1 / 48) => ({ cam: f(t), smear: { prev: f(t - sh), k: 1 } }), hero = (t, o, face) => S.pose('hero', heroStand(t, o), face), docker = (P, face, g) => { const a = S.pose('docker', P, face); a.G.set(a.sol, g); return a; };
   const jet = (x, pr, p, d, L, w, t, o) => { const a = pr(p), b = pr(V.mad(p, V.norm(d), L)); steam(x, a, b, w, t, o); };
   S.hero = hero; S.docker = docker; S.jet = jet;
   // 1 — the fist comes at the lens
@@ -55,7 +57,7 @@ export function makeShots(S) {
     const cam = q => { const k = track(q, [[2.60, -.15], [2.685, 0], [2.86, .72], [3.02, 1]]); return { fov: 34 + 8 * k, pos: [-.92 - .34 * k, 1.02 - .28 * k, 3.1 + 1.10 * k], at: [-.92 - .40 * k, 1.02 + .10 * k, 0], roll: -1 }; };
     return { ...blurCam(cam, t, 1 / 40), sun: DAY, shadowH: 8, overlay: (x, pr) => { const k = lin(2.60, 3.05, t), p = pr([-2.1 - .5 * k, 1.65 + .5 * k - .5 * k * k, -1.2]); x.save(); x.translate(...p); x.rotate(-.5 + 2.2 * k); const w = 120 * (1 - .45 * k); x.scale(1, .35 + .6 * Math.abs(Math.cos(k * 5))); x.fillStyle = '#f7efdc'; x.strokeStyle = '#17121f'; x.lineWidth = 5; x.fillRect(-w / 2, -w * .7, w, w * 1.4); x.strokeRect(-w / 2, -w * .7, w, w * 1.4); x.fillStyle = '#d2452f'; x.fillRect(-w * .38, -w * .5, w * .76, w * .3); x.fillStyle = '#8d86a8'; for (let i = 0; i < 3; i++) x.fillRect(-w * .38, -w * .05 + i * w * .18, w * (.76 - i * .15), w * .07); x.restore(); const e = pr([-1.55, 1.05, .2]); steam(x, e, [e[0] - 210 + 60 * k, e[1] - 60], 46, t, { seed: 3 }); } }; });
   // 8 — you look down at him
-  add('look', 3.0, 3.86, t => { S.begin(t); const k0 = ss(3.12, 3.30, t), d = ss(3.58, 3.76, t), k = k0 * (1 - .45 * d), n = Math.sin(t * 24) * .004; docker(over(slump(1), { look: [.72, .50 + n - .16 * d, 1.05], headRoll: -14 + 4 * k }), t > 3.66 ? 'uh' : says(t, 'grinA', 'grinB', 'grin'), { load: .62, spin: 12 }); hero(t, { look: V.lerp([-.80, .02, 1.0], [-.95, -.50, .80], k), roll: -10 * k, lean: 5 * k, hair: S.hair([2.28, 1], [3.14, .4]) }, k < .35 ? 'o' : 'look'); S.U.shatter(1, 1); S.debris(t - 2.42, { o: [-.6, 1.6, -1.2], v: 1.6, up: 3.4, n: 40, size: .035, g: 5 });
+  add('look', 3.0, 3.86, t => { S.begin(t); const k0 = ss(3.12, 3.30, t), d = ss(3.58, 3.76, t), k = k0 * (1 - .45 * d), n = Math.sin(t * 24) * .004; docker(over(slump(1), { look: [.72, .50 + n - .16 * d, 1.05], headRoll: -14 + 4 * k }), t > 4.1 ? 'uh' : says(t, 'grinA', 'grinB', 'grin'), { load: .62, spin: 12 }); hero(t, { look: V.lerp([-.80, .02, 1.0], [-.95, -.50, .80], k), roll: -10 * k, lean: 5 * k, hair: S.hair([2.28, 1], [3.14, .4]) }, k < .35 ? 'o' : 'look'); S.U.shatter(1, 1); S.debris(t - 2.42, { o: [-.6, 1.6, -1.2], v: 1.6, up: 3.4, n: 40, size: .035, g: 5 });
     const cam = q => { const s = track(q, [[2.95, 0], [3.2, .4], [3.86, 1]]); return { fov: 22, pos: [-.60 + .05 * s, 1.40, 2.35 - .08 * s], at: [-.44 + .03 * s, 1.35 - .01 * s, 0] }; }; const hd = S.actors.docker.sol.W.head;
     return { cam: cam(t), sun: DAY, ap: 12, focus: 2.45, overlay: (x, pr) => { const q = t - 3.12; if (q > 0) { const p = pr(V.add(hd.o, V.add(V.mul(hd.f[1], .05), [.115, .07 - .13 * Math.min(1, q * q * 5.5), .06]))); drop(x, p, 15, 0, ss(0, .06, q)); } } }; });
   // 9, 10 — the machine gives up
@@ -67,6 +69,8 @@ export function makeShots(S) {
     const cam = q => { const c = track(q, [[4.30, [[-1.7, 1.75, 5.7], [.1, 1.02, 0], 36]], [4.40, [[-1.9, 1.85, 6.0], [.05, 1.0, 0], 36]], [4.72, [[-3.4, 2.7, 6.9], [.1, .75, 0], 37]], [5.02, [[-7.2, 5.4, 7.2], [.1, .3, 0], 39]], [5.28, [[-12.8, 10.0, 5.2], [-.4, .2, 0], 42]], [5.55, [[-21.5, 16.5, 2.2], [-2.0, .6, 0], 46]], [5.82, [[-27.6, 21.0, .5], [-3.2, 1.4, 0], 48]], [6.10, [[-29.0, 25.6, .1], [-5.0, 1.0, 0], 49]], [6.45, [[-26.0, 38.0, 0], [-9.0, 0, 0], 50]], [6.80, [[-17.6, 58.0, 0], [-13.0, 0, 0], 50]], [7.10, [[-14.9, 66.0, 0], [-14.0, 0, 0], 50]]]); return { pos: c[0], at: c[1], fov: c[2], near: .15 }; };
     return { ...blurCam(cam, t, 1 / 60), sun: [-.42, .8, .34], shadowC: [0, 0, 0], shadowH: 14 }; });
   act2(S, add, { says, fw, blurCam, jet, B, HR, dock, slump, DAY, CX, HITY, ss, lin, out3 });
-  L.sort((a, b) => a.a - b.a);
-  return { list: L, at: i => { const t = Math.min(i / 24, LEN - .001); const s = L.find(q => t >= q.a - 1e-6 && t < q.b - 1e-6) || L[L.length - 1]; return { id: s.id, run: () => ({ id: s.id, ...s.run(t) }) }; }, info: () => ({ frames: LEN * 24, shots: L.map(s => [s.id, s.a, s.b]) }) };
+  act3(S, addN, { fw, blurCam, jet, B, HR, dock, slump, heroStand, DAY, CX, HITY, ss, lin, out3 });
+  addN('page', 30.60, 55.66, t => ({ flat: (x, g) => flat(x, t, g) }), 1); addN('burn', 55.66, 56.12, t => ({ flat: (x, g) => flat(x, t, g) }), 1);
+  L.sort((a, b) => a.a - b.a); N.sort((a, b) => a.a - b.a);
+  return { list: [...L, ...N], at: (i, raw) => { const t = Math.min(i / 24, LEN - .001); S.film = t; const pic = raw || S.raw, s = t < 30.5999 ? L.find(q => t + OFF >= (q.id === 'lunge' ? 0 : q.a) - 1e-6 && t + OFF < q.b - 1e-6 && q.id !== 'fist') : N.find(q => (!pic || !q.fl) && t >= q.a - 1e-6 && t < q.b - 1e-6) || N[N.length - 1]; return { id: s.id, flat: s.fl, run: () => ({ id: s.id, ...s.run(t < 30.5999 ? t + OFF : t) }) }; }, info: () => ({ frames: LEN * 24, shots: [...L.map(s => [s.id, s.a - OFF, s.b - OFF]), ...N.map(s => [s.id, s.a, s.b])] }) };
 }
