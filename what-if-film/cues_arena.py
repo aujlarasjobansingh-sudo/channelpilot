@@ -1,13 +1,13 @@
 # sounds of the arena film, in seconds; run by mix.py
 F_ = lambda s: s * 24
-HITS = [F_(2.275), F_(23.93), F_(29.65)]; R = np.random.default_rng(7)
+HITS = [F_(2.275), F_(23.93), F_(29.65), F_(30.03)]; R = np.random.default_rng(7)
 def c(name, s, db, rate=1.0, lp=0, pan=0, end=None, fade=.04, **k): cue(name, F_(s), db, rate, lp, pan, end=None if end is None else F_(end), fade=fade, **k)
 def band(x, a, b): f = np.fft.rfftfreq(len(x), 1 / SR) + 1e-3; g = 1 / np.sqrt((1 + (a / f) ** 4) * (1 + (f / b) ** 4)); return np.fft.irfft(np.fft.rfft(x, axis=0) * (g[:, None] if x.ndim > 1 else g), len(x), axis=0)
 def put(y, s, db, pan=0): a = int(s * SR); y = np.atleast_2d(y.T).T if y.ndim == 1 else y; y = np.repeat(y, 2, 1) if y.shape[1] == 1 else y; y = y[:N - a]; fx[a:a + len(y)] += y * 10 ** (db / 20) * np.array([1 - max(0, pan), 1 + min(0, pan)])
 def curve(K): return np.interp(np.arange(N) / SR, [k[0] for k in K], [k[1] for k in K])
 # the bowl is full of people: a murmur that swells with the blows and holds its breath for the kick
 m = band(R.standard_normal((N, 2)), 260, 900) + .5 * band(R.standard_normal((N, 2)), 900, 2300); w = np.convolve(R.standard_normal(N // 4000 + 9), np.hanning(9) / 3, 'same'); m *= (1 + .35 * np.interp(np.arange(N) / 4000, np.arange(len(w)), w))[:, None]
-fx += m * (10 ** (curve([(0, -34), (.9, -30), (2.2, -28), (2.28, -60), (2.44, -60), (2.5, -20), (3.6, -30), (4.4, -29), (5.6, -24), (7.0, -26), (7.2, -34), (11.4, -34), (11.6, -30), (14.6, -34), (16.2, -36), (18, -36), (19.1, -32), (19.7, -26), (19.95, -48), (23.8, -50), (23.93, -60), (24.02, -60), (24.1, -20), (24.6, -16), (25.0, -15), (25.3, -30), (28.1, -36), (28.6, -46), (28.95, -34), (29.6, -26), (29.7, -17), (30.4, -30), (30.7, -24), (31, -20)]) / 20))[:, None]
+fx += m * (10 ** (curve([(0, -34), (.9, -30), (2.2, -28), (2.28, -60), (2.44, -60), (2.5, -20), (3.6, -30), (4.4, -29), (5.6, -24), (7.0, -26), (7.2, -34), (11.4, -34), (11.6, -30), (14.6, -34), (16.2, -36), (18, -36), (19.1, -32), (19.7, -26), (19.95, -48), (23.8, -50), (23.93, -60), (24.02, -60), (24.1, -20), (24.6, -16), (25.0, -15), (25.3, -30), (28.1, -36), (28.6, -46), (28.95, -34), (29.6, -26), (29.7, -17), (30.02, -26), (30.1, -18), (30.5, -30), (30.85, -24), (31, -20)]) / 20))[:, None]
 def big(s, k=0): c('boom-hit-strong', s, 1 + k, .92); c('impact-deep-hard', s, 2 + k, 1.0); c('impact-heavy-soft', s, -1 + k, 1.1)
 def step(s, db, pan=0): c('impact-heavy-soft', s, db, .85, 1400, pan); c('foley-fabric-touch', s - .02, db - 5, .9, pan=pan)
 def air(s, db, rate=1.1, pan=0, end=None): c('whoosh-medium-hard', s, db, rate, pan=pan, end=end)
@@ -19,7 +19,7 @@ big(2.275); c('cinematic-metal-big', 2.275, 0, 1.15, end=2.75, fade=.3); c('bass
 c('impact-heavy-soft', 2.46, -4, .7); c('impact-deep-hard', 2.70, -6, .7, 500); [c('impact-light-hard', 2.48 + k * .055 + R.random() * .05, -11 - k * .8, .6 + R.random() * .8, pan=R.random() - .5) for k in range(14)]
 c('foley-fabric-slide', 3.16, -15, .9); [c('impact-light-hard', 3.1 + k * .12 + R.random() * .05, -24, 1.2 + R.random(), pan=R.random() - .5) for k in range(4)]
 # the gauge gives up
-for k, s in enumerate((3.94, 4.0, 4.05, 4.09, 4.14)): c('mechanical-switch-heavy', s, -8 + k * .6, 1.3 + R.random() * .5, pan=.1); c('click-button-firm', s + .015, -10, .8 + R.random() * .5)
+for k, s in enumerate((3.96, 4.01, 4.05, 4.09, 4.14)): c('mechanical-switch-heavy', s, -8 + k * .6, 1.3 + R.random() * .5, pan=.1); c('click-button-firm', s + .015, -10, .8 + R.random() * .5)
 q = int(.55 * SR); u = np.arange(q) / SR; put(np.sin(2 * np.pi * np.cumsum(320 * np.exp(-u * 4.5) + 34) / SR) * np.exp(-u * 3.5) * .5, 4.10, -13); c('impact-light-hard', 4.26, -13, .7); c('impact-light-hard', 4.33, -17, 1.0)
 c('whoosh-slow-hard', 4.95, -6, .72, end=5.6, fade=.3); c('whoosh-slow-soft', 5.6, -6, .55, end=7.0, fade=.5); air(6.98, -9, .8)
 # posters
@@ -43,8 +43,10 @@ g_ = band(R.standard_normal((int(.42 * SR), 2)), 700, 2600); put(g_ * (np.sin(np
 snore(25.3, .5, -21); snore(27.0, .6, -21); step(25.98, -10, .1); [step(25.35 + k * .31, -17, .5 - k * .12) for k in range(7)]; c('foley-fabric-slide', 27.5, -11, .7, pan=.2); c('foley-plastic-slide', 27.58, -11, .8, pan=-.3); sh = band(R.standard_normal(int(.42 * SR)), 2600, 8500); put(sh * np.sin(np.pi * np.linspace(0, 1, len(sh))) ** .5, 28.24, -17, -.3); blip(28.1, .8, 170, 420, -22); snore(28.1, .7, -19)
 # once more
 c('whoosh-slow-hard', 29.15, -10, .7, end=29.5, fade=.2); [step(28.98 + k * .16, -18, .3) for k in range(5)]; air(29.62, -4, 1.0, end=29.645); step(29.56, -6, -.2)
-big(29.65); c('cinematic-metal-big', 29.65, -1, 1.25, end=30.3, fade=.5); hs = band(R.standard_normal((int(.9 * SR), 2)), 2600, 8000); put(hs * np.linspace(1, 0, len(hs))[:, None] ** 1.5, 29.85, -20); [c('mechanical-switch-heavy', 29.95 + k * .13, -12 - k, 1.0 + .2 * k, pan=-.2) for k in range(4)]
-c('boom-hit-strong', 30.75, -2, .95); c('impact-deep-hard', 30.75, -1, .9); c('whoosh-slow-hard', 30.85, -5, .9, pan=-.4)
+def steamy(s, d, db): h_ = band(R.standard_normal((int(d * SR), 2)), 2600, 8000); put(h_ * np.linspace(1, 0, len(h_))[:, None] ** 1.5, s, db)
+big(29.65); c('cinematic-metal-big', 29.65, -2, 1.25, end=29.90, fade=.1); steamy(29.70, .22, -21)
+c('foley-fabric-slide', 29.93, -12, 1.2, pan=-.4); air(30.0, -5, 1.15, -.3, end=30.025); big(30.03, -1); c('cinematic-metal-big', 30.03, -3, 1.15, end=30.6, fade=.4); steamy(30.06, .6, -20); [c('mechanical-switch-heavy', 30.12 + k * .11, -13 - k, 1.0 + .2 * k, pan=-.2) for k in range(4)]; c('foley-plastic-slide', 30.34, -13, .7, pan=-.2)
+c('whoosh-slow-hard', 30.90, -5, .95, pan=-.4); c('whoosh-slow-soft', 30.80, -8, .8, 2600, end=31.03)
 # ---- score: own synthesis
 def score(a, b, chords, db, pulse=1., out=.05, grow=0.):
     a, b = a / 24, b / 24; n = int((b - a) * SR); t = np.arange(n) / SR; bar = 60 / 96 * 4; y = np.zeros((n, 2))

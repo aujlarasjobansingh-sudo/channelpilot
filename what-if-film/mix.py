@@ -13,7 +13,7 @@ def cue(name, frame, db, rate=1.0, lp=0, pan=0, bus=None, end=None, fade=.02, le
     a = a[:N - s] * 10 ** (db / 20) * np.array([1 - max(0, pan), 1 + min(0, pan)]); (fx if bus is None else bus)[s:s + len(a)] += a
 exec(open('cues_long.py' if LONG else 'cues_arena.py' if ARENA else 'cues_short.py').read())
 for k, t in T['voice'].items():
-    a = load(f'{VO}/{k}.mp3', 1, 0, 70); s = int(t * SR); b = max(0, -s); a = a[b:]; s = max(0, s); e = min(N, s + len(a)); vo[s:e] += a[:e - s]
+    p = f'{VO}/{k}.mp3'; a = load(p if os.path.exists(p) else f'{VO}/{k}.wav', 1, 0, 70); s = int(t * SR); b = max(0, -s); a = a[b:]; s = max(0, s); e = min(N, s + len(a)); vo[s:e] += a[:e - s]
 def lufs(x): 
     r = subprocess.run(['ffmpeg', '-hide_banner', '-f', 'f32le', '-ar', str(SR), '-ac', '2', '-i', '-', '-af', 'ebur128=peak=true', '-f', 'null', '-'], input=x.astype(np.float32).tobytes(), capture_output=True).stderr.decode(); return float(re.findall(r'I:\s+(-?[\d.]+) LUFS', r)[-1]), float(re.findall(r'Peak:\s+(-?[\d.]+) dBFS', r)[-1])
 vo *= 10 ** ((-15.5 - lufs(vo)[0]) / 20)
