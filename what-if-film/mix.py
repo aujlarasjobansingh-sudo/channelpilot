@@ -1,7 +1,7 @@
 # voice + recorded CC0 sounds -> out/mix.wav at -14 LUFS. Every cue is a frame from timing.mjs.
 import json, os, subprocess, re, numpy as np
-LONG = os.environ.get('FILM') == 'long'; TM, VO, OUT = ('./timing-long.mjs', 'out/voice-long', 'out/mix-long.wav') if LONG else ('./timing.mjs', 'out/voice', 'out/mix.wav')
-SR = 48000; T = json.loads(subprocess.check_output(['node', '--input-type=module', '-e', f"import('{TM}').then(m=>console.log(JSON.stringify(m.timing())))"])); N = SR * T['frames'] // T['fps']; sync = json.load(open('assets/sfx/sync.json')); f0 = {s['id']: s['f0'] for s in T['shots']}; n_ = {s['id']: s['n'] for s in T['shots']}
+LONG = os.environ.get('FILM') == 'long'; ARENA = os.environ.get('FILM') == 'arena'; TM, VO, OUT = ('./timing-long.mjs', 'out/voice-long', 'out/mix-long.wav') if LONG else ('./timing-arena.mjs', 'out/voice-arena', 'out/mix-arena.wav') if ARENA else ('./timing.mjs', 'out/voice', 'out/mix.wav')
+SR = 48000; T = json.loads(subprocess.check_output(['node', '--input-type=module', '-e', f"import('{TM}').then(m=>console.log(JSON.stringify(m.timing())))"])); N = int(SR * T['frames'] // T['fps']); sync = json.load(open('assets/sfx/sync.json')); f0 = {s['id']: s['f0'] for s in T['shots']}; n_ = {s['id']: s['n'] for s in T['shots']}
 def load(p, rate=1.0, lp=0, hp=0):
     af = [f'asetrate={int(SR*rate)}', f'aresample={SR}'] + ([f'lowpass=f={lp}'] * 2 if lp else []) + ([f'highpass=f={hp}'] if hp else [])
     return np.frombuffer(subprocess.check_output(['ffmpeg', '-v', 'error', '-i', p, '-af', f'aresample={SR},' + ','.join(af), '-ac', '2', '-f', 'f32le', '-']), np.float32).reshape(-1, 2).copy()
@@ -11,7 +11,7 @@ def cue(name, frame, db, rate=1.0, lp=0, pan=0, bus=None, end=None, fade=.02, le
     if s < 0: a = a[-s:]; s = 0
     if end is not None: a = a[:max(0, int(end / T['fps'] * SR) - s)]; k = min(len(a), int(fade * SR)); a[len(a) - k:] *= np.linspace(1, 0, k)[:, None]
     a = a[:N - s] * 10 ** (db / 20) * np.array([1 - max(0, pan), 1 + min(0, pan)]); (fx if bus is None else bus)[s:s + len(a)] += a
-exec(open('cues_long.py' if LONG else 'cues_short.py').read())
+exec(open('cues_long.py' if LONG else 'cues_arena.py' if ARENA else 'cues_short.py').read())
 for k, t in T['voice'].items():
     a = load(f'{VO}/{k}.mp3', 1, 0, 70); s = int(t * SR); b = max(0, -s); a = a[b:]; s = max(0, s); e = min(N, s + len(a)); vo[s:e] += a[:e - s]
 def lufs(x): 
