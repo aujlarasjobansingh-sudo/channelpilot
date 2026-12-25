@@ -35,7 +35,7 @@ def heart(s, g=-4):
 def tick(s, g=-20, r=1.0): c('click-button-firm', s, g, r)
 # --- opening: heart, low air, the fist
 for s in (.15, 1.15, 2.15, 3.15): heart(s)
-pad(.2, 4.5, [36.7, 55, 73.4], -13, 320, 1.6, .4); boom(1.0, -9); c('whoosh-slow-soft', 4.3, -8, .7); rise(3.0, 4.38, -14)
+pad(.2, 4.5, [36.7, 55, 73.4], -13, 320, 1.6, .4); boom(.12, -9); c('whoosh-slow-soft', 4.3, -8, .7); rise(3.0, 4.38, -14)
 # --- eleven blows, each a little faster
 HIT = [5.42, 5.86, 6.26, 6.62, 6.95, 7.24, 7.50, 7.74, 7.96, 8.16, 8.36]; braam(4.4, -8, 36.7, 1.5)
 crowd = band(R.standard_normal((N, 2)), 250, 1500); x = np.arange(N) / SR; lay(fx, crowd * np.interp(x, [0, 4.35, 4.5, 8.3, 8.45, 9, 11.9, 24.85, 25, 29.2, 29.3, 42], [0, 0, .07, .13, .16, .012, 0, 0, .08, .16, 0, 0])[:, None], 0, 0)
@@ -44,7 +44,7 @@ for i, h in enumerate(HIT):
     if L: sub(h, -6)
 c('impact-light-hard', 8.75, -15, .7); c('impact-light-hard', 8.9, -18, .9, pan=.3)
 # --- calm, then the card
-pad(9.0, 13.6, [73.4, 87.3, 110], -19, 420, 1.2, .5); [heart(s, -9) for s in (9.4, 10.6, 11.4)]; c('foley-fabric-touch', 9.15, -14); boom(12.0, -6); braam(12.0, -12, 43.7, 1.7)
+pad(9.0, 13.6, [73.4, 87.3, 110], -19, 420, 1.2, .5); [heart(s, -9) for s in (9.4, 10.6, 11.4)]; c('foley-fabric-touch', 9.15, -14); boom(12.1, -4); braam(12.1, -12, 43.7, 1.7)
 # --- childhood: a small music box
 BOX = [587.3, 698.5, 880, 698.5, 587.3, 523.3, 440, 523.3, 587.3, 880, 1046.5, 880, 698.5, 587.3]
 for i, f in enumerate(BOX): u = tt(1.5); lay(mu, sum(a * np.sin(2 * np.pi * f * m * u) * np.exp(-u * (3 + 2 * m)) for m, a in ((1, 1), (2.76, .3), (5.4, .12))), 13.5 + i * .31, -19, .3 * (-1) ** i)
@@ -52,12 +52,12 @@ pad(13.4, 18.0, [146.8, 174.6, 220], -23, 700, .8, .5); [c('foley-fabric-slide',
 # --- the count
 k = 18.0; g = .24
 while k < 19.75: tick(k, -13 + 5 * (k - 18) / 1.75, 1 + .5 * (k - 18)); k += g; g = max(.032, g * .87)
-rise(17.9, 20.08, -8, 73, 587); boom(20.1, -5); c('bass-rumble-short', 20.4, 0, .7, end=21.7); [c('impact-light-hard', 20.25 + i * .11, -13 + R.uniform(-3, 2), .6 + R.random() * .5, pan=R.uniform(-.5, .5)) for i in range(11)]; pad(20.1, 21.7, [36.7, 38.9], -9, 500, .1, .1)
+[c('foley-fabric-slide', q, -7, 1.3) or c('whoosh-medium-hard', q + .06, -13, 1.4) for q in (18.32, 18.70, 19.04, 19.34, 19.62)]; rise(17.9, 20.08, -8, 73, 587); boom(20.1, -5); c('bass-rumble-short', 20.4, 0, .7, end=21.7); [c('impact-light-hard', 20.25 + i * .11, -13 + R.uniform(-3, 2), .6 + R.random() * .5, pan=R.uniform(-.5, .5)) for i in range(11)]; pad(20.1, 21.7, [36.7, 38.9], -9, 500, .1, .1)
 # --- scissors: almost nothing, a high string, one snip
 u = tt(2.75); lay(mu, band(sum(saw(f, u, R.random()) for f in (880, 932.3)), 700, 2600) * (np.linspace(.2, 1, len(u)) ** 1.5) * .3, 21.65, -19); [heart(s, -5) for s in (21.8, 22.6, 23.3, 23.9)]; c('foley-plastic-slide', 22.1, -12, 1.2)
 c('mechanical-switch-heavy', 24.40, 1, 1.5); c('impact-light-firm', 24.41, -3, 1.8); u = tt(.35); lay(fx, band(R.standard_normal(len(u)), 3000, 11000) * np.exp(-((u - .10) / .05) ** 2), 24.30, -6)
 # --- the fast part: drums, brass on the cuts, one long climb
-CUT = [24.9, 25.5, 26.0, 26.5, 26.95, 27.4, 27.8, 28.15, 28.5, 28.85]
+c('impact-deep-hard', 28.56, 0); CUT = [24.9, 25.5, 26.0, 26.5, 26.95, 27.4, 27.8, 28.15, 28.5, 28.85]
 for i, s in enumerate(CUT): drum(s, 0); c('impact-heavy-soft', s, -5 + i * .3, .85); c('whoosh-medium-hard', s - .04, -12, 1.2 + .04 * i, end=s + .05); i in (0, 2, 5, 8) and braam(s, -7, [36.7, 36.7, 43.7, 0, 0, 49, 0, 0, 55, 0][i], 1.3)
 s = 24.9; g = .20
 while s < 29.2: drum(s, -9 + 4 * (s - 24.9) / 4.4, 88); s += g; g = max(.075, g * .955)
@@ -66,7 +66,7 @@ pad(24.9, 29.3, [73.4, 87.3, 110, 146.8], -12, 1300, .1, .02); rise(25.2, 29.3, 
 u = tt(4.2); lay(fx, np.sin(2 * np.pi * 3150 * u) * np.exp(-u * 1.0) * np.clip(u / .05, 0, 1), 29.32, -36); heart(30.2, -7); heart(31.5, -6); heart(32.5, -5); [c('foley-fabric-slide', s, -14, r) for s, r in ((30.4, .8), (31.8, .7), (32.6, .6))]
 u = tt(.75); a = band(R.standard_normal((len(u), 2)), 200, 5000) * ((u / .75) ** 4)[:, None]; lay(fx, a, 32.85, -9) # air pulled in, then black
 # --- title
-boom(34.3, 5); braam(34.3, -1, 36.7, 4.6); drum(34.3, 3, 50); pad(34.4, 41.8, [73.4, 110, 146.8, 174.6], -15, 900, .5, 3); boom(38.6, -3); braam(38.6, -8, 43.7, 3.0)
+boom(34.36, 5); braam(34.36, -1, 36.7, 4.6); drum(34.3, 3, 50); pad(34.4, 41.8, [73.4, 110, 146.8, 174.6], -15, 900, .5, 3); boom(38.6, -3); braam(38.6, -8, 43.7, 3.0)
 # room on hits and music
 u = tt(2.4); ir = np.stack([band(R.standard_normal(len(u)), 150, 4500) for _ in '12'], 1) * np.exp(-u * 3.0)[:, None]; ir /= np.sqrt((ir ** 2).sum(0)); M = 1 << 22
 wet = lambda b, k: b + k * np.fft.irfft(np.fft.rfft(b, M, axis=0) * np.fft.rfft(ir, M, axis=0), M, axis=0)[:N]

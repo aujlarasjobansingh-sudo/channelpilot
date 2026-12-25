@@ -1,3 +1,11 @@
+# The one style, for every video (the channel owner's rule)
+
+Every video, trailers included, uses only the look of the reference channel. Do not add another style.
+
+- Use: sunny cel-shaded 3D filling the whole frame, blurred stands behind close-ups, fighter posters for words and titles, crayon pages for the past, the drawn dial, black-and-white frames on the biggest blows, speed lines, white bursts.
+- Do not use: black bars, dark or orange grading, words on a black card, glowing or gradient titles, flat drawn close-ups of hands, big numbers floating over 3D.
+- New story, new shots and new words each time; the owner's own characters.
+
 # Numbers to start the next film from (24 fps)
 
 - Swing seen from the end of the bar: lens 0.30 m past the tip and 0.17 m above it, 25 mm, horizon 15 degrees off and levelling, background smear 1.5 x camera motion.
