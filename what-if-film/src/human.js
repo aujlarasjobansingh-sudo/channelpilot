@@ -5,9 +5,9 @@ const Q = Math.SQRT1_2;
 
 export const SPECS = {
   hero: {
-    kind: 'hero', shoulder: [0.185, 1.112], ua: 0.26, fa: 0.24, hip: [0.088, 0.76], legOut: 0.055, th: 0.34, sh: 0.35, ankle: 0.07,
+    kind: 'hero', shoulder: [0.166, 1.108], ua: 0.26, fa: 0.24, hip: [0.088, 0.76], legOut: 0.055, th: 0.34, sh: 0.35, ankle: 0.07,
     neckY: 1.16, headY: 1.475, headR: 0.225, hand: 1.0, foot: [0.10, 0.05],
-    trunk: [[0.66, 0.135, 0.095], [0.76, 0.150, 0.104], [0.86, 0.128, 0.088], [0.98, 0.146, 0.096, 0.004], [1.09, 0.163, 0.098], [1.17, 0.120, 0.075, -0.006], [1.20, 0.07, 0.055, -0.008]],
+    trunk: [[0.66, 0.132, 0.095], [0.76, 0.143, 0.102], [0.86, 0.134, 0.094], [0.98, 0.141, 0.096, 0.004], [1.08, 0.148, 0.096], [1.155, 0.112, 0.076, -0.006], [1.19, 0.068, 0.058, -0.008]],
     armR: [0.052, 0.040, 0.030], legR: [0.080, 0.062, 0.050], neckR: 0.066,
   },
   brute: {
@@ -155,8 +155,8 @@ function build(F) {
     const sleeve = H ? .135 : S.ua + S.fa - .035, hem = S.hip[1] + (H ? -.005 : .028), sg = H ? .012 : .020;
     const fS = (x, y, z) => {
       const K = x < 0 ? 'R' : 'L', q = F.side[K], u = (x - q.sh[0]) * q.d[0] + (y - q.sh[1]) * q.d[1];
-      const a = smax(arm[K].bare(x, y, z) - sg - .012 * ss(0, sleeve, u) * (H ? 1 : .4), u - sleeve, .006), b = tr(x, y, z) - sg - .012 * ss(S.trunk[2][0] + .05, hem, y);
-      let v = smin(a, b, .045); v = smax(v, hem + wave(x, z, .006) - y, .008);
+      const a = smax(arm[K].bare(x, y, z) - sg - (H ? .007 : .005) * ss(0, sleeve, u), u - sleeve, .006), b = H ? Math.min(tr(x, y, z) - .013 - .010 * ss(1.0, hem, y), smin(smax(tr(x, y, z), S.hip[1] - .1 - y, .03), legs(x, y, z), .035) - .023) : tr(x, y, z) - sg - .012 * ss(S.trunk[2][0] + .05, hem, y);
+      let v = smin(a, b, H ? .060 : .045); v = smax(v, hem + wave(x, z, .006) - y, .008);
       return H ? smax(v, nk + .006 - Math.hypot(x, z + .003), .004) : v;
     };
     const ex = sx + (sleeve + .08) * Q + .05;

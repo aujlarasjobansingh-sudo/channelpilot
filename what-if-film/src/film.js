@@ -35,9 +35,9 @@ export class Film {
   heroPose({ t = 0, noCnt = false, extra, yaw = -34, look, arm = 0, press = 0, lift = 0, headRoll = 0, dip = 0 }) {
     const S = SPECS.hero, br = Math.sin(t * 1.9) * .0042, sway = Math.sin(t * .8) * .007, a = yaw * D, rot = (x, z) => [x * Math.cos(a) + z * Math.sin(a), -x * Math.sin(a) + z * Math.cos(a)], fr = rot(-.150, .035), fl = rot(.150, -.03);
     const G1 = this.gH, fing = G1 ? (press > 0 ? mix(G1.fingers, this.gHp.fingers, press) : G1.fingers) : FINGERS.relaxed;
-    const hang = { local: [.095, -.468, .045], d: [.05, -1, .16], t: [-.30, .12, 1], pole: [.5, -.2, -1] }, up = { local: [-.10, -.135, .265], d: [-.86, .30, .42], t: [.36, .55, .78], pole: [.75, -1, -.25] };
+    const hang = { local: [.085, -.480, .045], d: [.05, -1, .16], t: [-.30, .12, 1], pole: [.5, -.2, -1] }, up = { local: [-.10, -.135, .265], d: [-.86, .30, .42], t: [.36, .55, .78], pole: [.75, -1, -.25] };
     return { pelvis: [sway * .5 - .008 * Math.sin(a), S.ankle + S.thL + S.shL - .016 + br * .3 - dip, -.0], yaw, pelvisRot: [0, 0, 1.2], spine: [-1.5, 0, -1.6], chest: [1.5 + br * 200, 0, .4], look: look || [Math.sin(a), 0, Math.cos(a)], headRoll,
-      handR: arm > 0 ? mix(hang, up, arm) : hang, handL: { local: [.10, -.470, .03], d: [.03, -1, .10], t: [-.30, .1, 1], pole: [.5, -.2, -1] }, fingersR: noCnt ? FINGERS.relaxed : fing, fingersL: FINGERS.relaxed, ...extra, footR: { p: fr, yaw: yaw - 14 }, footL: { p: fl, yaw: yaw + 12 } };
+      handR: arm > 0 ? mix(hang, up, arm) : hang, handL: { local: [.09, -.482, .03], d: [.03, -1, .10], t: [-.30, .1, 1], pole: [.5, -.2, -1] }, fingersR: noCnt ? FINGERS.relaxed : fing, fingersL: FINGERS.relaxed, ...extra, footR: { p: fr, yaw: yaw - 14 }, footL: { p: fl, yaw: yaw + 12 } };
   }
   barDir(q) { const c = Math.cos(q.tilt * D); return [Math.sin(q.phi * D) * c, Math.sin(q.tilt * D), -Math.cos(q.phi * D) * c]; }
   brutePose(q, raw) {
@@ -115,7 +115,7 @@ const REST = { local: [.1, -.6, .1], d: [0, -1, 0], t: [0, 0, 1] };
 // the docker's key poses. Hero's neck is the origin; the bar lies along -z at contact and moves towards -x
 export const KEYS = {
   start: { pel: [.66, .985, 1.60], yaw: 188, lean: 9, roll: 0, twist: -10, grip: [.74, 1.18, 1.04], phi: 88, tilt: 34, fR: [1.02, 1.80], yR: 172, fL: [.30, 1.42], yL: 212, poleR: [.6, -.9, .5], poleL: [.3, -1, -.3], clL: [0, 0, 0] },
-  wind: { pel: [.80, .925, 1.68], yaw: 164, lean: 7, roll: 3, twist: -62, grip: [1.30, 1.36, 1.40], phi: 152, tilt: 44, fR: [1.02, 1.80], yR: 158, fL: [.30, 1.42], yL: 205, pL: 12, poleR: [.7, -.5, .8], poleL: [.2, -1, -.4], clL: [-.02, 0, .05] },
+  wind: { pel: [.80, .912, 1.68], yaw: 180, lean: 7, roll: 3, twist: -34, grip: [1.18, 1.36, 1.30], phi: 152, tilt: 44, fR: [1.02, 1.80], yR: 158, fL: [.30, 1.42], yL: 205, pL: 12, poleR: [.7, -.5, .8], poleL: [.2, -1, -.4], clL: [-.02, 0, .05] },
   mid: { pel: [.70, .94, 1.60], yaw: 196, lean: 10, roll: 0, twist: -4, grip: [.60, 1.42, 1.12], phi: 78, tilt: 10, fR: [1.02, 1.80], yR: 176, pR: 14, fL: [.30, 1.42], yL: 215, poleR: [.5, -1, .5], poleL: [0, -1, 0], clL: [0, 0, 0] },
   contact: { pel: [.62, .935, 1.54], yaw: 214, lean: 13, roll: 0, twist: 22, grip: [.089, HY, 1.24], phi: 0, tilt: 0, fR: [1.02, 1.80], yR: 200, pR: 26, fL: [.30, 1.42], yL: 222, poleR: [.3, -1, .4], poleL: [.2, -1, .6] },
 };
