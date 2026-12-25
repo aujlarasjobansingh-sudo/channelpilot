@@ -19,13 +19,13 @@ attribute vec3 aCol; attribute vec3 aBind; varying vec3 vW,vN,vC,vB; varying vec
 void main(){ vec4 w=modelMatrix*vec4(position,1.); vW=w.xyz; vN=mat3(modelMatrix)*normal; vC=aCol; vB=aBind; vUv=uv; gl_Position=projectionMatrix*viewMatrix*w; }`;
 
 // characters: flat two tones, own light, rim, optional drawn face
-export function charMat({ light, shade, face, c, r, head, crescent = 42, rim = 1, noShadow, faceAll }) {
+export function charMat({ light, shade, face, c, r, head, crescent = 42, rim = 1, noShadow, decal, gloss = 0, cloth = 0 }) {
   return new THREE.ShaderMaterial({
-    uniforms: { ...G, uL: { value: hex(light) }, uS: { value: hex(shade) }, uFace: { value: face || null }, uFC: { value: new THREE.Vector4(...(c || [0, 0, 0]), r || 1) }, uHeadL: { value: new THREE.Vector3(0, 0, 1) }, uRk: { value: rim }, uFlat: { value: 0 }, uFlatC: { value: new THREE.Vector3() } },
-    defines: { ...(face ? { FACE: 1 } : {}), ...(head ? { HEAD: 1 } : {}), ...(noShadow ? { NOSH: 1 } : {}) },
+    uniforms: { ...G, uL: { value: hex(light) }, uS: { value: hex(shade) }, uFace: { value: face || null }, uFC: { value: new THREE.Vector4(...(c || [0, 0, 0]), r || 1) }, uHeadL: { value: new THREE.Vector3(0, 0, 1) }, uRk: { value: rim }, uFlat: { value: 0 }, uFlatC: { value: new THREE.Vector3() }, uDec: { value: decal?.map || null }, uDC: { value: new THREE.Vector4(...(decal?.c || [0, 0, 0]), decal?.h || 1) }, uGl: { value: gloss }, uCl: { value: cloth } },
+    defines: { ...(decal ? { DEC: 1 } : {}), ...(face ? { FACE: 1 } : {}), ...(head ? { HEAD: 1 } : {}), ...(noShadow ? { NOSH: 1 } : {}) },
     vertexShader: VERT,
     fragmentShader: COMMON + `
-uniform float uCharSh; uniform vec3 uL,uS,uHeadL,uFlatC; uniform float uRk,uFlat; uniform sampler2D uFace; uniform vec4 uFC; varying vec3 vW,vN,vC,vB; varying vec2 vUv;
+uniform float uCharSh; uniform vec3 uL,uS,uHeadL,uFlatC; uniform float uRk,uFlat; uniform sampler2D uFace,uDec; uniform vec4 uFC,uDC; uniform float uGl,uCl; varying vec3 vW,vN,vC,vB; varying vec2 vUv;
 void main(){ vec3 N=normalize(vN), Vv=normalize(uEye-vW);
  vec3 S=uHeadL; float d=dot(N,S); 
 #ifdef HEAD
@@ -37,8 +37,20 @@ void main(){ vec3 N=normalize(vN), Vv=normalize(uEye-vW);
 #ifndef NOSH
  lit*=mix(1.,shadowAt(vW,N),uCharSh);
 #endif
- vec3 col=mix(uS,uL,lit);
- float nv=dot(N,Vv); vec3 side=normalize(uSun-Vv*dot(uSun,Vv)); float rm=smoothstep(.33,.27,nv)*smoothstep(.25,.35,dot(N,side))*uRk*uRimOn*smoothstep(.25,-.25,dot(uSun,Vv)); col=mix(col,uRim,rm);
+ float core=1.-smoothstep(-.52-w,-.52+w,d);
+ vec3 col=mix(uS*(1.-.17*core*(1.-lit)),uL,lit);
+#ifndef HEAD
+ col*=mix(vec3(.93,.90,1.),vec3(1.035,1.02,.985),smoothstep(-.7,.8,N.y));
+ col+=uS*vec3(.34,.20,.10)*smoothstep(.15,.95,-N.y)*(1.-lit);
+#else
+ col*=mix(vec3(.95,.935,.985),vec3(1.),smoothstep(-.9,.2,N.y));
+#endif
+ if(uCl>0.){ vec2 q=vB.xy*2.3+vB.z*.9; float p=texture2D(uPaint,q).r, p2=texture2D(uPaint,q*3.1+.4).r; col*=1.+uCl*((floor(p*4.)/3.-.5)*.13+(step(.63,p2)-step(p2,.30))*.035); }
+#ifdef DEC
+ { vec2 q=(vB.xy-uDC.xy)/uDC.w; if(abs(q.x)<1.&&abs(q.y)<1.){ float bk=step(vB.z,-.012); vec2 t=vec2((q.x*.5+.5)*.5+bk*.5,q.y*.5+.5); vec3 k=texture2D(uDec,t).rgb; col*=mix(k,vec3(1.),smoothstep(.022,.0,abs(vB.z+.012))*.0); } }
+#endif
+ if(uGl>0.){ vec3 Hh=normalize(S+Vv*1.1); float g=pow(max(dot(N,Hh),0.),70.); float gw=fwidth(g)+.004; col=mix(col,1.-(1.-col)*(1.-vec3(1.,.90,.74)*uGl),smoothstep(.62-gw,.62+gw,g)*lit); }
+ float nv=dot(N,Vv); vec3 side=normalize(uSun-Vv*dot(uSun,Vv)); float beh=smoothstep(.35,-.25,dot(uSun,Vv)); float ed=mix(.17,.33,beh); float rm=smoothstep(ed,ed-.05,nv)*smoothstep(.28,.38,dot(N,side))*uRk*uRimOn*mix(.62,1.,beh); col=mix(col,uRim,rm);
 #ifdef FACE
  vec3 q=(vB-uFC.xyz)/uFC.w; if(q.z>.05){ vec4 f=texture2D(uFace,q.xy*.5+.5); col=mix(col,f.rgb/max(f.a,.001)*mix(vec3(.80,.74,.88),vec3(1.),lit),f.a); }
 #endif
@@ -85,16 +97,17 @@ export class Shadow {
 }
 
 // a figure from human.js as meshes; call update() after skin()
-export function figureMeshes(F, pal, { faceTex, outline = .0065, headOutline = .015, rim = 1, noHeadShadow = true } = {}) {
+const tint = (s, k = .30) => hex(s).multiplyScalar(k).addScaledVector(INK, .62);
+export function figureMeshes(F, pal, { faceTex, outline = .0065, headOutline = .015, rim = 1, noHeadShadow = true, decals = {} } = {}) {
   const grp = new THREE.Group(), list = [], S = F.S;
   for (const p of F.parts) {
     const g = new THREE.BufferGeometry(), n = p.pos.length / 3; p.wp ||= new Float32Array(n * 3); p.wn ||= new Float32Array(n * 3);
     const pa = new THREE.BufferAttribute(p.wp, 3), na = new THREE.BufferAttribute(p.wn, 3); pa.setUsage(THREE.DynamicDrawUsage); na.setUsage(THREE.DynamicDrawUsage);
     g.setAttribute('position', pa); g.setAttribute('normal', na); g.setAttribute('aSN', na); g.setAttribute('aLW', new THREE.BufferAttribute(p.lw, 1)); g.setIndex(new THREE.BufferAttribute(p.idx, 1));
     const [l, s] = pal[p.color]; const hero = p.color === 'head';
-    if (p.face) g.setAttribute('aBind', new THREE.BufferAttribute(p.pos, 3));
-    const m = new THREE.Mesh(g, charMat({ light: l, shade: s, face: p.face ? faceTex : null, c: p.face?.c, r: p.face?.r, head: hero, noShadow: hero && noHeadShadow, rim })); m.userData = { cast: 1, char: 1, part: p.name };
-    const o = new THREE.Mesh(g, inkMat(hero || p.name === 'mark' ? headOutline * (hero ? 1 : .5) : outline)); o.userData = { ink: 1, char: 1, part: p.name };
+    g.setAttribute('aBind', new THREE.BufferAttribute(p.pos, 3));
+    const m = new THREE.Mesh(g, charMat({ light: l, shade: s, face: p.face ? faceTex : null, c: p.face?.c, r: p.face?.r, head: hero, noShadow: hero && noHeadShadow, rim, decal: decals[p.name] || decals[p.name.replace(/[RL]$/, '')], gloss: { metal: .9, hair: .16, belt: .22, shoe: .25, accent: .7, skin: S.kind === 'hero' ? 0 : .20 }[p.color] || 0, cloth: { shirt: 1, trousers: .9, cap: .9, skin: S.kind === 'hero' ? 0 : .35, belt: .8, shoe: .8 }[p.color] || 0 })); m.userData = { cast: 1, char: 1, part: p.name };
+    const o = new THREE.Mesh(g, inkMat(hero || p.name === 'mark' ? headOutline * (hero ? 1 : .5) : outline, { color: tint(s) })); o.userData = { ink: 1, char: 1, part: p.name };
     m.frustumCulled = o.frustumCulled = false; grp.add(m, o); list.push({ m, o, pa, na, hero });
   }
   return { grp, list, F, update() { for (const l of list) { l.pa.needsUpdate = l.na.needsUpdate = true; } },

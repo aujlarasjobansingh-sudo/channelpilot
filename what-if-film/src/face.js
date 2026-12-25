@@ -7,7 +7,7 @@ const oval = (x, cx, cy, rx, ry, col) => { x.fillStyle = col; x.beginPath(); x.e
 // p: {lid 0..1, browIn, browUp, wow, mouth, gaze:[x,y]}
 export const HERO = {
   calm: { lid: 0, browIn: 0, browUp: 0, mouth: 'line' }, bored: { lid: .45, browIn: 0, browUp: -.015, mouth: 'bored' }, angry: { lid: .16, browIn: -.09, browUp: -.02, mouth: 'line' },
-  wow: { wow: 1, lid: 0, browIn: .02, browUp: .09, mouth: 'o' }, worried: { lid: .05, browIn: .09, browUp: .02, mouth: 'worry' }, blink: { lid: 1, browIn: 0, browUp: -.02, mouth: 'line' }, smirk: { lid: .40, browIn: 0, browUp: 0, mouth: 'smirk' },
+  wow: { wow: 1, lid: 0, browIn: .02, browUp: .09, mouth: 'o' }, worried: { lid: .05, browIn: .09, browUp: .02, mouth: 'worry' }, blink: { lid: 1, browIn: 0, browUp: -.02, mouth: 'line' }, half: { lid: .72, browIn: 0, browUp: -.018, mouth: 'line' }, smirk: { lid: .40, browIn: 0, browUp: 0, mouth: 'smirk' },
 };
 export function heroFace(p, size = 1024) {
   const [c, x] = base(size), g = p.gaze || [0, 0];

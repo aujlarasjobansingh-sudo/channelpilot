@@ -34,7 +34,7 @@ export function makeFigure(S) {
   const up = [0, 1, 0], fwd = [0, 0, 1];
   const yP = S.hip[1], yS = S.trunk[2][0], yC = S.trunk[3][0];
   bone('pelvis', [0, yP, 0], up, fwd); bone('spine', [0, yS, 0], up, fwd); bone('chest', [0, yC, 0], up, fwd);
-  bone('neck', [0, S.neckY, 0], up, fwd); bone('head', [0, S.headY - S.headR * (S.kind === 'hero' ? 0.9 : 0.75), 0], up, fwd);
+  bone('neck', [0, S.neckY, 0], up, fwd); bone('head', [0, S.headY - S.headR * (S.kind === 'hero' ? 0.9 : 0.75), 0], up, fwd); bone('mark', [0, S.headY + S.headR * .92, 0], up, fwd);
   for (const [K, s] of [['R', -1], ['L', 1]]) {
     const d = [s * Q, -Q, 0], n = [-s * Q, -Q, 0], t = [0, 0, 1];
     const sh = [s * S.shoulder[0], S.shoulder[1], 0], el = V.mad(sh, d, S.ua), wr = V.mad(el, d, S.fa);
@@ -112,20 +112,21 @@ function build(F) {
     const m = mesh(f, lo, hi, h, o.project ?? 2), n = m.pos.length / 3, bi = new Array(n);
     const lw = new Float32Array(n);
     for (let i = 0; i < n; i++) { const p = [m.pos[i * 3], m.pos[i * 3 + 1], m.pos[i * 3 + 2]]; let w = wf(p).filter(a => a[1] > .004).sort((a, b) => b[1] - a[1]).slice(0, 4); const s = w.reduce((a, b) => a + b[1], 0); bi[i] = w.map(([b, v]) => [b, v / s]); lw[i] = o.line ? o.line(p) : 1; }
+    if (o.relax) relaxW(m, bi, o.relax);
     F.parts.push({ name, color: o.color, ...m, bi, lw, face: o.face, tag: o.tag });
   };
   const rigid = b => () => [[b, 1]];
   const sx = S.shoulder[0], sy = S.shoulder[1];
   // -------- skin: neck and arms
   const collarY = S.neckY + (H ? 0.012 : W ? .02 : -0.02);
-  add('neck', (x, y, z) => smax(smin(neck(x, y, z), tr(x, y, z), .05), (B ? sy - .30 : S.neckY + (H ? .012 : -.055)) - y, .01), [-(B ? .42 : .2), B ? sy - .32 : S.neckY - .08, -.22], [(B ? .42 : .2), S.headY + (H ? -.12 : .01), .24], B ? .013 : .009, wBody, { color: 'skin' });
+  add('neck', (x, y, z) => smax(smin(neck(x, y, z), tr(x, y, z), .05), (B ? sy - .30 : S.neckY + (H ? .012 : -.055)) - y, .01), [-(B ? .42 : .2), B ? sy - .32 : S.neckY - .08, -.22], [(B ? .42 : .2), S.headY + (H ? -.12 : .01), .24], B ? .011 : .009, wBody, { color: 'skin', relax: B ? 26 : 0 });
   const cutU = H ? 0.105 : B ? -1 : S.ua + S.fa - .05;
   for (const K of 'RL') {
     const q = F.side[K], u = (x, y, z) => (x - q.sh[0]) * q.d[0] + (y - q.sh[1]) * q.d[1];
     const ext = S.ua + S.fa + .12 * S.hand, ex = ext * Q, pad = B ? .15 : .07;
     const lo = [Math.min(q.sh[0], q.sh[0] + q.s * ex) - pad, sy - ex - pad, -pad], hi = [Math.max(q.sh[0], q.sh[0] + q.s * ex) + pad, sy + pad, pad];
     const f = B ? (x, y, z) => smin(arm[K](x, y, z), smax(tr(x, y, z), .10 - Math.abs(x), .02), .07) : (x, y, z) => smax(arm[K](x, y, z), cutU - u(x, y, z), .004);
-    add('arm' + K, f, lo, hi, B ? .0085 : .006, wBody, { color: W ? 'glove' : 'skin', tag: 'arm' + K });
+    add('arm' + K, f, lo, hi, B ? .0085 : .006, wBody, { color: W ? 'glove' : 'skin', tag: 'arm' + K, relax: B ? 26 : 0 });
     q.fingers.forEach((fg, i) => {
       const P = fg.P.map(q.hs), r = fg.r * S.hand, c = [cone(P[0], P[1], r * 1.04, r), cone(P[1], P[2], r, r * .95), cone(P[2], P[3], r * .95, r * .80)];
       const ff = (x, y, z) => smin(smin(c[0](x, y, z), c[1](x, y, z), .004), c[2](x, y, z), .004);
@@ -169,16 +170,20 @@ function build(F) {
   if (B) {
     const pec = [-1, 1].map(s => ellipsoid([s * .115, 1.575, .125], [.135, .095, .062])), belly = ellipsoid([0, 1.26, .05], [.17, .17, .135]);
     const torso = (x, y, z) => smin(smin(smin(tr(x, y, z), pec[0](x, y, z), .05), pec[1](x, y, z), .05), belly(x, y, z), .05);
-    const strap = (x, y) => { const c = Math.abs(x) - .135; return Math.abs(c) - .045 - .05 * ss(1.72, 1.60, y); };
-    add('shirt', (x, y, z) => { let v = torso(x, y, z) - .012; const topCut = z > 0 ? y - 1.625 - .5 * Math.max(0, Math.abs(x) - .07) : y - 1.68; v = smax(v, Math.min(Math.max(topCut, -1), Math.max(strap(x, y), 0) + (y > 1.6 ? 0 : -1)), .012); v = smax(v, Math.abs(x) - .222 + .25 * Math.max(0, y - 1.62), .02); return smax(v, 1.06 - y, .01); },
-      [-.32, 1.02, -.26], [.32, 1.88, .28], .0125, wBody, { color: 'shirt' });
-    for (const s of [-1, 1]) add('brace' + s, (x, y, z) => smax(torso(x, y, z) - .022, Math.abs(x - s * (.112 + .02 * Math.sin((y - 1.1) * 3))) - .021, .006), [s * .13 - .07, 1.08, -.26], [s * .13 + .07, 1.90, .28], .0095, wBody, { color: 'belt' });
+        add('shirt', (x, y, z) => { let v = torso(x, y, z) - .013; const nk2 = (1 - Math.hypot(x / .118, (y - 1.92) / (z > 0 ? .275 : .20))) * .11; v = smax(v, nk2, .006); v = smax(v, Math.abs(x) - .226 + .34 * ss(1.52, 1.72, y) * .12, .008); return smax(v, 1.06 - y, .01); },
+      [-.32, 1.02, -.26], [.32, 1.90, .28], .0105, wBody, { color: 'shirt' });
+    for (const s of [-1, 1]) add('brace' + s, (x, y, z) => smax(torso(x, y, z) - .022, Math.abs(x - s * (.150 - .02 * ss(1.1, 1.7, y))) - .020, .005), [s * .14 - .05, 1.08, -.26], [s * .14 + .05, 1.90, .28], .0072, wBody, { color: 'belt' });
     add('belt', (x, y, z) => smax(smin(tr(x, y, z), belly(x, y, z), .05) - .028, Math.abs(y - 1.115) - .034, .010), [-.32, 1.04, -.26], [.32, 1.19, .28], .012, wLegs, { color: 'belt' });
     add('buckle', obox([0, 1.112, .195], [1, 0, 0], [0, 1, 0], [0, 0, 1], [.052, .042, .012], .008), [-.08, 1.05, .16], [.08, 1.18, .23], .007, wLegs, { color: 'metal' });
     for (const K of 'RL') { const q = F.side[K], c = V.mad(q.wr, q.d, -.075); add('bracer' + K, (x, y, z) => { const u = (x - c[0]) * q.d[0] + (y - c[1]) * q.d[1]; return smax(arm[K].bare(x, y, z) - .013, Math.abs(u) - .062, .008); }, V.add(c, [-.15, -.15, -.12]), V.add(c, [.15, .15, .12]), .0085, rigid('fa' + K), { color: 'belt' }); }
   }
   buildHead(F, add, rigid, neck);
 }
+
+// spread bone weights along the surface, so a raised arm bends the shoulder instead of tearing a corner out of it
+function relaxW(m, bi, it) { const n = bi.length, nb = Array.from({ length: n }, () => []), I = m.idx; for (let i = 0; i < I.length; i += 3) for (const [a, b] of [[0, 1], [1, 2], [2, 0]]) nb[I[i + a]].push(I[i + b]); const names = [...new Set(bi.flatMap(w => w.map(a => a[0])))], K = names.length, ix = Object.fromEntries(names.map((k, i) => [k, i])); let A = new Float32Array(n * K), B2 = new Float32Array(n * K); bi.forEach((w, i) => w.forEach(([k, v]) => A[i * K + ix[k]] = v));
+  for (let t = 0; t < it; t++) { for (let i = 0; i < n; i++) { const L = nb[i], c = L.length; for (let k = 0; k < K; k++) { let s = 0; for (let j = 0; j < c; j++) s += A[L[j] * K + k]; B2[i * K + k] = c ? A[i * K + k] * .4 + s / c * .6 : A[i * K + k]; } } [A, B2] = [B2, A]; }
+  for (let i = 0; i < n; i++) { const w = names.map((k, j) => [k, A[i * K + j]]).filter(a => a[1] > .004).sort((a, b) => b[1] - a[1]).slice(0, 5), s = w.reduce((a, b) => a + b[1], 0); bi[i] = w.map(([k, v]) => [k, v / s]); } }
 
 function buildHead(F, add, rigid) {
   const S = F.S, c = [0, S.headY, 0], R = S.headR;
@@ -187,7 +192,7 @@ function buildHead(F, add, rigid) {
     // his mark: a small bolt that grows out of the skull
     const P = [[.004, R - .03, -.01], [-.030, R + .052, -.004], [.026, R + .058, .006], [-.012, R + .135, 0]].map(p => V.add(c, p));
     const k = [cone(P[0], P[1], .026, .019), cone(P[1], P[2], .0185, .0165), cone(P[2], P[3], .0165, .0035)];
-    add('mark', (x, y, z) => Math.min(k[0](x, y, z), k[1](x, y, z), k[2](x, y, z)), V.add(c, [-.07, R - .06, -.05]), V.add(c, [.07, R + .16, .05]), .0055, rigid('head'), { color: 'ink', project: 1 });
+    add('mark', (x, y, z) => Math.min(k[0](x, y, z), k[1](x, y, z), k[2](x, y, z)), V.add(c, [-.07, R - .06, -.05]), V.add(c, [.07, R + .16, .05]), .0055, p => { const a = ss(c[1] + R - .01, c[1] + R + .05, p[1]); return [['head', 1 - a], ['mark', a]]; }, { color: 'ink', project: 1 });
     return;
   }
   const B = S.kind === 'brute', k = B ? 1 : .86, q = (x, y, z) => V.add(c, [x * k, y * k, z * k]);
@@ -206,7 +211,7 @@ function buildHead(F, add, rigid) {
     add('beard', (x, y, z) => {
       const lx = x - c[0], ly = y - c[1], lz = z - c[2]; let v = smin(jaw(x, y, z), chin(x, y, z), .03) - .013 - .0035 * Math.sin(lx * 260) ;
       v = smin(v, cone0(lx, ly, lz), .04); const line = -.052 + 2.2 * Math.max(0, Math.abs(lx) - .046) + (lz < .02 ? .05 : 0); v = smax(v, ly - line, .006);
-      const mouth = Math.hypot(lx / .034, (ly + .068) / .0125) - 1; if (lz > .05) v = smax(v, -mouth * .012, .003);
+      const mouth = Math.hypot(lx / .043, (ly + .070) / .0185) - 1; if (lz > .05) v = smax(v, -mouth * .012, .003);
       return Math.min(v, lip[0](x, y, z), lip[1](x, y, z));
     }, q(-.13, -.25, -.08), q(.13, .06, .17), .0062, rigid('head'), { color: 'hair' });
   } else {
@@ -250,7 +255,7 @@ export function solve(F, P) {
     const z = V.norm(P.look), x = V.norm(V.cross([0, 1, 0], z)), y = V.cross(z, x); hm = mm([x, y, z], rz((P.headRoll || 0) * D));
   }
   const half = (a, b) => { const z = V.norm(V.add(a[2], b[2])), y0 = V.norm(V.add(a[1], b[1])), x = V.norm(V.cross(y0, z)); return [x, V.cross(z, x), z]; };
-  const nm = half(ch, hm); put('neck', no, nm); put('head', V.add(no, mv(nm, rel('neck', 'head'))), hm);
+  const nm = half(ch, hm); put('neck', no, nm); put('head', V.add(no, mv(nm, rel('neck', 'head'))), hm); put('mark', V.add(R.head.o, mv(hm, rel('head', 'mark'))), P.hair ? mm(hm, euler(P.hair)) : hm);
   for (const K of 'RL') {
     const q = F.side[K], cl = P['clav' + K] || [0, 0, 0];
     const sh = V.add(R.chest.o, mv(ch, V.add(V.sub(q.sh, B.chest.o), cl)));
