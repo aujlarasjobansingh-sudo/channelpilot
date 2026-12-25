@@ -1,5 +1,6 @@
 // The arena film: boots the picture, draws one frame at any time.
 import * as THREE from 'three';
+import { makeTeaser } from './teaser.js';
 import anton from '@fontsource/anton/files/anton-latin-400-normal.woff2';
 import { G, hex, Shadow } from '../toon.js';
 import { FS, blur, post, lens, bright, gauss, rays, copy } from '../passes.js';
@@ -16,7 +17,7 @@ window.boot = async (w, h) => {
   const rt = s => new THREE.WebGLRenderTarget(w, h, { samples: s, depthTexture: new THREE.DepthTexture(w, h, THREE.UnsignedIntType) }), half = (a, b) => new THREE.WebGLRenderTarget(a, b, { type: THREE.HalfFloatType, depthBuffer: false }); rtA = rt(4); rtB = rt(4); rtC = half(w, h); rtD = half(w, h); acc = half(w, h); [qA, qB, qR] = [0, 1, 2].map(() => half(w >> 2, h >> 2));
   quad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2)); quad.frustumCulled = false; qs = new THREE.Scene(); qs.add(quad); qc = new THREE.Camera(); sh = new Shadow(4096); cam = new THREE.PerspectiveCamera(35, w / h, .04, 900); cam.updateMatrixWorld();
   G.uHaze.value.copy(hex('#8fa3d8')); G.uHazeR.value.set(16, 62); G.uHazeC.value.set(-2, 0, 0);
-  stage = new Stage(buildArena()); stage.cam = cam; window.stage = stage; shots = makeShots(stage); window.shots = shots; return shots.info();
+  stage = new Stage(buildArena()); stage.cam = cam; window.stage = stage; shots = makeShots(stage); if (window.TEASER) shots = makeTeaser(stage); window.shots = shots; return shots.info();
 };
 const setCam = (c, jx = 0, jy = 0) => { cam.fov = c.fov; cam.near = c.near || .04; cam.position.set(...c.pos); cam.up.set(...(c.up || [0, 1, 0])); cam.lookAt(...c.at); if (c.roll) cam.rotateZ(c.roll * Math.PI / 180); if (c.shake) { cam.rotateX(c.shake[0]); cam.rotateY(c.shake[1]); } const t = (stage.film ?? stage.now), h = c.hand ?? 1; cam.rotateX(h * (.0011 * Math.sin(t * 1.7) + .0007 * Math.sin(t * 3.9 + 1))); cam.rotateY(h * (.0013 * Math.sin(t * 1.3 + 2) + .0006 * Math.sin(t * 4.3))); cam.setViewOffset(W, H, jx, jy, W, H); cam.updateProjectionMatrix(); cam.updateMatrixWorld(); G.uEye.value.copy(cam.position); G.uProjY.value = cam.projectionMatrix.elements[5]; G.uH.value = H; };
 const vis = f => stage.scene.traverse(o => { if (o.isMesh) { if (o.userData.v0 === undefined) o.userData.v0 = o.visible; o.visible = !!(o.userData.v0 && f(o)); } }), unvis = () => stage.scene.traverse(o => { if (o.isMesh && o.userData.v0 !== undefined) { o.visible = o.userData.v0; delete o.userData.v0; } });
