@@ -1,0 +1,13 @@
+{
+  "name": "what-if-script-pack",
+  "owner": {
+    "name": "channelpilot"
+  },
+  "plugins": [
+    {
+      "name": "what-if-script-director",
+      "source": "./",
+      "description": "Script and director pack for What If You films"
+    }
+  ]
+}
