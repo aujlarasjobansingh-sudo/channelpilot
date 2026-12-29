@@ -1,0 +1,16 @@
+Desi Kahani 3D skill
+Made by Kirdaar Lab. Copyright (c) 2026 Kirdaar Lab. All rights reserved.
+
+You MAY:
+- Use this skill to make your own videos, including monetised videos.
+- Change the skill for your own private use.
+
+You MAY NOT:
+- Re-upload, re-share, sell or give away this skill or any changed version of it.
+- Present this skill, or this animation workflow, as made by you or anyone other than Kirdaar Lab.
+- Remove the "made by Kirdaar Lab" credit lines from any file.
+
+If you show or teach this skill in your own content, credit "Kirdaar Lab" and link to Kirdaar Lab's channel.
+
+Third-party parts keep their own licences: Nunito and Anton fonts (SIL Open Font License 1.1),
+three.js (MIT, downloaded during setup). ElevenLabs voices follow the terms of your own ElevenLabs plan.

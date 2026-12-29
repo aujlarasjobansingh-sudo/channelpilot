@@ -1,0 +1,97 @@
+{
+"title": "Cast aur sets",
+"slug": "cast_aur_sets",
+"ratio": "16:9",
+"handle": "Kirdaar Lab",
+"cast": {},
+"shots": [
+{
+"id": "parivaar",
+"min": 2.5,
+"mood": "calm",
+"room": "ghar",
+"lines": []
+},
+{
+"id": "aur_log",
+"min": 2.5,
+"mood": "calm",
+"room": "ghar",
+"lines": []
+},
+{
+"id": "chehre",
+"min": 2.5,
+"mood": "calm",
+"room": "ghar",
+"lines": []
+},
+{
+"id": "hawbhaav",
+"min": 2.5,
+"mood": "calm",
+"room": "ghar",
+"lines": []
+},
+{
+"id": "ghar_ulta",
+"min": 2.5,
+"mood": "calm",
+"room": "ghar",
+"lines": []
+},
+{
+"id": "bijli_gul",
+"min": 2.5,
+"mood": "calm",
+"room": "ghar",
+"lines": []
+},
+{
+"id": "din_ka_ghar",
+"min": 2.5,
+"mood": "calm",
+"room": "ghar",
+"lines": []
+},
+{
+"id": "rasoi",
+"min": 2.5,
+"mood": "calm",
+"room": "ghar",
+"lines": []
+},
+{
+"id": "gali",
+"min": 2.5,
+"mood": "calm",
+"room": "sadak",
+"lines": []
+},
+{
+"id": "highway",
+"min": 2.5,
+"mood": "calm",
+"room": "raat",
+"lines": []
+},
+{
+"id": "gaadi_andar",
+"min": 2.5,
+"mood": "calm",
+"room": "gaadi",
+"lines": []
+},
+{
+"id": "pump",
+"min": 2.5,
+"mood": "calm",
+"room": "sadak",
+"lines": []
+}
+],
+"hud": {
+"cards": []
+},
+"sfx": []
+}

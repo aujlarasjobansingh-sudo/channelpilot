@@ -1,0 +1,3 @@
+<!doctype html><meta charset=utf8><!-- Desi Kahani 3D engine, made by Kirdaar Lab --><style>@font-face{font-family:Nunito;font-weight:900;src:url(nunito-latin-900-normal.woff2)}@font-face{font-family:Anton;src:url(anton-latin-400-normal.woff2)}body{margin:0;background:#000}</style><canvas id=o></canvas><b style="font:900 20px Nunito">x</b><i style="font:20px Anton">x</i>
+<script type=importmap>{"imports":{"three":"./node_modules/three/build/three.module.js","kit":"./kit.js"}}</script>
+<script type=module>const ep=new URLSearchParams(location.search).get('ep');import(ep+'/shots.js').catch(e=>{window.fail=e.message+'\n'+e.stack;console.error(window.fail)});</script>
