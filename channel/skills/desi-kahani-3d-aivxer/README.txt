@@ -1,0 +1,23 @@
+DESI KAHANI 3D - made by aivxer
+================================
+Ek idea do, poori 3D desi suspense kahani video lo: script, voice, animation, music, captions, thumbnail.
+
+KAISE LAGAYEIN
+  Claude Code (sabse achcha):
+    zip kholo aur "desi-kahani-3d-aivxer" folder ko  ~/.claude/skills/  mein rakho. Claude dobara kholo.
+  Claude app / web:
+    Settings > Capabilities > Skills > Upload skill > yeh zip chuno.
+    (Code execution on hona chahiye. Voice ke liye network mein api.elevenlabs.io allowed hona chahiye.)
+
+KAISE CHALAYEIN
+  Bas likho:  "desi kahani video banao"
+  Claude poochega: idea aapka ya hamara > Shorts ya long > script > voice > preview > final video.
+
+ELEVENLABS KEY
+  elevenlabs.io > Developers > API Keys se banao. Key ko chat mein KABHI paste mat karo;
+  Claude batayega ki surakshit jagah kaun si hai.
+  Free plan: voice chalegi, par paise kamane wali videos mein use ki ijazat nahi hai. Uske liye paid plan lo.
+
+ZAROORAT
+  Node 18+, Python 3, ffmpeg, Chromium (Playwright). Setup baaki khud karta hai.
+  1 minute ki final video mein lagbhag 11-15 minute lagte hain (4-core machine).
