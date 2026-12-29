@@ -39,9 +39,9 @@ start({ shotId(u,D){ use(G); light('lamp'); put('papa',{x:0,z:1.8,sit:.47,look:'
 **Things in hands:** `actor('papa').give('L','phone')`; names: phone torch glass belan chaabi danda cricket bag. `give('L',null)` empties the hand. Set the hands of everyone in every shot.
 **Phone screen:** `drawScreen('incoming'|'call'|'pay'|'chat'|'dial'|'lock',{name,sub,num,amt,msgs,batt})`. Live video call: `videoCall('id',{face,R,L,lean,drop})` with `drawScreen('video',{name,sub})`. `phoneCam('papa','L',{z:1,dy:0,dx:0})` films the screen.
 
-**People:** papa mummy beta(Kabir) didi(Meher) nani dada police thug(Ajnabi) padosi(Verma ji) aunty. New person: `actor('chor',{...CAST.thug,name:'Chor',look:{...CAST.thug.look,top:'#5a2030',hair:{...CAST.thug.look.hair,style:'spiky'}}})`, and give name, colour and voice in story.json `cast`. Elders have round heads (`shape:'round'`), young people oval. Hair styles: side spiky pony bun braid thin curly. Never dress a character as a real person or another channel's character.
+**People:** papa mummy beta(Kabir) didi(Meher) nani dada police thug(Ajnabi) padosi(Verma ji) aunty. **New people are made automatically**: write any other id in `who`, see `references/characters.md`. Never dress a character as a real person or another channel's character.
 
-**Sets:** `ghar({wall,sofa,curtain,time})` (sofa at z 1.9, table z .6, main door on -x wall, kitchen door on +x wall, TV on the near wall), `rasoi()`, `sadak()`, `highway()`, `gaadi()`, `petrolPump()`. `use(a,b)` shows only these. Parts to use: `G.door.rotation.y` (0 to 1.4 opens), `G.table.visible`, `G.tv`, `rasoi().flames[i].visible`, `gaadi().seat.driver|front|backL|backR` with `sit:gaadi().sitH`. Walls between camera and people hide themselves. Build new props with `mesh`, `rbox`, `cyl` and add them to the set's `.g`.
+**Sets:** `ghar({wall,sofa,curtain,time})` (sofa at z 1.9, table z .6, main door on -x wall, kitchen door on +x wall, TV on the near wall), `rasoi()`, `sadak()`, `highway()`, `gaadi()`, `petrolPump()`. `use(a,b)` shows only these. Parts to use: `G.door.rotation.y` (0 to 1.4 opens), `G.table.visible`, `G.tv`, `rasoi().flames[i].visible`, `gaadi().seat.driver|front|backL|backR` with `sit:gaadi().sitH`. Walls between camera and people hide themselves. Build new props with `mesh`, `rbox`, `cyl` and add them to the set's `.g`. Split any surface larger than 2 m into pieces (`new THREE.PlaneGeometry(6,6,12,12)`), or it can flash dark for one frame.
 
 **Light:** `light('lamp'|'tube'|'bijli'|'din'|'raat'|'andhera',{dim,points:[[pos,rgb,range]],beams:[[pos,to,rgb,outer,inner,range]]})`. lamp = warm night room, bijli = power cut, raat = street lamps, andhera = open dark road. For a torch or phone glow add a beam or point near the hand. Faces must always be readable.
 
@@ -49,7 +49,10 @@ start({ shotId(u,D){ use(G); light('lamp'); put('papa',{x:0,z:1.8,sit:.47,look:'
 
 **Thumbnail:** add an extra function `thumb(u)` to shots.js: one big face, hands near the head, space for the words (in 16:9 use `wide:{dx:.26}`).
 
+**Clean start:** each frame starts with empty hands and with the set as it was built. So say in every shot who holds what (`give`) and which door is open, always after `use(...)`.
+
 ## Look at the stills. Every time.
+The full checks are in `agents/`. The most common mistakes:
 - Are faces visible, not under a card, title or caption? Is anyone cut in half at the edge?
 - Do eyes look at the person or thing they talk about? Does the face fit the line?
 - Is any hand or body inside a sofa, table, wall or another person?

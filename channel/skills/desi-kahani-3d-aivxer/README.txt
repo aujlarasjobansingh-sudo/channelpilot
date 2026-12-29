@@ -13,6 +13,11 @@ KAISE CHALAYEIN
   Bas likho:  "desi kahani video banao"
   Claude poochega: idea aapka ya hamara > Shorts ya long > script > voice > preview > final video.
 
+KYA KHAAS HAI
+  - Aapki script mein naye log hain? Unke 3D characters apne aap bante hain (doctor, kisan, chor, bachcha, sardar ji...).
+  - 3 checker agents har video jaanchte aur theek karte hain:
+      1) kahani, text, chehre, chhoti details   2) asli movement   3) final video: lag, stability, awaaz
+
 ELEVENLABS KEY
   elevenlabs.io > Developers > API Keys se banao. Key ko chat mein KABHI paste mat karo;
   Claude batayega ki surakshit jagah kaun si hai.

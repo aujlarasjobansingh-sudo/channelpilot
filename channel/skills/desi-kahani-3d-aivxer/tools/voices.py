@@ -7,11 +7,12 @@ Writes <episode>/build/timeline.json. The key is read from the environment varia
 import sys,os,json,base64,subprocess,hashlib,urllib.request,urllib.error,numpy as np
 from scipy.io import wavfile
 EP=sys.argv[1].rstrip('/');mode=sys.argv[2] if len(sys.argv)>2 else 'eleven';SR=48000
+subprocess.run([sys.executable,os.path.join(os.path.dirname(os.path.abspath(__file__)),'people.py'),EP],check=True)
 ST=json.load(open(EP+'/story.json'));B=EP+'/build';os.makedirs(B+'/vo',exist_ok=True)
 DEF=json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'voice_cast.json')))
 API='https://api.elevenlabs.io/v1'
 def who(w):
-    c=dict(DEF.get(w,DEF['_']));c.update(ST.get('cast',{}).get(w,{}));return c
+    q=ST.get('cast',{}).get(w,{});c=dict(DEF.get(q.get('like',w),DEF['_']));c.update({k:v for k,v in q.items() if k in('name','color','voice')});return c
 LN=[(s,l) for s in ST['shots'] for l in s.get('lines',[])]
 ids=[l['id'] for _,l in LN];assert len(set(ids))==len(ids),'line id do baar aaya hai'
 for _,l in LN:

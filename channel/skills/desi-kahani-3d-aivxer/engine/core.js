@@ -34,7 +34,7 @@ float ns(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h21(i
 float shadow(vec3 P,vec3 N){ if(uShOn<.5)return 1.; vec4 q=uShM*vec4(P+N*.014,1.); vec3 p=q.xyz*.5+.5; if(p.x<.01||p.y<.01||p.x>.99||p.y>.99||p.z>1.)return 1.; float s=0.; for(int i=-1;i<=1;i++)for(int j=-1;j<=1;j++)s+=step(p.z-.0011,texture(uShT,p.xy+vec2(i,j)*1.5/1536.).r); return s/9.; }
 float rbox(vec2 p,vec2 b,float r){vec2 q=abs(p)-b+r;return length(max(q,0.))+min(max(q.x,q.y),0.)-r;}
 void main(){
- vec3 N=normalize(vN); if(!gl_FrontFacing)N=-N; vec3 a=uColor*vC; float em=uEmis; float eye=0.;
+ vec3 N=normalize(vN); { float vd=dot(N,normalize(uCam-vW)); bool ff=vd>.15?true:(vd<-.15?false:gl_FrontFacing); if(!ff)N=-N; } /* software renderers sometimes report the wrong side for big clipped triangles: one dark frame */ vec3 a=uColor*vC; float em=uEmis; float eye=0.;
  float pat=uVC>.5?vP:uPat; vec3 G=vec3(vW.x-uRX,vW.y,vW.z-uScroll);
  if(uHasMap>.5&&pat<20.){vec4 m=texture(uMap,vUv);a=mix(a,m.rgb,m.a);}
  if(pat==1.){float f=fract(vW.y*8.);a*=mix(.62,1.,smoothstep(.0,.22,f)*smoothstep(1.,.86,f));}
@@ -47,6 +47,7 @@ void main(){
  else if(pat==5.){ vec2 q=abs(fract(vW.xz/uColor2.x)-.5); a*=1.-.22*smoothstep(.485,.495,max(q.x,q.y)); a*=.95+.08*ns(vW.xz*2.3); for(int i=0;i<8;i++){vec2 b=(vW.xz-uB[i].xy)/(.30*uB[i].z); a*=mix(.45,1.,smoothstep(.25,1.05,length(b)+step(uB[i].w,-50.)*9.));} }
  else if(pat==6.){ if(vW.y<uColor2.x)a*=vec3(.66,.62,.66); a*=1.-.30*smoothstep(.012,.006,abs(vW.y-uColor2.x)); a*=.94+.09*ns(vec2(vW.x+vW.z,vW.y)*1.1); }
  else if(pat==8.){ float w=ns(vec2((vL.x+vL.z)*3.,vL.y*26.)); a*=.88+.18*w; }
+ else if(pat==28.){ if(vL.z<-.15&&vL.y<-.20)discard; a*=1.-.10*step(.6,fract(vL.y*7.+vL.x*1.5)); }
  else if(pat==27.){ float q=length(vec2(vL.x/uColor2.x,(vL.y+.075)/uColor2.y)); float zf=.012+.34*max(0.,-vL.y); if(vL.z<zf&&q<1.)discard; if(vL.y<-uColor2.z)discard; a*=1.-.07*step(.70,fract(vL.x*22.+vL.z*8.+vL.y*4.)); }
  // head: planar face map (faces -Z)
  else if(pat==20.){vec2 f=vec2(.5-vL.x/.30,.5+(vL.y)/.36); if(vL.z<-.01&&f.x>0.&&f.x<1.){vec4 m=texture(uMap,f);a=mix(a,m.rgb,m.a);eye=m.a*step(.6,dot(m.rgb,vec3(.33)));}}
