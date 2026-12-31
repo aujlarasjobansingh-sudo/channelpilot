@@ -1,0 +1,7 @@
+// node reel/shoot.mjs OUT FPS WORKERS "a-b,c" (seconds) [scale]
+// order: node build.mjs arena; node reel-render.mjs (cut-outs + vertical shots); this; python3 reel/mix.py VOICE.mp3; ffmpeg
+import { createRequire } from 'module'; import fs from 'fs'; import path from 'path'; const { chromium } = createRequire('/')('playwright');
+const [, , dir, F, NW, sel, sc = 1] = process.argv; fs.mkdirSync(dir, { recursive: true }); const q = []; for (const s of sel.split(',')) { const [a, b] = s.split('-').map(Number); if (b === undefined) q.push(Math.round(a * F)); else for (let k = Math.round(a * F); k < Math.round(b * F); k++) q.push(k); }
+const n = q.length, t0 = Date.now(), chunk = []; while (q.length) chunk.push(q.splice(0, 15));
+await Promise.all(Array.from({ length: Math.min(+NW, n) }, async () => { const b = await chromium.launch({ args: ['--allow-file-access-from-files'] }), p = await b.newPage({ viewport: { width: 1080, height: 1920 }, deviceScaleFactor: +sc }); p.on('pageerror', e => console.log('ERR', e.message)); p.on('console', m => console.log(m.text().slice(0, 300))); await p.goto('file://' + path.resolve('reel/reel.html')); await p.evaluate(() => document.fonts.ready);
+  while (chunk.length) for (const k of chunk.shift()) { await p.evaluate(async t => { draw(t); await ready(); }, k / F); await p.screenshot({ path: `${dir}/${String(k).padStart(5, '0')}.jpg`, type: 'jpeg', quality: 94 }); } await b.close(); })); console.log('shot', n, (Date.now() - t0) / 1000 | 0, 's');
