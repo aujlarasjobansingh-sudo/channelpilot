@@ -102,7 +102,7 @@ start({
  sach(u,D){ road();const a=at('sach','line:i2');
   put('papa',{...PAPA,ry:-.05,look:[[0,[-.3,1.1,-1.2]],[a+.2,[.5,1.2,-1.2]]],face:[[0,'shak'],[1.2,'dukh'],[a+.2,'gussa']],L:'lap',R:'lap'});
   put('beta',{walk:{pts:[[-.42,1.25],[-.50,.95],[-.54,.68]],t0:-.1,t1:.80,h1:-.10},look:[[0,[-.1,.9,-.4]],[a+.15,[.5,1.4,-.4]]],face:[[0,{...CRY}],[a+.15,{...CRY,open:.2}]],L:'hang',R:[[0,'hang'],[.7,'explain'],[a+.3,'hang']],lean:.10});
-  put('mummy',{walk:{pts:[[.28,1.15],[.38,1.06],[.52,.98]],t0:a-.5,t1:a+.25,h1:-.15,acc:.2},look:[[0,[-.5,1.3,-.2]]],face:[[0,'shock'],[a-.15,'gussa']],L:[[0,'hang'],[a-.1,'stop']],R:'hang',lean:.10*ss((u-a)/.4)});
+  put('mummy',{walk:{pts:[[.28,1.15],[.38,1.06],[.52,.98]],t0:a-.5,t1:a+.25,h1:-.15,acc:.2},look:[[0,[-.5,1.3,-.2]]],face:[[0,'shock'],[a-.15,'gussa']],L:[[0,'hang'],[a-.1,{to:[.16,1.16,.52],pose:'open',gap:.03},.35]],R:'hang',lean:.10*ss((u-a)/.4)});
   put('didi',{x:1.08,z:.55,ry:.05,look:[-.3,1.2,-.3],face:[[0,'shock'],[1.2,'dukh']],L:'hang',R:'mouth'});
   if(u<a-.06)frame({at:[-.50,1.38,.72],w:1.0,h:.88,az:-6,el:1,push:.82,orbit:5,tall:{w:.92,at:[-.48,1.40,.72]}});else frame({at:[.10,1.36,.85],w:1.5,h:1.0,az:4,el:1,push:.90,orbit:-4,tall:{w:1.62,at:[.14,1.14,.85]}}); },
  bas(u,D){ road();const b=D*.48;
