@@ -1,19 +1,40 @@
 {
- "title": "Galti Bete Ki, Ilzaam Beti Par | Papa Ne Sach Dekh Liya Tha #shorts",
+ "title": "Galti Bete Ki, Ilzaam Beti Par #shorts",
  "slug": "galti_bete_ki",
  "ratio": "9:16",
  "handle": "",
  "look": "premium",
  "room": "ghar",
- "phone_voices": [
-  "raahgir"
- ],
  "cast": {
-  "raahgir": {
+  "beta": {
+   "name": "Kabir"
+  },
+  "didi": {
+   "name": "Meher"
+  },
+  "mummy": {
+   "voice": "pFZP5JQG7iQjIQuC4Bku"
+  },
+  "cakewala": {
    "like": "padosi",
-   "name": "Raahgir",
+   "name": "Cakewala",
    "color": "gr",
-   "voice": "nPczCjzI2devNBz1zQrb"
+   "voice": "iP95p4xoKVk53GoZ742B"
+  },
+  "padosan": {
+   "like": "aunty",
+   "name": "Padosan",
+   "color": "pk",
+   "voice": "XrExE9yKIg1WjnnlVkGX"
+  },
+  "nurse": {
+   "like": "aunty",
+   "name": "Nurse",
+   "color": "cy",
+   "voice": "EXAVITQu4vr4xnSDxMaL"
+  },
+  "police": {
+   "name": "Constable"
   },
   "papa": {
    "look": {
@@ -29,1031 +50,1001 @@
  },
  "shots": [
   {
-   "id": "drive",
-   "min": 2.3,
-   "pad": 0,
-   "mood": "tense",
+   "id": "h1",
+   "min": 1.0,
+   "pad": 0.15,
    "room": "raat",
-   "cut": "time",
-   "fast": 1,
+   "lines": [
+    {
+     "id": "m1",
+     "who": "didi",
+     "ro": "Utar, Kabir! Licence nahi hai tera!",
+     "dv": "उतर, कबीर! लाइसेंस नहीं है तेरा!",
+     "tag": "[angry]",
+     "stability": 0.35,
+     "say": "[angry, out of breath] उतर, कबीर! लाइसेंस नहीं है तेरा!",
+     "at": 0.22,
+     "hit": [
+      0
+     ]
+    }
+   ],
+   "len": 1.3,
+   "fast": 1
+  },
+  {
+   "id": "h2",
+   "min": 1.6,
+   "pad": 0.25,
+   "room": "raat",
+   "lines": [
+    {
+     "id": "k1",
+     "who": "beta",
+     "ro": "Didi, hatt na!",
+     "dv": "दीदी, हट ना!",
+     "tag": "[angry]",
+     "stability": 0.4,
+     "say": "[annoyed] दीदी, हट ना!",
+     "at": "-.10"
+    }
+   ]
+  },
+  {
+   "id": "h3",
+   "min": 3.2,
+   "pad": 0.25,
+   "room": "raat",
+   "lines": [
+    {
+     "id": "u1",
+     "who": "mummy",
+     "ro": "Jaane de. Tu toh samajhdaar hai na.",
+     "dv": "जाने दे। तू तो समझदार है ना।",
+     "tag": "[warm]",
+     "stability": 0.5,
+     "say": "[warm, smiling] जाने दे। तू तो… समझदार है ना।",
+     "at": 0.75,
+     "hit": [
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "id": "h4",
+   "min": 1.5,
+   "pad": 0.15,
+   "room": "raat",
    "lines": []
   },
   {
-   "id": "selfie",
-   "min": 2.2,
+   "id": "d1",
+   "min": 1.0,
    "pad": 0.15,
-   "mood": "tense",
-   "room": "gaadi",
-   "cut": "time",
-   "fast": 1,
+   "room": "bazaar",
    "lines": [
     {
-     "id": "n1",
+     "id": "p1",
+     "who": "papa",
+     "ro": "Happy birthday Meher likhna. Ghar pe sab bhool gaye.",
+     "dv": "हैप्पी बर्थडे मेहर लिखना। घर पे सब भूल गए।",
+     "tag": "[warm]",
+     "stability": 0.4,
+     "say": "[chuckles] हैप्पी बर्थडे मेहर लिखना। [sighs] घर पे सब भूल गए।",
+     "speed": 1.15,
+     "at": 0.2
+    }
+   ],
+   "len": 2.35
+  },
+  {
+   "id": "dn",
+   "min": 2.5,
+   "pad": 0.15,
+   "room": "bazaar",
+   "lines": []
+  },
+  {
+   "id": "d2",
+   "min": 1.0,
+   "pad": 0.15,
+   "room": "bazaar",
+   "lines": [
+    {
+     "id": "w1",
+     "who": "cakewala",
+     "ro": "Bete ka toh do kilo jaata hai, sir!",
+     "dv": "बेटे का तो दो किलो जाता है, सर!",
+     "tag": "",
+     "stability": 0.4,
+     "say": "[laughing] बेटे का तो दो किलो जाता है, सर!",
+     "at": 0.05
+    }
+   ],
+   "len": 2.3
+  },
+  {
+   "id": "db",
+   "min": 1.35,
+   "pad": 0.15,
+   "room": "bazaar",
+   "lines": []
+  },
+  {
+   "id": "d3",
+   "min": 1.7,
+   "pad": 0.15,
+   "room": "bazaar",
+   "lines": []
+  },
+  {
+   "id": "c1",
+   "min": 2.6,
+   "pad": 0.0,
+   "room": "gaadi",
+   "lines": [
+    {
+     "id": "u2",
+     "who": "mummy",
+     "ro": "Jaldi aa. Tere liye paneer banaya hai.",
+     "dv": "जल्दी आ। तेरे लिए पनीर बनाया है।",
+     "tag": "[warm]",
+     "stability": 0.5,
+     "say": "[loving] जल्दी आ। तेरे लिए पनीर बनाया है।",
+     "at": 0.45,
+     "fx": {
+      "phone": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "min": 1.3,
+   "pad": 0.0,
+   "room": "gaadi",
+   "lines": [
+    {
+     "id": "k2",
      "who": "beta",
-     "ro": "Bhai dekh, sau ki speed!",
-     "dv": "भाई देख, सौ की स्पीड!",
-     "tag": "[excited] [laughing]",
+     "ro": "Haan, Mummy…",
+     "dv": "हाँ, मम्मी…",
+     "tag": "",
+     "stability": 0.5,
+     "say": "[bored] हाँ, मम्मी…",
+     "speed": 1.2,
+     "at": 0.05,
+     "fx": {
+      "semi": 4
+     }
+    }
+   ],
+   "fast": 1
+  },
+  {
+   "id": "c3",
+   "min": 0.5,
+   "pad": 0.15,
+   "room": "raat",
+   "lines": [],
+   "fast": 1
+  },
+  {
+   "id": "c4",
+   "min": 2.1,
+   "pad": 0.15,
+   "room": "raat",
+   "lines": [],
+   "fast": 1,
+   "warp": [
+    [
+     0,
+     0
+    ],
+    [
+     0.3,
+     0.3
+    ],
+    [
+     1.25,
+     0.72
+    ],
+    [
+     2.1,
+     1.75
+    ]
+   ]
+  },
+  {
+   "id": "r1",
+   "min": 3.0,
+   "pad": 0.15,
+   "room": "raat",
+   "lines": [
+    {
+     "id": "k3",
+     "who": "beta",
+     "ro": "Uncle? Uncle, uthiye na…",
+     "dv": "अंकल? अंकल, उठिए ना…",
+     "tag": "[panic]",
+     "stability": 0.3,
+     "say": "[scared, trembling] अंकल? …अंकल, उठिए ना…",
+     "at": 1.0,
+     "hit": [
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "r2",
+   "min": 1.5,
+   "pad": 0.1,
+   "room": "raat",
+   "lines": [
+    {
+     "id": "w2",
+     "who": "cakewala",
+     "ro": "Ae! Ruk wahin!",
+     "dv": "ए! रुक वहीं!",
+     "tag": "[shout]",
+     "stability": 0.35,
+     "say": "[shouting] ए! रुक वहीं!",
+     "at": 0.2,
+     "fx": {
+      "dist": 0.7
+     }
+    }
+   ]
+  },
+  {
+   "id": "r3",
+   "min": 2.2,
+   "pad": 0.15,
+   "room": "raat",
+   "lines": []
+  },
+  {
+   "id": "r4",
+   "min": 1.4,
+   "pad": 0.15,
+   "room": "raat",
+   "lines": [],
+   "fast": 1
+  },
+  {
+   "id": "e1",
+   "min": 2.6,
+   "pad": 0.0,
+   "room": "ghar",
+   "lines": [
+    {
+     "id": "k4",
+     "who": "beta",
+     "ro": "Mummy… koi gaadi ke aage aa gaya.",
+     "dv": "मम्मी… कोई गाड़ी के आगे आ गया।",
+     "tag": "[panic]",
+     "stability": 0.3,
+     "say": "[gasping, crying] मम्मी… कोई… गाड़ी के आगे आ गया।",
+     "speed": 1.22,
+     "at": 0.4
+    }
+   ]
+  },
+  {
+   "id": "e2",
+   "min": 1.6,
+   "pad": 0.25,
+   "room": "ghar",
+   "lines": [
+    {
+     "id": "u3",
+     "who": "mummy",
+     "ro": "Kisi ne dekha toh nahi?",
+     "dv": "किसी ने देखा तो नहीं?",
+     "tag": "[urgent]",
+     "stability": 0.4,
+     "say": "[whispers, urgent] किसी ने देखा तो नहीं?",
+     "at": 0.0,
+     "hit": [
+      2
+     ]
+    },
+    {
+     "id": "m2",
+     "who": "didi",
+     "ro": "Zinda hai woh?",
+     "dv": "ज़िंदा है वो?",
+     "tag": "[shocked]",
+     "stability": 0.35,
+     "say": "[shocked] ज़िंदा है वो?!",
+     "at": "-.50"
+    }
+   ]
+  },
+  {
+   "id": "e3",
+   "min": 1.2,
+   "pad": 0.1,
+   "room": "ghar",
+   "lines": [
+    {
+     "id": "k5",
+     "who": "beta",
+     "ro": "Pata nahi…",
+     "dv": "पता नहीं…",
+     "tag": "[sad]",
+     "stability": 0.3,
+     "say": "[crying] पता नहीं…",
      "at": 0.15
     }
    ]
   },
   {
-   "id": "rasta",
-   "min": 2.5,
-   "pad": 0,
-   "mood": "calm",
-   "room": "raat",
-   "cut": "time",
-   "lines": []
-  },
-  {
-   "id": "takA",
-   "min": 1.1,
-   "pad": 0,
-   "mood": "tense",
-   "room": "gaadi",
-   "cut": "time",
-   "fast": 1,
-   "lines": []
-  },
-  {
-   "id": "takB",
-   "min": 1.35,
-   "pad": 0,
-   "mood": "peak",
-   "room": "raat",
-   "cut": "time",
-   "fast": 1,
-   "lines": []
-  },
-  {
-   "id": "takC",
-   "min": 0.6,
-   "pad": 0,
-   "mood": "peak",
-   "room": "gaadi",
-   "cut": "time",
-   "fast": 1,
-   "lines": []
-  },
-  {
-   "id": "takD",
-   "min": 2.0,
-   "pad": 0,
-   "mood": "peak",
-   "room": "raat",
-   "cut": "time",
-   "fast": 1,
-   "lines": []
-  },
-  {
-   "id": "ruka",
-   "min": 4.3,
-   "pad": 0.7,
-   "mood": "tense",
-   "room": "raat",
-   "cut": "time",
-   "lines": [
-    {
-     "id": "n2",
-     "who": "beta",
-     "ro": "Yeh… yeh maine kya kar diya!",
-     "dv": "ये… ये मैंने क्या कर दिया!",
-     "tag": "[panicking] [out of breath]",
-     "at": 1.75
-    }
-   ]
-  },
-  {
-   "id": "dekha",
-   "min": 2.0,
-   "pad": 0.2,
-   "mood": "tense",
-   "room": "gaadi",
-   "cut": "time",
-   "lines": [
-    {
-     "id": "n3",
-     "who": "beta",
-     "ro": "Kisi ne dekha toh nahi…",
-     "dv": "किसी ने देखा तो नहीं…",
-     "tag": "[whispers] [scared]",
-     "at": 0.2
-    }
-   ]
-  },
-  {
-   "id": "bhaaga",
-   "min": 2.7,
-   "pad": 0,
-   "mood": "peak",
-   "room": "raat",
-   "cut": "time",
-   "fast": 1,
-   "lines": []
-  },
-  {
-   "id": "pahuncha",
-   "min": 3.1,
-   "pad": 0,
-   "mood": "tense",
-   "room": "raat",
-   "cut": "time",
-   "fast": 1,
-   "lines": []
-  },
-  {
-   "id": "aaya",
-   "min": 3.2,
-   "pad": 0.2,
-   "mood": "tense",
-   "room": "ghar",
-   "cut": "time",
-   "lines": [
-    {
-     "id": "b1",
-     "who": "beta",
-     "ro": "Mummy… koi gaadi ke saamne aa gaya tha.",
-     "dv": "मम्मी… कोई गाड़ी के सामने आ गया था।",
-     "tag": "[out of breath] [terrified]",
-     "at": 1.0
-    }
-   ]
-  },
-  {
-   "id": "ruke",
-   "min": 2.0,
-   "pad": 0.1,
-   "mood": "tense",
+   "id": "e4",
+   "min": 2.8,
+   "pad": 0.55,
    "room": "ghar",
    "lines": [
     {
-     "id": "b2",
+     "id": "m3",
      "who": "didi",
-     "ro": "Ruke the? 112 kiya?",
-     "dv": "रुके थे? एक-एक-दो किया?",
-     "tag": "[urgent] [angry]",
-     "at": 0.55
-    }
-   ]
-  },
-  {
-   "id": "bhaag",
-   "min": 2.0,
-   "pad": 0.4,
-   "mood": "dukh",
-   "room": "ghar",
-   "lines": [
-    {
-     "id": "b3",
-     "who": "beta",
-     "ro": "Nahi… bhaag aaya.",
-     "dv": "नहीं… भाग आया।",
-     "tag": "[crying] [ashamed]",
+     "ro": "Ambulance bulaati hoon.",
+     "dv": "एम्बुलेंस बुलाती हूँ।",
+     "tag": "[urgent]",
+     "stability": 0.35,
+     "say": "[urgent] एम्बुलेंस बुलाती हूँ!",
      "at": 0.1
+    },
+    {
+     "id": "u4",
+     "who": "mummy",
+     "ro": "Pehle bhai ko paani de.",
+     "dv": "पहले भाई को पानी दे।",
+     "tag": "[calm]",
+     "stability": 0.5,
+     "say": "[calm, slow] पहले… भाई को पानी दे।",
+     "at": "-.08"
     }
    ]
   },
   {
-   "id": "paani",
-   "min": 3.2,
-   "pad": 0.45,
-   "mood": "calm",
+   "id": "s1",
+   "min": 3.0,
+   "pad": 0.0,
    "room": "ghar",
-   "cut": "time",
    "lines": [
     {
-     "id": "c1",
+     "id": "u5",
      "who": "mummy",
-     "ro": "Achha kiya beta. Le, paani pee.",
-     "dv": "अच्छा किया बेटा। ले, पानी पी।",
-     "tag": "[warm] [calm]",
+     "ro": "Koi poochhe toh gaadi tu chala rahi thi.",
+     "dv": "कोई पूछे तो गाड़ी तू चला रही थी।",
+     "tag": "[calm]",
+     "stability": 0.5,
+     "say": "[calm, casual] कोई पूछे… तो गाड़ी तू चला रही थी।",
+     "at": 0.3,
+     "hit": [
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "min": 1.6,
+   "pad": 0.1,
+   "room": "ghar",
+   "lines": [
+    {
+     "id": "m4",
+     "who": "didi",
+     "ro": "Main? Main kyun?",
+     "dv": "मैं? मैं क्यों?",
+     "tag": "",
+     "stability": 0.35,
+     "say": "[stunned] मैं? …मैं क्यों?",
+     "at": 0.25
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "min": 2.8,
+   "pad": 0.1,
+   "room": "ghar",
+   "lines": [
+    {
+     "id": "u6",
+     "who": "mummy",
+     "ro": "Tere paas licence hai na.",
+     "dv": "तेरे पास लाइसेंस है ना।",
+     "tag": "[calm]",
+     "stability": 0.5,
+     "say": "[gentle] तेरे पास लाइसेंस है ना।",
+     "at": 0.05
+    },
+    {
+     "id": "m5",
+     "who": "didi",
+     "ro": "Aur meri naukri?",
+     "dv": "और मेरी नौकरी?",
+     "tag": "[sad]",
+     "stability": 0.35,
+     "say": "[voice breaking] और… मेरी नौकरी?",
+     "at": "+.15"
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "min": 3.0,
+   "pad": 0.65,
+   "room": "ghar",
+   "lines": [
+    {
+     "id": "u7",
+     "who": "mummy",
+     "ro": "Tujhe kaunsa zindagi bhar kamaana hai.",
+     "dv": "तुझे कौनसा ज़िंदगी भर कमाना है।",
+     "tag": "[calm]",
+     "stability": 0.5,
+     "say": "[sweetly, slow] तुझे कौनसा… ज़िंदगी भर कमाना है।",
+     "speed": 1.1,
+     "at": 0.3,
+     "hit": [
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "min": 2.6,
+   "pad": 0.2,
+   "room": "ghar",
+   "lines": [
+    {
+     "id": "u8",
+     "who": "mummy",
+     "ro": "Haan bol, tabhi ambulance bulaungi.",
+     "dv": "हाँ बोल, तभी एम्बुलेंस बुलाऊँगी।",
+     "tag": "[cold]",
+     "stability": 0.5,
+     "say": "[coldly] हाँ बोल… तभी एम्बुलेंस बुलाऊँगी।",
+     "at": 0.15,
+     "hit": [
+      0,
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s6",
+   "min": 2.0,
+   "pad": 0.15,
+   "room": "ghar",
+   "lines": []
+  },
+  {
+   "id": "s7",
+   "min": 1.35,
+   "pad": 0.15,
+   "room": "ghar",
+   "lines": []
+  },
+  {
+   "id": "g1",
+   "min": 2.3,
+   "pad": 0.0,
+   "room": "raat",
+   "lines": [
+    {
+     "id": "u9",
+     "who": "mummy",
+     "ro": "Papa ko kuch mat bataana.",
+     "dv": "पापा को कुछ मत बताना।",
+     "tag": "[whispers]",
+     "stability": 0.5,
+     "say": "[whispers] पापा को कुछ मत बताना।",
      "at": 0.6
     }
    ]
   },
   {
-   "id": "sadak",
-   "min": 2.2,
-   "pad": 0.1,
-   "mood": "tense",
-   "room": "ghar",
-   "cut": "time",
-   "lines": [
-    {
-     "id": "c2",
-     "who": "didi",
-     "ro": "Mummy! Woh sadak par pada hoga!",
-     "dv": "मम्मी! वो सड़क पर पड़ा होगा!",
-     "tag": "[shouting] [desperate]",
-     "at": 0.15
-    }
-   ]
-  },
-  {
-   "id": "subah",
-   "min": 2.4,
-   "pad": 0.45,
-   "mood": "peak",
-   "room": "ghar",
-   "cut": "time",
-   "lines": [
-    {
-     "id": "c3",
-     "who": "mummy",
-     "ro": "Toh? Subah tak koi utha hi lega.",
-     "dv": "तो? सुबह तक कोई उठा ही लेगा।",
-     "tag": "[calm] [casual]",
-     "at": 0.45
-    }
-   ]
-  },
-  {
-   "id": "phone1",
-   "min": 1.25,
-   "pad": 0,
-   "mood": "peak",
-   "room": "ghar",
-   "cut": "time",
-   "lines": []
-  },
-  {
-   "id": "phone2",
-   "min": 2.4,
-   "pad": 0.1,
-   "mood": "tense",
-   "room": "ghar",
-   "lines": [
-    {
-     "id": "d1",
-     "who": "didi",
-     "ro": "Papa ka phone! Woh ab tak ghar nahi aaye.",
-     "dv": "पापा का फ़ोन! वो अब तक घर नहीं आए।",
-     "tag": "[worried]",
-     "at": 0.05
-    }
-   ]
-  },
-  {
-   "id": "kaat",
-   "min": 3.0,
-   "pad": 0.5,
-   "mood": "tense",
-   "room": "ghar",
-   "lines": [
-    {
-     "id": "d2",
-     "who": "mummy",
-     "ro": "Kaat de. Pehle gaadi saaf karte hain.",
-     "dv": "काट दे। पहले गाड़ी साफ़ करते हैं।",
-     "tag": "[calm]",
-     "at": 0.45
-    }
-   ]
-  },
-  {
-   "id": "bahar",
-   "min": 2.4,
-   "pad": 0,
-   "mood": "tense",
-   "room": "raat",
-   "cut": "time",
-   "lines": []
-  },
-  {
-   "id": "bumper",
-   "min": 3.5,
+   "id": "g2",
+   "min": 1.0,
    "pad": 0.15,
-   "mood": "peak",
    "room": "raat",
-   "cut": "time",
    "lines": [
     {
-     "id": "e1",
+     "id": "a1",
+     "who": "padosan",
+     "ro": "Arre Meher! Birthday pe gaadi dho rahi hai?",
+     "dv": "अरे मेहर! बर्थडे पे गाड़ी धो रही है?",
+     "tag": "",
+     "stability": 0.4,
+     "say": "[cheerful, calling out] अरे मेहर! बर्थडे पे गाड़ी धो रही है?",
+     "at": 0.15,
+     "hit": [
+      2
+     ],
+     "fx": {
+      "dist": 0.55
+     }
+    }
+   ],
+   "len": 1.5
+  },
+  {
+   "id": "gt",
+   "min": 1.6,
+   "pad": 0.15,
+   "room": "raat",
+   "lines": []
+  },
+  {
+   "id": "g3",
+   "min": 2.2,
+   "pad": 0.35,
+   "room": "raat",
+   "lines": [
+    {
+     "id": "u10",
+     "who": "mummy",
+     "ro": "Haan… yaad tha mujhe.",
+     "dv": "हाँ… याद था मुझे।",
+     "tag": "",
+     "stability": 0.45,
+     "say": "[awkward] हाँ… याद था मुझे।",
+     "speed": 1.15,
+     "at": 0.55
+    }
+   ]
+  },
+  {
+   "id": "t1",
+   "min": 2.3,
+   "pad": 0.15,
+   "room": "raat",
+   "lines": []
+  },
+  {
+   "id": "t2",
+   "min": 1.0,
+   "pad": 0.15,
+   "room": "raat",
+   "lines": [
+    {
+     "id": "m6",
+     "who": "didi",
+     "ro": "Mummy… ispe mera naam kyun hai?",
+     "dv": "मम्मी… इसपे मेरा नाम क्यों है?",
+     "tag": "[sad]",
+     "stability": 0.4,
+     "say": "[confused, quiet] मम्मी… इसपे मेरा नाम क्यों है?",
+     "at": 0.15,
+     "hit": [
+      3
+     ]
+    }
+   ],
+   "len": 1.45
+  },
+  {
+   "id": "tm",
+   "min": 1.15,
+   "pad": 0.15,
+   "room": "raat",
+   "lines": []
+  },
+  {
+   "id": "t3",
+   "min": 2.0,
+   "pad": 0.25,
+   "room": "raat",
+   "lines": [
+    {
+     "id": "k6",
      "who": "beta",
-     "ro": "Didi… yeh khoon meetha kyun mehak raha hai?",
-     "dv": "दीदी… ये ख़ून मीठा क्यों महक रहा है?",
-     "tag": "[confused] [whispers]",
+     "ro": "Yeh toh… uncle ke dabbe…",
+     "dv": "ये तो… अंकल के डब्बे…",
+     "tag": "[sad]",
+     "stability": 0.35,
+     "say": "[whispers, scared] ये तो… अंकल के डब्बे…",
+     "speed": 1.15,
+     "at": 0.2
+    }
+   ]
+  },
+  {
+   "id": "t4",
+   "min": 1.0,
+   "pad": 0.15,
+   "room": "raat",
+   "lines": [
+    {
+     "id": "w3",
+     "who": "cakewala",
+     "ro": "Meher? Aapke Papa hospital mein hain.",
+     "dv": "मेहर? आपके पापा हॉस्पिटल में हैं।",
+     "tag": "[sad]",
+     "stability": 0.35,
+     "say": "[out of breath, worried] मेहर? …आपके पापा हॉस्पिटल में हैं।",
+     "at": 0.5,
+     "hit": [
+      2
+     ]
+    }
+   ],
+   "len": 1.7
+  },
+  {
+   "id": "t5",
+   "min": 2.0,
+   "pad": 0.5,
+   "room": "raat",
+   "lines": []
+  },
+  {
+   "id": "t6",
+   "min": 1.3,
+   "pad": 0.15,
+   "room": "raat",
+   "lines": []
+  },
+  {
+   "id": "b1",
+   "min": 1.8,
+   "pad": 0.15,
+   "room": "hosp",
+   "lines": []
+  },
+  {
+   "id": "b2",
+   "min": 3.4,
+   "pad": 0.45,
+   "room": "hosp",
+   "lines": [
+    {
+     "id": "p2",
+     "who": "papa",
+     "ro": "Is baar bhi cake reh gaya, beta.",
+     "dv": "इस बार भी केक रह गया, बेटा।",
+     "tag": "[weak]",
+     "stability": 0.35,
+     "say": "[weak, in pain] इस बार भी… केक रह गया, बेटा।",
      "at": 0.5
     }
    ]
   },
   {
-   "id": "pochh",
-   "min": 1.8,
+   "id": "q1",
+   "min": 3.3,
    "pad": 0.3,
-   "mood": "tense",
-   "room": "raat",
+   "room": "hosp",
    "lines": [
     {
-     "id": "e2",
+     "id": "i1",
+     "who": "police",
+     "ro": "Gaadi inhi ki nikli. Kaun chala raha tha?",
+     "dv": "गाड़ी इन्हीं की निकली। कौन चला रहा था?",
+     "tag": "",
+     "stability": 0.45,
+     "say": "[tired] गाड़ी इन्हीं की निकली। कौन चला रहा था?",
+     "at": 0.2,
+     "hit": [
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q2",
+   "min": 2.6,
+   "pad": 0.2,
+   "room": "hosp",
+   "lines": [
+    {
+     "id": "u11",
      "who": "mummy",
-     "ro": "Soongh mat. Pochh.",
-     "dv": "सूंघ मत। पोंछ।",
-     "tag": "[calm] [firm]",
-     "at": 0.1
+     "ro": "Meher… tu toh samajhdaar hai na.",
+     "dv": "मेहर… तू तो समझदार है ना।",
+     "tag": "[whispers]",
+     "stability": 0.5,
+     "say": "[whispers] मेहर… तू तो समझदार है ना।",
+     "at": 0.3,
+     "hit": [
+      4
+     ]
     }
    ]
   },
   {
-   "id": "bolna",
-   "min": 3.2,
-   "pad": 0.25,
-   "mood": "tense",
-   "room": "raat",
-   "cut": "time",
-   "lines": [
-    {
-     "id": "a1",
-     "who": "mummy",
-     "ro": "Police aaye toh bol dena, gaadi tu chala rahi thi.",
-     "dv": "पुलिस आए तो बोल देना, गाड़ी तू चला रही थी।",
-     "tag": "[softly] [sweet]",
-     "at": 0.35
-    }
-   ]
-  },
-  {
-   "id": "main",
-   "min": 2.2,
-   "pad": 0.15,
-   "mood": "peak",
-   "room": "raat",
-   "lines": [
-    {
-     "id": "a2",
-     "who": "didi",
-     "ro": "Main? Gaadi toh Kabir chala raha tha!",
-     "dv": "मैं? गाड़ी तो कबीर चला रहा था!",
-     "tag": "[shocked] [angry]",
-     "at": 0.05
-    }
-   ]
-  },
-  {
-   "id": "ilzaam",
-   "min": 2.3,
-   "pad": 0.15,
-   "mood": "tense",
-   "room": "raat",
-   "lines": [
-    {
-     "id": "f1",
-     "who": "didi",
-     "ro": "Galti iski, toh naam mera kyun?",
-     "dv": "ग़लती इसकी, तो नाम मेरा क्यों?",
-     "tag": "[furious] [voice breaking]",
-     "at": 0.1
-    }
-   ]
-  },
-  {
-   "id": "career",
-   "min": 3.0,
-   "pad": 0.9,
-   "mood": "peak",
-   "room": "raat",
-   "lines": [
-    {
-     "id": "f2",
-     "who": "mummy",
-     "ro": "Iska career hai beta. Tera kya hai?",
-     "dv": "इसका करियर है बेटा। तेरा क्या है?",
-     "tag": "[sweet] [gentle]",
-     "at": 0.15
-    }
-   ]
-  },
-  {
-   "id": "phone6",
-   "min": 1.2,
-   "pad": 0,
-   "mood": "peak",
-   "room": "raat",
-   "cut": "time",
-   "lines": []
-  },
-  {
-   "id": "raahgir",
+   "id": "q3",
    "min": 3.4,
    "pad": 0.15,
-   "mood": "peak",
-   "room": "sadak",
-   "cut": "time",
+   "room": "hosp",
    "lines": [
     {
-     "id": "g1",
-     "who": "raahgir",
-     "ro": "Hello? Jinka yeh phone hai, unhe gaadi maar gayi.",
-     "dv": "हैलो? जिनका ये फ़ोन है, उन्हें गाड़ी मार गई।",
-     "tag": "[urgent]",
-     "at": 0.45
+     "id": "m7",
+     "who": "didi",
+     "ro": "Haan, Mummy. Isi liye sach bolungi.",
+     "dv": "हाँ, मम्मी। इसी लिए सच बोलूँगी।",
+     "tag": "",
+     "stability": 0.4,
+     "say": "[calm, teary] हाँ, मम्मी। …इसी लिए सच बोलूँगी।",
+     "at": 1.0,
+     "hit": [
+      4
+     ]
     }
    ]
   },
   {
-   "id": "sun",
+   "id": "q4",
    "min": 3.0,
-   "pad": 0.1,
-   "mood": "dukh",
-   "room": "raat",
-   "cut": "time",
+   "pad": 0.5,
+   "room": "hosp",
    "lines": [
     {
-     "id": "g2",
-     "who": "raahgir",
-     "ro": "Haath mein cake tha. Us par Meher likha hai.",
-     "dv": "हाथ में केक था। उस पर मेहर लिखा है।",
-     "tag": "[sad]",
-     "at": 0.25
+     "id": "m8",
+     "who": "didi",
+     "ro": "Kabir chala raha tha. Chaabi Mummy ne di.",
+     "dv": "कबीर चला रहा था। चाबी मम्मी ने दी।",
+     "tag": "",
+     "stability": 0.4,
+     "say": "[firm, teary] कबीर चला रहा था। चाबी मम्मी ने दी।",
+     "at": 0.1,
+     "hit": [
+      5
+     ]
     }
    ]
   },
   {
-   "id": "cake",
-   "min": 2.0,
-   "pad": 0,
-   "mood": "dukh",
-   "room": "sadak",
-   "cut": "time",
-   "lines": []
-  },
-  {
-   "id": "daud",
+   "id": "q5",
    "min": 2.6,
    "pad": 0.3,
-   "mood": "dukh",
-   "room": "sadak",
-   "cut": "time",
-   "fast": 1,
+   "room": "hosp",
    "lines": [
     {
-     "id": "n4",
-     "who": "didi",
-     "ro": "Papa! Papa!",
-     "dv": "पापा! पापा!",
-     "tag": "[screaming] [crying]",
-     "at": 0.35
-    }
-   ]
-  },
-  {
-   "id": "papa",
-   "min": 4.0,
-   "pad": 0.5,
-   "mood": "dukh",
-   "room": "sadak",
-   "cut": "time",
-   "lines": [
-    {
-     "id": "h1",
-     "who": "papa",
-     "ro": "Meher… tera cake gir gaya, beta.",
-     "dv": "मेहर… तेरा केक गिर गया, बेटा।",
-     "tag": "[in pain] [tender] [weak]",
-     "at": 1.35
-    }
-   ]
-  },
-  {
-   "id": "kaun",
-   "min": 2.0,
-   "pad": 0.15,
-   "mood": "tense",
-   "room": "sadak",
-   "cut": "time",
-   "lines": [
-    {
-     "id": "h2",
-     "who": "papa",
-     "ro": "Gaadi kaun chala raha tha?",
-     "dv": "गाड़ी कौन चला रहा था?",
-     "tag": "[weak] [serious]",
-     "at": 0.15
-    }
-   ]
-  },
-  {
-   "id": "meher",
-   "min": 2.0,
-   "pad": 0.5,
-   "mood": "tense",
-   "room": "sadak",
-   "lines": [
-    {
-     "id": "h3",
-     "who": "mummy",
-     "ro": "Meher.",
-     "dv": "मेहर।",
-     "tag": "[calm]",
-     "at": 0.45
-    }
-   ]
-  },
-  {
-   "id": "ajeeb",
-   "min": 3.5,
-   "pad": 0.1,
-   "mood": "peak",
-   "room": "sadak",
-   "lines": [
-    {
-     "id": "h4",
-     "who": "papa",
-     "ro": "Ajeeb hai… maine toh driver ka chehra dekha tha.",
-     "dv": "अजीब है… मैंने तो ड्राइवर का चेहरा देखा था।",
-     "tag": "[slow] [cold anger]",
+     "id": "k7",
+     "who": "beta",
+     "ro": "Papa… maine aapko uncle bola.",
+     "dv": "पापा… मैंने आपको अंकल बोला।",
+     "tag": "[sad]",
+     "stability": 0.3,
+     "say": "[sobbing] पापा… मैंने आपको… अंकल बोला।",
+     "speed": 1.15,
      "at": 0.3
     }
    ]
   },
   {
-   "id": "yaad",
-   "min": 0.9,
-   "pad": 0,
-   "mood": "peak",
-   "room": "gaadi",
-   "cut": "time",
-   "fast": 1,
+   "id": "q6",
+   "min": 1.5,
+   "pad": 0.15,
+   "room": "hosp",
    "lines": []
   },
   {
-   "id": "sach",
-   "min": 2.6,
-   "pad": 0.15,
-   "mood": "peak",
-   "room": "sadak",
-   "cut": "time",
-   "lines": [
-    {
-     "id": "i1",
-     "who": "beta",
-     "ro": "Papa… gaadi main chala raha tha!",
-     "dv": "पापा… गाड़ी मैं चला रहा था!",
-     "tag": "[crying] [breaking down]",
-     "at": 0.35
-    }
-   ]
-  },
-  {
-   "id": "chup",
-   "min": 1.3,
+   "id": "q7",
+   "min": 1.5,
    "pad": 0.1,
-   "mood": "peak",
-   "room": "sadak",
+   "room": "hosp",
    "lines": [
     {
      "id": "i2",
+     "who": "police",
+     "ro": "Madam, aap bhi chaliye.",
+     "dv": "मैडम, आप भी चलिए।",
+     "tag": "",
+     "stability": 0.45,
+     "say": "[calm] मैडम, आप भी चलिए।",
+     "at": 0.15
+    }
+   ]
+  },
+  {
+   "id": "q8",
+   "min": 1.5,
+   "pad": 0.1,
+   "room": "hosp",
+   "lines": [
+    {
+     "id": "u12",
      "who": "mummy",
-     "ro": "Chup kar, Kabir!",
-     "dv": "चुप कर, कबीर!",
-     "tag": "[angry] [shouting]",
-     "at": 0.05
+     "ro": "Main? Main kyun?",
+     "dv": "मैं? मैं क्यों?",
+     "tag": "",
+     "stability": 0.4,
+     "say": "[stunned] मैं? …मैं क्यों?",
+     "at": 0.2
     }
    ]
   },
   {
-   "id": "bas",
-   "min": 3.0,
-   "pad": 0.35,
-   "mood": "peak",
-   "room": "sadak",
-   "cut": "time",
+   "id": "qk",
+   "min": 1.25,
+   "pad": 0.15,
+   "room": "hosp",
+   "lines": []
+  },
+  {
+   "id": "f0",
+   "min": 1.1,
+   "pad": 0.15,
+   "room": "hosp",
+   "lines": []
+  },
+  {
+   "id": "f1",
+   "min": 1.9,
+   "pad": 0.1,
+   "room": "hosp",
    "lines": [
     {
-     "id": "j1",
-     "who": "papa",
-     "ro": "Tum chup raho! Apni hi beti par jhootha ilzaam?",
-     "dv": "तुम चुप रहो! अपनी ही बेटी पर झूठा इल्ज़ाम?",
-     "tag": "[furious] [shouting]",
-     "at": 0.25
+     "id": "o1",
+     "who": "nurse",
+     "ro": "Ward mein mombatti mana hai.",
+     "dv": "वॉर्ड में मोमबत्ती मना है।",
+     "tag": "",
+     "stability": 0.5,
+     "say": "[flatly] वॉर्ड में मोमबत्ती मना है।",
+     "at": 0.1
     }
    ]
   },
   {
-   "id": "end",
-   "min": 3.6,
-   "pad": 0.5,
-   "mood": "dukh",
-   "room": "sadak",
-   "cut": "time",
+   "id": "f2",
+   "min": 2.4,
+   "pad": 0.2,
+   "room": "hosp",
    "lines": [
     {
-     "id": "k1",
+     "id": "p3",
      "who": "papa",
-     "ro": "Galti maaf ho jaati hai… jhooth nahi.",
-     "dv": "ग़लती माफ़ हो जाती है… झूठ नहीं।",
-     "tag": "[quiet] [heavy] [emotional]",
-     "at": 0.5
+     "ro": "Aise hi phoonk maar de, beta.",
+     "dv": "ऐसे ही फूँक मार दे, बेटा।",
+     "tag": "[warm]",
+     "stability": 0.4,
+     "say": "[tender, soft laugh] ऐसे ही फूँक मार दे, बेटा।",
+     "speed": 1.18,
+     "at": 0.2
     }
    ]
   },
   {
-   "id": "jaana",
-   "min": 5.0,
-   "pad": 0,
-   "mood": "relief",
-   "room": "sadak",
-   "cut": "time",
+   "id": "f3",
+   "min": 2.3,
+   "pad": 0.15,
+   "room": "hosp",
+   "lines": []
+  },
+  {
+   "id": "f4",
+   "min": 3.2,
+   "pad": 0.15,
+   "room": "hosp",
    "lines": []
   }
  ],
+ "sfx": [],
  "hud": {
   "noend": 1,
   "title": {
-   "from": 0,
-   "to": "drive.end",
+   "from": -0.2,
+   "to": 2.5,
    "lines": [
     [
-     "GALTI BETE KI,",
-     "white",
-     50
+     "GALTI BETE KI",
+     "white"
     ],
     [
-     "ILZAAM BETI PAR?",
-     "yellow",
-     54
+     "ILZAAM BETI PAR",
+     "yellow"
     ]
    ],
-   "wx": 345,
-   "wy": 330
+   "y": 200
   },
-  "cards": [
-   {
-    "from": "selfie+0.1",
-    "to": "selfie.end",
-    "style": "dilemma",
-    "lines": [
-     "KABIR: 17 SAAL",
-     "LICENCE: NAHI"
+  "timer": {
+   "from": "r3+0.2",
+   "to": "s7.end",
+   "label": "SADAK PAR PADA HAI",
+   "weak": 1,
+   "keys": [
+    [
+     "r3+0.2",
+     0
     ],
-    "hl": 1
+    [
+     "r4.end",
+     3
+    ],
+    [
+     "e1",
+     540,
+     1
+    ],
+    [
+     "e4.end",
+     551
+    ],
+    [
+     "s1",
+     600,
+     1
+    ],
+    [
+     "s3.end",
+     609
+    ],
+    [
+     "s4",
+     660,
+     1
+    ],
+    [
+     "s7.end",
+     669
+    ]
+   ],
+   "y": 112,
+   "left": [
+    "e2",
+    "e3",
+    "e4",
+    "s4"
+   ]
+  },
+  "pops": [
+   {
+    "at": "c1+0.95",
+    "d": 1.9,
+    "s": "KABIR, 17 SAAL",
+    "px": 58,
+    "y": 250,
+    "rot": -3
    },
    {
-    "from": "pahuncha+0.1",
-    "to": "aaya+1.2",
-    "style": "time",
-    "lines": [
-     "GHAR",
-     "RAAT 11:40"
-    ]
-   },
-   {
-    "from": "phone1+0.1",
-    "to": "kaat.end",
-    "style": "danger",
-    "lines": [
-     "PAPA: 5 MISSED CALL"
-    ]
+    "at": "s7+0.25",
+    "d": 1.05,
+    "s": "CALL LAGI HI NAHI",
+    "px": 62,
+    "y": 345,
+    "rot": -4,
+    "shake": 8
    }
   ]
  },
- "sfx": [
+ "fadeOut": 1.0,
+ "gap": 0.26,
+ "speed": 1.07,
+ "fx": [
   {
-   "at": "drive",
-   "s": "engine",
-   "g": 1.5,
-   "d": 4.0
+   "at": "c4+0.30",
+   "k": "flash",
+   "d": 0.1
+  }
+ ],
+ "punch": [
+  {
+   "at": "line:u4",
+   "z": 0.06
   },
   {
-   "at": "drive+0.1",
-   "s": "whoosh",
-   "g": 0.8
+   "at": "line:u5.end-0.9",
+   "z": 0.08
   },
   {
-   "at": "rasta+0.1",
-   "s": "steps",
-   "g": 0.9,
-   "d": 2.0
-  },
-  {
-   "at": "rasta+1.6",
-   "s": "engine",
-   "g": 0.6,
-   "d": 0.9
-  },
-  {
-   "at": "takA",
-   "s": "engine",
-   "g": 1.5,
-   "d": 2.4
-  },
-  {
-   "at": "takB+0.15",
-   "s": "truckhorn",
-   "g": 1.3,
-   "d": 1.0
-  },
-  {
-   "at": "takB+0.5",
-   "s": "brake",
-   "g": 2.2,
-   "d": 1.3
-  },
-  {
-   "at": "takC+0.1",
-   "s": "brake",
-   "g": 2.0,
-   "d": 0.5
-  },
-  {
-   "at": "takD",
-   "s": "bang",
-   "g": 1.6
-  },
-  {
-   "at": "takD",
-   "s": "boom",
-   "g": 1.3
-  },
-  {
-   "at": "takD+0.05",
-   "s": "glass",
-   "g": 1
-  },
-  {
-   "at": "takD+0.2",
-   "s": "heartbeat",
-   "g": 0.8,
-   "d": 1.2
-  },
-  {
-   "at": "takD+1.25",
-   "s": "thud",
-   "g": 1.1
-  },
-  {
-   "at": "ruka+0.1",
-   "s": "door",
-   "g": 0.8
-  },
-  {
-   "at": "ruka+0.3",
-   "s": "run",
-   "g": 0.9,
-   "d": 1.1
-  },
-  {
-   "at": "ruka+1.3",
-   "s": "heartbeat",
-   "g": 1,
-   "d": 2.6
-  },
-  {
-   "at": "dekha+0.05",
-   "s": "latch",
-   "g": 0.8
-  },
-  {
-   "at": "bhaaga+0.1",
-   "s": "engine",
-   "g": 1.9,
-   "d": 2.6
-  },
-  {
-   "at": "bhaaga+0.3",
-   "s": "brake",
-   "g": 1.2,
-   "d": 0.5
-  },
-  {
-   "at": "bhaaga+1.0",
-   "s": "whoosh",
-   "g": 1.2
-  },
-  {
-   "at": "pahuncha",
-   "s": "engine",
-   "g": 1.3,
-   "d": 1.5
-  },
-  {
-   "at": "pahuncha+0.9",
-   "s": "brake",
-   "g": 1.6,
-   "d": 0.6
-  },
-  {
-   "at": "pahuncha+1.7",
-   "s": "run",
-   "g": 1,
-   "d": 1.3
-  },
-  {
-   "at": "aaya+0.02",
-   "s": "bang",
-   "g": 0.8
-  },
-  {
-   "at": "aaya+0.05",
-   "s": "door",
-   "g": 1
-  },
-  {
-   "at": "aaya+0.1",
-   "s": "run",
-   "g": 0.9,
-   "d": 0.8
-  },
-  {
-   "at": "ruke",
-   "s": "run",
-   "g": 0.8,
-   "d": 0.6
-  },
-  {
-   "at": "line:b3.end",
-   "s": "sting",
-   "g": 0.5
-  },
-  {
-   "at": "paani+0.1",
-   "s": "steps",
-   "g": 0.6,
-   "d": 1.0
-  },
-  {
-   "at": "sadak+0.05",
-   "s": "run",
-   "g": 0.8,
-   "d": 1.2
-  },
-  {
-   "at": "subah+0.1",
-   "s": "latch",
-   "g": 1.4
-  },
-  {
-   "at": "line:c3.end",
-   "s": "boom",
-   "g": 0.7
-  },
-  {
-   "at": "phone1+0.05",
-   "s": "vibrate",
-   "g": 1,
-   "d": 1.1
-  },
-  {
-   "at": "phone1+0.05",
-   "s": "ring",
-   "g": 0.6,
-   "d": 1.2
-  },
-  {
-   "at": "phone2",
-   "s": "ring",
-   "g": 0.3,
-   "d": 2
-  },
-  {
-   "at": "kaat+0.15",
-   "s": "cloth",
-   "g": 1
-  },
-  {
-   "at": "kaat+0.55",
-   "s": "cut",
-   "g": 0.8
-  },
-  {
-   "at": "kaat+1.6",
-   "s": "steps",
-   "g": 0.8,
-   "d": 1.4
-  },
-  {
-   "at": "bahar",
-   "s": "steps",
-   "g": 1,
-   "d": 2.2
-  },
-  {
-   "at": "bumper+0.05",
-   "s": "cloth",
-   "g": 0.9
-  },
-  {
-   "at": "line:e1.end",
-   "s": "sting",
-   "g": 0.6
-  },
-  {
-   "at": "pochh+0.9",
-   "s": "cloth",
-   "g": 0.9
-  },
-  {
-   "at": "bolna+0.5",
-   "s": "keys",
-   "g": 1,
-   "d": 0.4
-  },
-  {
-   "at": "line:f2.end",
-   "s": "boom",
-   "g": 0.9
-  },
-  {
-   "at": "line:f2.end+0.2",
-   "s": "heartbeat",
-   "g": 0.8,
-   "d": 1.0
-  },
-  {
-   "at": "phone6",
-   "s": "ring",
-   "g": 0.8,
-   "d": 1
-  },
-  {
-   "at": "phone6",
-   "s": "vibrate",
-   "g": 0.8,
-   "d": 1
-  },
-  {
-   "at": "raahgir",
-   "s": "steps",
-   "g": 0.6,
-   "d": 0.6
-  },
-  {
-   "at": "line:g1.end-0.1",
-   "s": "heartbeat",
-   "g": 1,
-   "d": 3
-  },
-  {
-   "at": "cake",
-   "s": "sting",
-   "g": 0.6
-  },
-  {
-   "at": "daud",
-   "s": "run",
-   "g": 1.2,
-   "d": 2.6
-  },
-  {
-   "at": "papa+0.1",
-   "s": "run",
-   "g": 0.8,
-   "d": 0.6
-  },
-  {
-   "at": "line:h3.end",
-   "s": "boom",
-   "g": 0.9
-  },
-  {
-   "at": "line:h4.end-0.2",
-   "s": "riser",
-   "g": 0.8,
-   "d": 0.6
-  },
-  {
-   "at": "yaad",
-   "s": "truckhorn",
-   "g": 0.9,
-   "d": 0.5
-  },
-  {
-   "at": "yaad+0.1",
-   "s": "brake",
-   "g": 1.2,
-   "d": 0.6
-  },
-  {
-   "at": "yaad.end",
-   "s": "boom",
-   "g": 1
-  },
-  {
-   "at": "line:i2.end",
-   "s": "sting",
-   "g": 0.6
-  },
-  {
-   "at": "bas",
-   "s": "boom",
-   "g": 0.9
-  },
-  {
-   "at": "jaana",
-   "s": "steps",
-   "g": 0.7,
-   "d": 3.5
-  },
-  {
-   "at": "jaana+0.6",
-   "s": "siren",
-   "g": 0.5,
-   "d": 4
+   "at": "line:m7.end-0.6",
+   "z": 0.05
   }
  ],
  "thumb": {
-  "at": "takB+0.9",
+  "at": "g3+1",
   "lines": [
    [
     "GALTI BETE KI",
@@ -1064,7 +1055,6 @@
     "yellow"
    ]
   ],
-  "px": 100
- },
- "fadeOut": 1.2
+  "y": 96
+ }
 }

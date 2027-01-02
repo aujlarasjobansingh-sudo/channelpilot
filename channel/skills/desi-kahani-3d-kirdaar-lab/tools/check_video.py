@@ -9,7 +9,7 @@ W,H=(160,90) if int(V['width'])>int(V['height']) else (90,160)
 raw=subprocess.Popen(['ffmpeg','-v','error','-i',F,'-vf',f'scale={W}:{H}:flags=area,format=gray','-f','rawvideo','-'],stdout=subprocess.PIPE).stdout.read();X=np.frombuffer(raw,np.uint8).reshape(-1,H,W).astype(np.float32);n=len(X)
 d=np.abs(X[1:]-X[:-1]).mean((1,2));mx=np.abs(X[1:]-X[:-1]).max((1,2));d2=np.abs(X[2:]-X[:-2]).mean((1,2));m=X.mean((1,2))
 cuts=set();TL=None
-if EP and os.path.exists(EP+'/build/timeline.json'):TL=json.load(open(EP+'/build/timeline.json'));cuts={round(s[1]*30) for s in TL['shots']}
+if EP and os.path.exists(EP+'/build/timeline.json'):TL=json.load(open(EP+'/build/timeline.json'));cuts={round(s[1]*fps) for s in TL['shots']}
 near=lambda i:any(abs(i-c)<=1 for c in cuts)
 # --- lag
 md=np.array([np.median(d[max(0,i-4):i+5]) for i in range(len(d))]);hi=np.array([np.percentile(d[max(0,i-4):i+5],70) for i in range(len(d))])
@@ -28,7 +28,7 @@ if len(bl)>3:say('GALTI',bl[0]/fps,f'{len(bl)} frames bilkul kaale hain','light 
 dk=np.where(m<26)[0]
 if len(dk)>fps:say('DEKHO',dk[0]/fps,f'{len(dk)/fps:.1f} s bahut andhera hai','phone par dikhna chahiye: dim badhao ya point light do')
 # --- file
-if abs(fps-30)>.01 or V['avg_frame_rate']!=V['r_frame_rate']:say('GALTI',0,f"Frame rate barabar nahi ({V['avg_frame_rate']})",'dobara encode karo')
+if min(abs(fps-30),abs(fps-60))>.01 or V['avg_frame_rate']!=V['r_frame_rate']:say('GALTI',0,f"Frame rate barabar nahi ({V['avg_frame_rate']})",'dobara encode karo')
 if V.get('pix_fmt')!='yuv420p':say('GALTI',0,'pix_fmt '+V.get('pix_fmt','?'),'yuv420p chahiye, warna phone par nahi chalegi')
 with open(F,'rb') as fh:h=fh.read(64)
 if b'moov' not in h[:64] and h.find(b'mdat')>=0:say('GALTI',0,'faststart nahi hai: online ruk kar chalegi','-movflags +faststart')
