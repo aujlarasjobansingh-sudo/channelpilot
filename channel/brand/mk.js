@@ -1,0 +1,5 @@
+const {chromium}=require('playwright'),fs=require('fs');const D=__dirname;
+(async()=>{const b=await chromium.launch();const svg=fs.readFileSync(D+'/logo.svg','utf8');
+const p=await b.newPage({viewport:{width:800,height:800}});await p.setContent('<body style="margin:0">'+svg+'</body>');await p.screenshot({path:D+'/logo.png'});const h=await b.newPage({viewport:{width:800,height:800},deviceScaleFactor:2.56});await h.setContent('<body style="margin:0">'+svg+'</body>');await h.screenshot({path:D+'/logo_2048.png'});
+await p.setContent(`<body style="margin:0;background:#0f0f0f;display:flex;gap:30px;align-items:center;padding:0 30px;height:360px">${[300,98,48,24].map(n=>`<div style="width:${n}px;height:${n}px;border-radius:50%;overflow:hidden">${svg.replace('<svg','<svg width='+n+' height='+n)}</div>`).join('')}</body>`);await p.screenshot({path:D+'/logo_test.png',clip:{x:0,y:0,width:640,height:360}});
+const q=await b.newPage({viewport:{width:2560,height:1440}});await q.goto('file://'+D+'/banner.html');await q.evaluate(()=>document.fonts.ready);await q.waitForTimeout(400);await q.screenshot({path:D+'/banner.png'});await b.close();})();
